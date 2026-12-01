@@ -3,7 +3,12 @@
     <div class="content-card">
 
       <!-- toast notification -->
-      <hlx-alert-notification :notify="notification" :auto-close="true" />
+      <!-- Added :delay="4000" to make the error visible for 4 seconds -->
+      <hlx-alert-notification 
+        :notify="notification" 
+        :auto-close="true" 
+        :delay="4000" 
+      />
 
       <!-- header area -->
       <div class="header-area">
@@ -106,7 +111,13 @@
         </div>
 
         <!-- right canvas (14x14 grid) -->
-        <div class="canvas-area" @dragover.prevent="on_drag_over" @dragleave="on_drag_leave" @drop="on_drop">
+        <div 
+          class="canvas-area" 
+          @dragover.prevent="on_drag_over" 
+          @dragleave="on_drag_leave" 
+          @drop="on_drop"
+          @dragend="on_drag_end"
+        >
           <div class="grid-container" ref="gridContainer">
             
             <div v-for="n in 196" :key="'bg-'+n" class="grid-cell"></div>
@@ -115,6 +126,7 @@
             <div 
               v-if="drag_preview" 
               class="drag-preview" 
+              :class="{ 'invalid': is_overlapping }"
               :style="{ 
                 gridColumnStart: drag_preview.x + 1, 
                 gridColumnEnd: drag_preview.x + drag_preview.w + 1, 
@@ -124,7 +136,7 @@
             >
               <div class="preview-content">
                 <img src="../assets/dragable.svg" class="drag-icon" alt="drag">
-                <span class="preview-text">{{ get_name_for_type(dragged_type) }}</span>
+                <span class="preview-text">{{ is_overlapping ? 'Overlap!' : get_name_for_type(dragged_type) }}</span>
               </div>
             </div>
 
@@ -133,6 +145,7 @@
               v-for="widget in widgets" 
               :key="widget.id" 
               class="widget-card" 
+              :class="{ 'is-dragging': dragging_widget_id === widget.id }"
               :style="{ 
                 gridColumnStart: widget.x + 1, 
                 gridColumnEnd: widget.x + widget.w + 1, 
@@ -306,8 +319,10 @@ const save_config = (updated_widget) => {
 //dragable state
 let dragged_type=null
 let dragged_widget=null
+const dragging_widget_id = ref(null) 
 const widgets=ref([])
 const drag_preview=ref(null) 
+const is_overlapping = ref(false) 
 
 //delete state
 const is_delete_open=ref(false)
@@ -321,6 +336,22 @@ const get_name_for_type=(type)=>{
   return names[type] || 'Widget'
 }
 
+// Function to check if the proposed position overlaps with existing widgets
+const check_overlap = (x, y, w, h) => {
+  return widgets.value.some(widget => {
+    // Skip the widget we are currently dragging
+    if (dragged_widget && widget.id === dragged_widget.id) return false;
+    
+    // Check if rectangles intersect
+    return (
+      x < widget.x + widget.w &&
+      x + w > widget.x &&
+      y < widget.y + widget.h &&
+      y + h > widget.y
+    );
+  });
+}
+
 //  drag logic 
 const on_drag_start=(event, type)=>{
   dragged_type=type
@@ -332,6 +363,7 @@ const on_drag_start=(event, type)=>{
 const on_widget_drag_start=(event, widget) => {
   dragged_widget=widget
   dragged_type=widget.type
+  dragging_widget_id.value = widget.id 
   event.dataTransfer.effectAllowed='move'
   event.dataTransfer.setData('text/plain', widget.id)
 }
@@ -352,25 +384,50 @@ const on_drag_over=(event) => {
   if (col < 0) col=0
   if (row < 0) row=0
 
-  let w=4, h=4
-  if (dragged_type === 'table') { w=5; h=5 }
-  if (dragged_type === 'kpi') { w=2; h=2 }
+  let w = 4, h = 4
+  
+  if (dragged_widget) {
+    w = dragged_widget.w
+    h = dragged_widget.h
+  } else {
+    if (dragged_type === 'table') { w = 5; h = 5 }
+    if (dragged_type === 'kpi') { w = 2; h = 2 }
+  }
 
-  if (col + w > 14) col=14 - w
-  if (row + h > 14) row=14 - h
+  if (col + w > 14) col = 14 - w
+  if (row + h > 14) row = 14 - h
 
-  drag_preview.value={ x: col, y: row, w: w, h: h }
+  drag_preview.value = { x: col, y: row, w: w, h: h }
+  
+  is_overlapping.value = check_overlap(col, row, w, h);
 }
 
 const on_drag_leave=()=>{
   drag_preview.value=null
 }
 
+const on_drag_end = () => {
+  dragging_widget_id.value = null
+  drag_preview.value = null
+  dragged_type = null
+  dragged_widget = null
+  is_overlapping.value = false 
+}
+
 const on_drop=()=>{
   if (!dragged_type || !drag_preview.value) {
-    dragged_type=null
-    dragged_widget=null
-    drag_preview.value=null
+    on_drag_end()
+    return
+  }
+
+  if (is_overlapping.value) {
+    on_drag_end()
+    
+    // ✅ FIXED: Changed type to 'danger' and added a clear message
+    notification.value = {
+      type: 'danger',
+      message: 'Cannot place widget here. Space is already occupied.'
+    }
     return
   }
 
@@ -403,6 +460,7 @@ const on_drop=()=>{
       table_apply_filter: false,
       x_axis: '',
       y_axis: '',
+      group_by: 'month',
       show_data_labels: false,
       chart_data: '',
       show_legend: true,
@@ -412,9 +470,7 @@ const on_drop=()=>{
     })
   }
   
-  dragged_type=null
-  dragged_widget=null
-  drag_preview.value=null
+  on_drag_end()
 }
 
 //  delete logic 
@@ -538,7 +594,7 @@ const confirm_save = async () => {
   } catch (error) {
     console.error("Failed to save dashboard:", error);
     notification.value = {
-      type: 'error',
+      type: 'danger', // ✅ FIXED here too
       message: 'Failed to save dashboard. Please try again.'
     };
   }
@@ -723,6 +779,12 @@ const confirm_save = async () => {
   justify-content: center;
   z-index: 20;
   pointer-events: none;
+  transition: background-color 0.1s, border-color 0.1s;
+}
+
+.drag-preview.invalid {
+  background-color: #fee2e2; 
+  border-color: #ef4444;     
 }
 
 .preview-content {
@@ -744,6 +806,10 @@ const confirm_save = async () => {
   color: #065f46;
 }
 
+.drag-preview.invalid .preview-text {
+  color: #b91c1c;
+}
+
 /* final widgets */
 .widget-card {
   background: white;
@@ -755,6 +821,11 @@ const confirm_save = async () => {
   overflow: hidden;
   z-index: 10;
   cursor: grab;
+}
+
+.widget-card.is-dragging {
+  opacity: 0.3;
+  pointer-events: none; 
 }
 
 .widget-card:active {

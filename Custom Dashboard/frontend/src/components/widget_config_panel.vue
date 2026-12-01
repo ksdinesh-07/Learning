@@ -37,20 +37,6 @@
           />
         </div>
 
-        <!-- <div class="input-group">
-          <hlx-select 
-            v-model:value="local_widget.type"
-            :pre-value="local_widget.type"
-            :key="'type-' + render_key"
-            :options="widget_type_options"
-            :label="'name'"
-            :prop-value="'value'"
-            placeholder-value="Widget type *"
-            :label-animation="true"
-            :fixbutton="false"
-          />
-        </div> -->
-
         <div class="input-group">
           <label>Description</label>
           <hlx-input 
@@ -164,6 +150,21 @@
               :label="'name'"
               :prop-value="'value'"
               placeholder-value="Choose Y - axis data"
+              :label-animation="true"
+              :fixbutton="false"
+            />
+          </div>
+
+          <!-- ADDED: GROUP BY SELECT -->
+          <div class="input-group">
+            <hlx-select 
+              v-model:value="local_widget.group_by"
+              :pre-value="local_widget.group_by"
+              :key="'groupby-' + render_key"
+              :options="group_by_options"
+              :label="'name'"
+              :prop-value="'value'"
+              placeholder-value="Group By (Date)"
               :label-animation="true"
               :fixbutton="false"
             />
@@ -323,6 +324,7 @@ watch(() => props.widget, (newWidget) => {
       table_apply_filter: newWidget.table_apply_filter || false,
       x_axis: newWidget.x_axis || '',
       y_axis: newWidget.y_axis || '',
+      group_by: newWidget.group_by || 'month', // Added default group_by
       show_data_labels: newWidget.show_data_labels || false,
       chart_data: newWidget.chart_data || '',
       show_legend: newWidget.show_legend !== undefined ? newWidget.show_legend : true,
@@ -409,6 +411,14 @@ const axis_options = [
   { name: 'Total amount', value: 'total_amount' },
   { name: 'Unit price', value: 'unit_price' },
   { name: 'Quantity', value: 'quantity' }
+]
+
+// ADDED: Group by options
+const group_by_options = [
+  { name: 'Day', value: 'day' },
+  { name: 'Week', value: 'week' },
+  { name: 'Month', value: 'month' },
+  { name: 'Year', value: 'year' }
 ]
 
 const chart_data_options = [

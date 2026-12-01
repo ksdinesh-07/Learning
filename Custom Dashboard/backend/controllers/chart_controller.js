@@ -9,6 +9,7 @@ export const get_dashboard_metrics = async (req, res) => {
     const xAxis = req.query.x_axis || 'createdAt'; 
     const yAxis = req.query.y_axis || 'total_amount';
     const pieField = req.query.chart_data || 'status'; 
+    const groupBy = req.query.group_by || 'month'; // NEW: Get group_by from frontend
 
     // date Filter Logic
     let dateMatch = {};
@@ -35,18 +36,24 @@ export const get_dashboard_metrics = async (req, res) => {
       dateMatch = { $expr: { $gte: [{ $toDate: "$createdAt" }, last90] } };
     }
 
-    //  Aggregation Logic for KPI
+    // Aggregation Logic for KPI
     let accumulator = { $sum: `$${metric}` };
     if (aggregation === 'average') accumulator = { $avg: `$${metric}` };
     if (aggregation === 'count') accumulator = { $sum: 1 };
 
-    //  Run the Database Queries in parallel
+    // NEW: Determine Date Format based on group_by
+    let dateFormat;
+    if (groupBy === 'day') dateFormat = "%Y-%m-%d";
+    else if (groupBy === 'week') dateFormat = "%Y-W%V";
+    else if (groupBy === 'year') dateFormat = "%Y";
+    else dateFormat = "%Y-%m"; // Default month
+
+    // Run the Database Queries in parallel
     const [tableData, kpiResult, pieResult, barResult] = await Promise.all([
       
-      //  Table Data Now filtered by dateMatch)
-      order.find(dateMatch).sort({ createdAt: -1 }).limit(10),
+      // order.find(dateMatch).sort({ createdAt: -1 }).limit(10),
+      order.find(dateMatch).sort({ createdAt: -1 }),
 
-      //  KPI Data 
       order.aggregate([
         { $match: dateMatch },
         { 
@@ -58,7 +65,6 @@ export const get_dashboard_metrics = async (req, res) => {
         }
       ]),
 
-      //  Pie Chart Data
       order.aggregate([
         { $match: dateMatch },
         { 
@@ -70,13 +76,13 @@ export const get_dashboard_metrics = async (req, res) => {
         { $sort: { value: -1 } }
       ]),
 
-      //  Bar/Line/Area Chart Data (Dynamic X and Y)
+      // FIXED: Bar/Line/Area Chart Data (Dynamic Group By)
       order.aggregate([
         { $match: dateMatch },
         {
           $group: {
             _id: xAxis === 'createdAt' 
-                  ? { $month: { $toDate: "$createdAt" } } 
+                  ? { $dateToString: { format: dateFormat, date: { $toDate: "$createdAt" } } }
                   : `$${xAxis}`, 
             value: { 
               $sum: { 
@@ -89,10 +95,31 @@ export const get_dashboard_metrics = async (req, res) => {
       ])
     ]); 
 
-    //  Format Month Names
-    const getMonthName = (monthNumber) => {
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      return months[monthNumber - 1] || 'Unknown';
+    // NEW: Format labels based on group_by type
+    const formatLabel = (label) => {
+      if (xAxis !== 'createdAt' || !label) return label;
+
+      try {
+        if (groupBy === 'day') {
+          // "2026-10-27" -> "Oct 27"
+          return new Date(label).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        } 
+        else if (groupBy === 'month') {
+          // "2026-10" -> "Oct"
+          const [year, month] = label.split('-');
+          const d = new Date(year, parseInt(month) - 1);
+          return d.toLocaleDateString('en-US', { month: 'short' });
+        }
+        else if (groupBy === 'year') {
+          return label; // "2026"
+        }
+        else if (groupBy === 'week') {
+          return label; // "2026-W43"
+        }
+        return label;
+      } catch (e) {
+        return label;
+      }
     };
 
     // Send Response
@@ -107,7 +134,7 @@ export const get_dashboard_metrics = async (req, res) => {
         values: pieResult.map(item => item.value)
       },
       barChart: {
-        labels: barResult.map(item => xAxis === 'createdAt' ? getMonthName(item._id) : item._id),
+        labels: barResult.map(item => formatLabel(item._id)),
         values: barResult.map(item => item.value)
       }
     });
