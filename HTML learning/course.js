@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import Lesson from './lesson.js';
+import Lesson from '../Mongo DB/phase 2/models/lesson.js';
 
 const course_schema = new mongoose.Schema({
     title: {

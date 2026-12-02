@@ -23,3 +23,4 @@ const lesson_schema = new mongoose.Schema({
 
 const Lesson = mongoose.model('Lesson', lesson_schema);
 export default Lesson;
+export {lesson_schema};

@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const enrollment_schema = new mongoose.Schema({
     course: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Course',
+        ref: 'Course_Referenced',
         required: true
     },
     student: {
@@ -13,7 +13,7 @@ const enrollment_schema = new mongoose.Schema({
     },
     progress: {
         type: Number,
-        required: true,
+        default:0,
         validate: {
             validator: function (value) {
                 return value >= 0 && value <= 100;
@@ -26,6 +26,19 @@ const enrollment_schema = new mongoose.Schema({
         default: Date.now
     }
 });
+
+enrollment_schema.pre('save',async function(){
+    //check alrady preasent in that 
+    const existing_enrollment=await this.constructor.findOne({
+        course:this.course,
+        student:this.student
+    });
+    if(existing_enrollment){
+        throw new Error('Student is already enrolled in this course');
+    }
+    console.log('Pre-save hook: Enrollment checked successfully');
+})
+
 
 const Enrollment = mongoose.model('Enrollment', enrollment_schema);
 export default Enrollment;
