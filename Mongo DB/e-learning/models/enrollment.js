@@ -13,29 +13,29 @@ const enrollmentSchema=new mongoose.Schema({
     },
     progress:{
         type: Number,
-        min: 0,
-        max: 100,
-        default: 0
+        min:0,
+        max:100,
+        default:0
     },
     enrolledAt:{
-        type: Date,
-        default: Date.now
+        type:Date,
+        default:Date.now
     },
     lastProgressUpdate:{
-        type: Date,
-        default: Date.now
+        type:Date,
+        default:Date.now
     }
 }, 
 {
-    timestamps: true
+    timestamps:true
 });
 
 enrollmentSchema.index({
-    course: 1,
-    student: 1
+    course:1,
+    student:1
 }, 
 {
-    unique: true
+    unique:true
 });
 
 const Enrollment=mongoose.model("Enrollment", enrollmentSchema);
