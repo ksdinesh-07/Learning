@@ -1,0 +1,15 @@
+import mongoose from "mongoose";
+
+async function connect_database() {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("MongoDB connected successfully");
+        console.log("Database:", mongoose.connection.name);
+    } 
+    catch (error) {
+        console.log("MongoDB connection failed:", error.message);
+        throw error;
+    }
+}
+
+export default connect_database;

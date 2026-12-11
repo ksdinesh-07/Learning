@@ -1,0 +1,9 @@
+function not_found(req,res,next){
+    const error=new Error(
+        `Route not found:${req.method}${req.originalUrl}`
+    );
+    error.statusCode=404;
+    next(error);
+}
+
+export default not_found;

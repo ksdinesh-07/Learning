@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171923">
+    <title>Private Chat</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/client.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header class="app-header">
+            <div>
+                <h1>Private Chat</h1>
+                <p id="logged-in-user">Not logged in</p>
+
+            </div>
+            <span id="network-status" class="status-pill">Checking...</span>
+        </header>
+
+        <section id="login-screen" class="panel">
+            <h2>Join the chat</h2>
+            <p>Enter a username to start chatting.</p>
+
+            <form id="login-form">
+                <label for="username">Username</label>
+                <input
+                    id="username"
+                    maxlength="30"
+                    autocomplete="username"
+                    placeholder="e.g. dinesh"
+                    required
+                >
+                <button type="submit">Connect</button>
+            </form>
+        </section>
+
+        <section id="chat-screen" class="chat-layout hidden">
+            <aside class="panel users-panel">
+                <div class="section-heading">
+                    <h2>People</h2>
+                    <span id="user-count">0</span>
+                </div>
+
+                <p class="muted">Select someone to chat privately.</p>
+
+                <div id="users-list"></div>
+
+                <button id="logout-button" class="secondary" type="button">
+                    Change user
+                </button>
+            </aside>
+
+            <section class="panel conversation">
+                <header class="conversation-header">
+                    <div>
+                        <h2 id="recipient-name">Select a person</h2>
+                        <p id="recipient-status" class="muted">
+                            No conversation selected
+                        </p>
+                    </div>
+
+                    <span id="socket-status" class="status-pill">
+                        Connecting
+                    </span>
+                </header>
+
+                <div id="messages" aria-live="polite">
+                    <p class="empty-state">
+                        Choose a person to start a conversation.
+                    </p>
+                </div>
+
+                <form id="message-form">
+                    <input
+                        id="message-input"
+                        maxlength="2000"
+                        placeholder="Write a private message..."
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </section>
+
+    </main>
+</body>
+</html>
