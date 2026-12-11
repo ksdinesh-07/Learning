@@ -3,7 +3,7 @@ import Enrollment from "../models/enrollment.js";
 import Lesson from "../models/lesson.js";
 
 //create course
-export async function create_course(req, res){
+export async function create_course(req,res){
     try{
         const course= await Course_Referenced.create(req.body);
         res.status(201).json({success: true,message: "Course created successfully",data: course});
@@ -30,25 +30,23 @@ export async function create_course(req, res){
 //get all courses with pagination and sorting
 export async function get_all_courses(req, res){
     try {
-        let { page =1,limit= 10,sortBy="createdAt",order="desc"}=req.query;
+        let {page =1,limit= 10,sortBy="createdAt",order="desc"}=req.query;
         page=Number(page);
         limit=Number(limit);
-        if (!Number.isInteger(page) || page < 1 ||
-            !Number.isInteger(limit) || limit < 1) {
+        if(!Number.isInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1) {
             return res.status(400).json({success: false,message: "Page and limit must be positive integers"});
         }
 
-        if (limit > 100) {
+        if(limit>100) {
             return res.status(400).json({success: false,message: "Limit cannot exceed 100"});
         }
 
         const allowed_sort_fields = ["title","category","createdAt","updatedAt"];
-
-        if (!allowed_sort_fields.includes(sortBy)){
+        if(!allowed_sort_fields.includes(sortBy)){
             return res.status(400).json({success: false,message: "Invalid sort field"});
         }
 
-        if (!["asc","desc"].includes(order.toLowerCase())) {
+        if(!["asc","desc"].includes(order.toLowerCase())) {
             return res.status(400).json({success: false,message: "Order must be asc or desc"});
         }
 
@@ -64,7 +62,7 @@ export async function get_all_courses(req, res){
             .limit(limit);
 
         res.status(200).json({success: true,
-            pagination: {
+            pagination:{
                 total_courses,
                 current_page: page,
                 total_pages: Math.ceil(total_courses / limit),
@@ -81,7 +79,6 @@ export async function get_all_courses(req, res){
         res.status(500).json({success: false,message: error.message});
     }
 }
-
 
 //get course by id
 export async function get_course_by_id(req, res){
@@ -102,7 +99,7 @@ export async function get_course_by_id(req, res){
 //update course
 export async function update_course(req, res){
     try{
-        const course = await Course_Referenced.findByIdAndUpdate(req.params.id,req.body,{new: true,runValidators: true});
+        const course=await Course_Referenced.findByIdAndUpdate(req.params.id,req.body,{new: true,runValidators: true});
         if(!course){
             return res.status(404).json({success: false,message: "Course not found"});
         }
@@ -126,7 +123,8 @@ export async function delete_course(req, res){
         }
         await Course_Referenced.findByIdAndDelete(req.params.id);
         res.status(200).json({success: true,message: "Course deleted successfully"});
-    }catch(error){
+    }
+    catch(error){
         res.status(400).json({success: false,message: error.message});
     }
 }
@@ -134,13 +132,13 @@ export async function delete_course(req, res){
 //conditionally delete course based on enrollment progress
 export async function delete_course_conditionally(req, res){
     try{
-        const { id }=req.params;
+        const {id}=req.params;
         const course=await Course_Referenced.findById(id);
         if(!course){
             return res.status(404).json({success: false,message: "Course not found"});
         }
         const enrollment=await Enrollment.findOne({course: id,progress: { $gte: 50 }});
-        if (enrollment){
+        if(enrollment){
             return res.status(400).json({success: false,message: "Cannot delete course because enrollment progress is 50% or above"});
         }
         await Course_Referenced.findByIdAndDelete(id);

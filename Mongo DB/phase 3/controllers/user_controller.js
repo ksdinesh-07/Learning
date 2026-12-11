@@ -6,7 +6,7 @@ export async function create_user(req, res){
         const user= await User.create(req.body);
         res.status(201).json({success: true,message: "User created successfully",data: user});
     } 
-    catch(error) {
+    catch(error){
         res.status(400).json({success: false,message: error.message});
     }
 }
@@ -14,7 +14,7 @@ export async function create_user(req, res){
 // get all user
 export async function get_all_users(req, res){
     try{
-        const users = await User.find();
+        const users=await User.find();
         res.status(200).json({success: true,count: users.length,data: users});
     } 
     catch(error){

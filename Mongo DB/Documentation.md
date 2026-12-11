@@ -1,4 +1,6 @@
 # MongoDB Learning Notes
+git rm -r --cached .
+
 
 ## Introduction to MongoDB
 
@@ -1335,3 +1337,171 @@ Both can be used together.
 | `rs.conf()` | Displays replica set configuration |
 | `db.dropDatabase()` | Deletes the current database |
 
+## API endpoints
+
+## user
+
+post
+
+http://localhost:3000/api/users
+
+body
+
+{
+    "name": "Dinesh",
+    "email": "dinesh@gmail.com",
+    "age": 22,
+    "role": "student"
+}
+
+get
+
+http://localhost:3000/api/users
+
+get by id
+
+http://localhost:3000/api/users/675abc123456789012345678
+
+put update user
+
+http://localhost:3000/api/users/675abc123456789012345678
+
+body
+
+{
+    "name": "Dinesh Kumar",
+    "age": 23,
+    "role": "instructor"
+}
+
+delete
+
+http://localhost:3000/api/users/675abc123456789012345678
+
+
+##courses
+
+get
+
+http://localhost:3000/api/courses
+
+post
+
+http://localhost:3000/api/courses
+
+body content
+{
+    "title": "MongoDB Advanced",
+    "description": "Learn MongoDB from basics to advanced",
+    "category": "Database",
+    "instructor": "675abc123456789012345678",
+    "lessons": [
+        "675abc123456789012345679",
+        "675abc123456789012345680"
+    ]
+}
+
+get by id
+
+http://localhost:3000/api/courses/675abc123456789012345678
+
+put
+
+http://localhost:3000/api/courses/
+
+{
+    "title": "MongoDB for Beginners",
+    "category": "Database"
+}
+
+delete
+
+http://localhost:3000/api/courses/675abc123456789012345678
+
+
+course emmbedded
+
+post 
+
+http://localhost:3000/api/embedded-courses
+
+{
+    "title": "Node.js Course",
+    "description": "Learn Node.js and Express",
+    "category": "Backend",
+    "instructor": "675abc123456789012345678",
+    "lessons": [
+        {
+            "title": "Introduction to Node.js",
+            "content": "Understanding Node.js",
+            "duration": 30
+        },
+        {
+            "title": "Express.js",
+            "content": "Building APIs using Express",
+            "duration": 45
+        }
+    ]
+}
+
+add embedded lesson
+
+http://localhost:3000/api/embedded-courses/675abc123456789012345678/lessons
+
+{
+    "title": "MongoDB Integration",
+    "content": "Connecting MongoDB with Node.js",
+    "duration": 40
+}
+
+update
+
+PUT
+ /api/embedded-courses/:course_id/lessons/:lesson_id
+
+ {
+    "title": "Advanced MongoDB Integration",
+    "duration": 60
+}
+
+delete Embedded Lesson
+
+http://localhost:3000/api/embedded-courses/675abc123456789012345678/lessons/675abc123456789012345679
+
+
+POST	/api/bulk/lessons	Insert multiple lessons manually
+
+POST	/api/bulk/generate-lessons	Automatically generate and insert 50 lessons
+
+POST	/api/bulk/generate-courses	Automatically generate and insert 50 courses
+
+## enrollments
+
+http://localhost:3000/api/enrollments
+
+post 
+
+{
+    "course": "675abc123456789012345678",
+    "student": "675abc123456789012345679",
+    "progress": 0
+}
+
+get
+
+http://localhost:3000/api/enrollments
+
+
+put
+
+http://localhost:3000/api/enrollments/675abc123456789012345680
+
+{
+    "progress": 75
+}
+
+delete
+
+{
+    "progress": 75
+}
