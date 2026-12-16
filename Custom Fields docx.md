@@ -1564,4 +1564,227 @@ Parent-child communication helps the Custom Field framework to:
 Overall, parent-child communication connects the dynamic field component with the Order module. It allows the child component to handle field-level operations while the parent component manages the overall form and its data.
 ```
 
-**Key distinction:** Section 2.6 explains how configured fields are displayed dynamically. Section 2.7 explains how the dynamic field component communicates with the parent component to share data and notify it about field-related operations.
+
+## 2.8 Field Validation and Visibility Rules
+
+Field validation and visibility rules are important features of the Custom Field framework.
+
+They control two things:
+
+- **Field Validation:** Determines whether the information entered by the user satisfies the configured field requirements.
+- **Field Visibility:** Determines whether a field should be displayed based on its visibility configuration and conditions.
+
+These configurations help ensure that users enter the required information and see the relevant fields while creating or editing records.
+
+### 2.8.1 Field Validation
+
+Field validation is the process of checking whether the value entered by a user satisfies the configured conditions.
+
+For example, consider a Contract Number field configured as mandatory.
+
+When a user creates an order:
+
+- If the user enters a contract number, the field has a value to validate.
+- If the user leaves the field empty, the mandatory-field validation can identify the missing value.
+
+The Custom Field configuration includes properties such as `required` to identify mandatory fields.
+
+| Property | Purpose |
+|---|---|
+| `required` | Determines whether the field must contain a value. |
+| Field Validation | Allows validation conditions to be configured for a field. |
+| Validation Message | Defines the message displayed when a validation condition is not satisfied. |
+
+### 2.8.2 Field Validation Rules
+
+The Field Validation tab is available when configuring an individual field.
+
+It allows authorized users to configure validation conditions and corresponding validation messages.
+
+For example:
+
+| Configuration | Example |
+|---|---|
+| Field Name | Customer Type |
+| Input Type | Radio |
+| Condition | Is empty |
+| Validation Message | A message indicating that the field must be completed. |
+
+When the configured validation condition is satisfied, the application can identify the field as having a validation issue.
+
+Validation messages can be configured for supported languages, such as English and French.
+
+### 2.8.3 Validation in the Order Form
+
+The `dynamicFieldsComponent.vue` component handles field-level validation and communicates validation information to its parent component.
+
+The parent component, `order-overview-v2.vue`, manages the overall Order form and receives validation-related events.
+
+The application uses validation-related properties and events, including:
+
+| Property or Event | Purpose |
+|---|---|
+| `validateAllFields` | Indicates whether validation should be triggered for all fields. |
+| `tabValidationPayload` | Contains validation information associated with form sections or tabs. |
+| `is-validation-error` | Notifies the parent component about validation errors. |
+| `is-validation-error-form` | Communicates updates to the validation state for a selected section or subtab. |
+| `validate-other-section-fields` | Requests validation of fields in other sections. |
+
+This allows validation information from individual fields and sections to be communicated to the parent component.
+
+### 2.8.4 Field Visibility Rules
+
+Field visibility rules determine whether a configured field should be displayed in the form.
+
+The Visibility Rule tab is available when editing an individual field.
+
+Authorized users can configure conditions that control when a field should appear.
+
+For example:
+
+- A field can be configured to appear only when a particular condition is satisfied.
+- A field can be configured with an action such as **Show field**.
+- Multiple conditions can be configured where supported.
+
+The visibility configuration helps display relevant fields based on the information selected or entered by the user.
+
+### 2.8.5 Visibility in Dynamic Field Rendering
+
+The `dynamicFieldsComponent.vue` component checks the field's visibility properties before rendering it.
+
+The application uses conditions such as:
+
+```javascript
+field.show && field?.others?.isVisible
+```
+
+Explanation:
+
+- `field.show` checks whether the field is enabled for display.
+- `field.others.isVisible` checks the field's visibility state.
+- Both conditions must be satisfied for the field to pass this visibility check.
+
+The component also checks the field's `displayType` to determine which input component should be displayed.
+
+### 2.8.6 Dependent Visibility Rules
+
+Dependent visibility allows the visibility of one field to be related to another field or configured condition.
+
+For example, an Order form may contain a field whose display depends on a previously selected option.
+
+When the relevant field value changes, the application can trigger the visibility-rule processing to determine whether the dependent field should be displayed.
+
+The dynamic field component communicates dependent visibility information to the parent component through the following event:
+
+| Event | Parent Method | Purpose |
+|---|---|---|
+| `has-dep-vis-rule` | `triggerVisRuleManually()` | Notifies the parent component about dependent visibility rules. |
+
+This communication helps the parent and child components coordinate visibility-related updates.
+
+### 2.8.7 Importance of Validation and Visibility Rules
+
+Field validation and visibility rules provide the following benefits:
+
+- Help ensure that mandatory information is entered.
+- Allow field-specific validation conditions to be configured.
+- Provide validation messages when configured conditions are not satisfied.
+- Control which fields are displayed in the form.
+- Support conditional field visibility.
+- Help maintain relevant and consistent information in the Order form.
+
+
+## 2.9 Custom Logic and Data Mapping
+
+### 2.9.1 Overview of Custom Logic
+
+Custom Logic provides a configuration area for defining additional data-handling logic for fields and sections.
+
+In the Custom Field module, the Custom Logic tab is available in two places:
+
+- **Field-Level Custom Logic:** Available when editing an individual field.
+- **Section-Level Custom Logic:** Available when editing a section.
+
+These configurations allow additional logic to be associated with the selected field or section.
+
+### 2.9.2 Field-Level Custom Logic
+
+When a user opens an individual field for editing, the configuration drawer provides the following tabs:
+
+1. Configuration
+2. Visibility Rule
+3. Field Validation
+4. Custom Logic
+
+The Custom Logic tab includes a data mapping configuration.
+
+For example, the Customer Type field in the Order module has a Custom Logic configuration with the data mapping option enabled.
+
+### 2.9.3 Understanding Data Mapping
+
+Data mapping refers to associating or transforming values between the field configuration and the form's data structure.
+
+In the Order module's dynamic field implementation, two important data objects are:
+
+| Property | Description |
+|---|---|
+| `dataChunk` | Represents the data associated with the currently selected section. |
+| `dataPayload` | Represents the complete form data passed to the dynamic field component. |
+
+The dynamic field component uses `dataChunk` to access and update values belonging to the selected section.
+
+### 2.9.4 Customer Type – Data Mapping Example
+
+The Custom Logic configuration for the Customer Type field contains the following visible script:
+
+```javascript
+this.dataChunk.customerType =
+    this.dataChunk.customerType.value ||
+    this.dataChunk.customerType;
+
+this.dataPayload.generalInfo["id"] =
+```
+
+**Explanation:**
+
+- `this.dataChunk.customerType` accesses the Customer Type value in the current section.
+- `.value` accesses the `value` property when the field value is stored as an object.
+- The `||` operator provides an alternative when the `.value` property is not available or is falsy.
+- `this.dataPayload.generalInfo` accesses the General Info section in the complete form data.
+- `["id"]` refers to the `id` property within that section.
+
+**Note:** The available source shows only part of this script. The remaining assignment is incomplete, so its final mapping destination and behavior cannot be confirmed from the visible code.
+
+### 2.9.5 Section-Level Custom Logic
+
+When editing a section, the Edit Section drawer provides two tabs:
+
+- **Configuration:** Used to configure the section layout and related display settings.
+- **Custom Logic:** Provides an area for section-specific custom logic.
+
+The section configuration and field configuration serve different purposes. Field-level logic is associated with an individual field, whereas section-level logic is associated with the selected section.
+
+The exact execution behavior of section-level custom logic depends on the configured script.
+
+### 2.9.6 Communication of Custom Logic with the Parent Component
+
+The dynamic field component also communicates custom logic information to its parent component.
+
+The source identifies the following event:
+
+| Child Event | Parent Method | Purpose |
+|---|---|---|
+| `custom-logic` | `customLogicFunction($event)` | Passes custom logic information from the dynamic field component to the parent component. |
+
+This allows the parent component, `order-overview-v2.vue`, to receive the custom logic event emitted by `dynamicFieldsComponent.vue`.
+
+### 2.9.7 Importance of Custom Logic and Data Mapping
+
+Custom Logic and Data Mapping are useful for:
+
+- Handling additional field-specific data requirements.
+- Associating field values with the appropriate form data structure.
+- Supporting additional data transformations where configured.
+- Supporting section-specific data-handling requirements.
+- Communicating custom logic information between child and parent components.
+
