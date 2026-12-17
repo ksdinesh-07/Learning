@@ -30,16 +30,16 @@
    - 1.1 Purpose
    - 1.2 Intended audience
    - 1.3 Scope
-2. Custom field framework overview
-   - 2.1 Introduction to the custom field framework
+2. Custom fields framework overview
+   - 2.1 Introduction to the custom fields framework
    - 2.2 Purpose of the framework
-   - 2.3 Understanding module-specific field requirements
+   - 2.3 Understanding module-specific fields requirements
 
 ---
 
 # 1. Introduction
 
-The Custom Fields module in the Base-tenant SaaS application provides the flexibility to configure additional fields based on the business requirements of different organizations and application modules.
+The Custom Fields module in the Halleyx BSS SaaS platform provides the flexibility to configure additional fields based on the business requirements of different organizations and application modules.
 
 Different application modules handle different business operations and therefore require different types of information. For example, the Order module may require customer and delivery details, whereas the Payment module may require payment methods, transaction references, amounts, and payment dates. Similarly, different organizations may have their own requirements for collecting and managing information.
 
@@ -91,9 +91,9 @@ The scope covers:
 
 ---
 
-# 2. Custom field framework overview
+# 2. Custom fields framework overview
 
-## 2.1 Introduction to the custom field framework
+## 2.1 Introduction to the custom fields framework
 
 ### What is a framework?
 
@@ -101,7 +101,7 @@ A framework in software development is a structured foundation that provides reu
 
 It helps developers implement functionalities consistently without developing every component from scratch.
 
-### What is the custom field framework?
+### What is the Custom fields framework?
 
 The Custom Field framework in the Base-tenant application is a reusable, configuration-driven mechanism that allows authorized users to create, configure, and manage additional fields across supported application modules.
 
