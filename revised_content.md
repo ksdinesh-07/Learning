@@ -1102,3 +1102,837 @@ The user can enter or select the required information and save the record.
 
 When the same record is opened in the Edit view, the saved custom field values can be displayed for review or modification, depending on the field configuration.
 
+
+# 3. Working of the custom field framework
+
+## 3.1 How the custom field framework works
+
+The custom field framework allows users to add and manage additional fields in a module without requiring developers to create a separate form element for every field.
+
+Instead of defining each field directly in the code, the application uses a configuration-based approach. The field details are stored in a schema, and the application reads this schema to generate the required fields dynamically.
+
+For example, the Order module may require additional information such as:
+
+- Contract number
+- Delivery instructions
+- Customer category
+- Additional remarks
+
+These fields can be configured through the Custom Field interface. Once the configuration is saved, the Order module can display the fields based on the saved configuration.
+
+### Stages involved in the custom field framework
+
+The custom field framework generally follows these stages:
+
+#### Stage 1 – Field definition
+
+The user creates a custom field through the Custom Field interface.
+
+During this process, the user provides the required field details, such as:
+
+- Field name
+- Field type
+- Whether the field is mandatory
+- Default value
+- Placeholder
+- Visibility conditions
+
+These details define how the field should behave and appear in the application.
+
+#### Stage 2 – Schema creation
+
+After the field is configured, its details are stored as part of the custom field schema.
+
+The schema contains the information required by the application to identify and display the field.
+
+For example:
+
+```javascript
+{
+    fieldName: "Contract Number",
+    displayType: "text",
+    required: true,
+    placeholder: "Enter contract number"
+}
+```
+
+This is a simplified example of a field configuration. The actual schema may contain additional properties depending on the field type and configuration.
+
+#### Stage 3 – Schema retrieval
+
+When the user opens the Order creation or editing page, the application retrieves the custom field schema.
+
+The parent component, `order-overview-v2.vue`, is responsible for preparing the data required by the form and passing the relevant schema and data to the reusable dynamic field component.
+
+#### Stage 4 – Dynamic field rendering
+
+The reusable component, `dynamicFieldsComponent.vue`, receives the schema and uses it to determine which fields should be displayed.
+
+It checks the field type and configuration to render the appropriate interface component.
+
+For example:
+
+| Field type | Corresponding UI component |
+|---|---|
+| Text | Text input |
+| Number | Number input |
+| Date | Date picker |
+| Dropdown | Dropdown list |
+| Checkbox | Checkbox |
+| Textarea | Multiline text area |
+
+The component does not need a separately written form element for every configured custom field. It uses the schema to decide which component to display.
+
+#### Stage 5 – User input and data updates
+
+When the user enters information into a custom field, the dynamic field component handles the input and updates the corresponding field data.
+
+The updated data is communicated to the parent component through Vue component communication, such as custom events.
+
+#### Stage 6 – Form submission
+
+When the user submits the Order form, the parent component prepares the required form data.
+
+The custom field values are included in the data submitted for creating or updating the order.
+
+The application can then store the custom field values along with the other order information.
+
+### Overall workflow
+
+```text
+User configures custom fields
+          |
+          v
+Custom field schema is created
+          |
+          v
+Order module retrieves the schema
+          |
+          v
+Parent component prepares schema and data
+          |
+          v
+dynamicFieldsComponent.vue receives the data
+          |
+          v
+Fields are rendered dynamically
+          |
+          v
+User enters custom field values
+          |
+          v
+Updated values are sent to the parent
+          |
+          v
+Parent component prepares the form data
+          |
+          v
+Order is created or updated
+```
+
+## 3.2 Configuration-driven architecture
+
+The custom field framework follows a configuration-driven architecture.
+
+In this approach, the application does not require developers to manually write separate form elements for every additional field.
+
+Instead, the field configuration is stored in a schema. The application reads the schema and uses the configured properties to decide how each field should be displayed and handled.
+
+### A. Non-configuration-driven architecture
+
+In a non-configuration-driven approach, developers manually create each form field inside the component.
+
+For example:
+
+```vue
+<template>
+    <div>
+        <label>Contract Number</label>
+        <input
+            type="text"
+            v-model="contractNumber"
+        />
+
+        <label>Delivery Instructions</label>
+        <textarea
+            v-model="deliveryInstructions"
+        ></textarea>
+    </div>
+</template>
+```
+
+In this approach:
+
+- Each field must be written manually.
+- Adding a new field requires code changes.
+- Developers must manage the field's input and behavior.
+- Similar field implementations may be repeated across different modules.
+
+If the business needs another field, developers may need to update the component and deploy the application again.
+
+### B. Configuration-driven architecture
+
+In a configuration-driven approach, the field details are stored in a schema.
+
+The application reads the schema and generates the required fields dynamically.
+
+For example:
+
+```javascript
+const schemaPayload = [
+    {
+        fieldName: "Contract Number",
+        displayType: "text",
+        required: true
+    },
+    {
+        fieldName: "Delivery Instructions",
+        displayType: "textarea",
+        required: false
+    }
+];
+```
+
+The dynamic field component receives this configuration and renders the corresponding fields.
+
+In this approach:
+
+- Field details are maintained through configuration.
+- The application determines which UI component to display.
+- New fields can be configured without manually writing a separate form element for each field.
+- The same reusable component can support different modules.
+
+### C. Comparison between both architectures
+
+| Property | Non-configuration-driven architecture | Configuration-driven architecture |
+|---|---|---|
+| Field creation | Fields are written manually in code. | Fields are defined through configuration. |
+| Adding a field | Usually requires code changes. | Can be handled through the configuration interface. |
+| Reusability | Similar code may be repeated. | A reusable component handles different fields. |
+| Maintenance | Each component may need individual updates. | Common field-rendering logic can be maintained centrally. |
+| Flexibility | Changes depend on the implementation. | Field behavior can be controlled through configuration. |
+
+### D. Three important parts of configuration-driven architecture
+
+The custom field framework mainly depends on three important parts.
+
+#### 1. Schema payload
+
+The `schemaPayload` contains the configuration details of the custom fields.
+
+It defines the field properties, such as:
+
+- Field name
+- Field type
+- Required status
+- Placeholder
+- Default value
+- Visibility settings
+- Other field-specific configuration
+
+Example:
+
+```javascript
+const schemaPayload = [
+    {
+        fieldName: "Contract Number",
+        displayType: "text",
+        required: true,
+        placeholder: "Enter contract number"
+    },
+    {
+        fieldName: "Delivery Instructions",
+        displayType: "textarea",
+        required: false,
+        placeholder: "Enter delivery instructions"
+    }
+];
+```
+
+The dynamic field component reads these properties to determine how each field should be rendered.
+
+#### 2. Data payload
+
+The `dataPayload` contains the values associated with the custom fields.
+
+For example:
+
+```javascript
+const dataPayload = {
+    "Contract Number": "CNT-1001",
+    "Delivery Instructions": "Deliver before 5 PM"
+};
+```
+
+The data payload is used when displaying existing values in an editing form or when preparing field values for further processing.
+
+The schema describes the field, whereas the data payload contains the value entered for that field.
+
+#### 3. Dynamic field component
+
+The `dynamicFieldsComponent.vue` component is responsible for displaying the configured fields.
+
+It receives the schema and data from the parent component and uses them to generate the appropriate form elements.
+
+The same component can be reused in different modules because it does not depend on a single fixed set of fields.
+
+### Relationship between schema and data
+
+| Property | Schema payload | Data payload |
+|---|---|---|
+| Purpose | Defines the field configuration. | Stores the field values. |
+| Contains | Field name, type, required status, and other settings. | Values entered or selected by the user. |
+| Used for | Determining how a field should be displayed. | Displaying and updating the field value. |
+| Example | `displayType: "text"` | `"Contract Number": "CNT-1001"` |
+
+Both payloads work together to display and manage custom fields.
+
+## 3.3 Dynamic field rendering
+
+Dynamic field rendering is one of the central capabilities of the custom field framework.
+
+The application does not need a separate manually written form element for every configured additional field.
+
+Instead, the reusable component called `dynamicFieldsComponent.vue` receives the field schema and data as inputs. It uses the configuration to determine which fields should be displayed and which UI component should be used.
+
+### How dynamic field rendering works
+
+The rendering process generally involves the following steps:
+
+1. The parent component retrieves the custom field schema.
+2. The parent component prepares the existing field data.
+3. Both the schema and data are passed to `dynamicFieldsComponent.vue`.
+4. The dynamic field component reads the field configuration.
+5. Based on the field type, it selects the corresponding UI component.
+6. The configured field is displayed to the user.
+
+### Role of the parent component
+
+In the Order module, `order-overview-v2.vue` acts as the parent component.
+
+It is responsible for preparing the information required by the dynamic field component.
+
+This includes:
+
+- Retrieving the custom field schema.
+- Preparing the existing custom field values.
+- Passing the schema to the child component.
+- Passing the data to the child component.
+- Receiving updated values from the child component.
+
+### Role of the dynamic field component
+
+The `dynamicFieldsComponent.vue` component acts as a reusable child component.
+
+Its responsibilities include:
+
+- Receiving the schema and data.
+- Reading the field configuration.
+- Identifying the configured field type.
+- Rendering the appropriate UI component.
+- Handling user input.
+- Communicating updated values to the parent component.
+
+### Example of dynamic field rendering
+
+Consider the following schema:
+
+```javascript
+const schemaPayload = [
+    {
+        fieldName: "Contract Number",
+        displayType: "text",
+        required: true
+    },
+    {
+        fieldName: "Delivery Date",
+        displayType: "date",
+        required: false
+    },
+    {
+        fieldName: "Delivery Instructions",
+        displayType: "textarea",
+        required: false
+    }
+];
+```
+
+The dynamic field component reads the `displayType` property of each field.
+
+Based on this property, it determines the UI component that should be displayed.
+
+| Field name | Display type | Rendered component |
+|---|---|---|
+| Contract Number | `text` | Text input |
+| Delivery Date | `date` | Date picker |
+| Delivery Instructions | `textarea` | Text area |
+
+The rendered fields are based on the schema rather than being individually hardcoded inside the Order form.
+
+### How the component receives schema and data
+
+The parent component passes the required information to the child component through props.
+
+Example:
+
+```vue
+<dynamicFieldsComponent
+    :schemaPayload="schemaPayload"
+    :dataPayload="dataPayload"
+/>
+```
+
+In this example:
+
+- `schemaPayload` contains the field configuration.
+- `dataPayload` contains the existing field values.
+- `dynamicFieldsComponent` receives both values through props.
+
+The child component uses these inputs to render the fields and display their corresponding values.
+
+### Field rendering based on configuration
+
+The following is a simplified example of how a component can select a UI element based on the configured field type.
+
+```vue
+<template>
+    <div
+        v-for="field in schemaPayload"
+        :key="field.fieldName"
+    >
+        <label>{{ field.fieldName }}</label>
+
+        <input
+            v-if="field.displayType === 'text'"
+            type="text"
+        />
+
+        <input
+            v-else-if="field.displayType === 'number'"
+            type="number"
+        />
+
+        <input
+            v-else-if="field.displayType === 'date'"
+            type="date"
+        />
+
+        <textarea
+            v-else-if="field.displayType === 'textarea'"
+        ></textarea>
+    </div>
+</template>
+```
+
+This example demonstrates the basic concept of dynamic rendering. The actual implementation may use reusable UI components, additional conditions, and field-specific logic.
+
+## 3.4 Communication between parent and child components
+
+The custom field framework uses Vue component communication to exchange information between the parent and child components.
+
+In the Order module:
+
+- `order-overview-v2.vue` is the parent component.
+- `dynamicFieldsComponent.vue` is the child component.
+
+The parent component prepares the schema and data. The child component uses this information to display the custom fields.
+
+When the user changes a field value, the child component communicates the updated information back to the parent.
+
+### Parent-to-child communication using props
+
+In Vue, props are used to pass data from a parent component to a child component.
+
+The parent component provides the required data through attributes in the child component.
+
+Example:
+
+```vue
+<dynamicFieldsComponent
+    :schemaPayload="schemaPayload"
+    :dataPayload="dataPayload"
+/>
+```
+
+Here, `schemaPayload` and `dataPayload` are passed from the parent component to the child component.
+
+The child component declares these values as props.
+
+Example:
+
+```javascript
+props: {
+    schemaPayload: {
+        type: Array,
+        default: () => []
+    },
+
+    dataPayload: {
+        type: Object,
+        default: () => ({})
+    }
+}
+```
+
+**Purpose of these props:**
+
+| Prop | Purpose |
+|---|---|
+| `schemaPayload` | Provides the custom field configuration. |
+| `dataPayload` | Provides the existing custom field values. |
+
+The child component uses these props to identify the fields and display their values.
+
+### Child-to-parent communication using events
+
+When the user changes a custom field value, the child component needs to communicate the updated information to the parent component.
+
+Vue provides `$emit` to send custom events from a child component to its parent.
+
+Example:
+
+```javascript
+this.$emit("updated-payload", updatedData);
+```
+
+In this example:
+
+- `$emit` is used to send an event.
+- `updated-payload` is the custom event name.
+- `updatedData` contains the updated field information.
+
+The parent component listens for this event.
+
+Example:
+
+```vue
+<dynamicFieldsComponent
+    :schemaPayload="schemaPayload"
+    :dataPayload="dataPayload"
+    @updated-payload="updateFieldValue"
+/>
+```
+
+When the child component emits `updated-payload`, the parent component executes the `updateFieldValue` method.
+
+Example:
+
+```javascript
+methods: {
+    updateFieldValue(updatedData) {
+        this.dataPayload = updatedData;
+    }
+}
+```
+
+This is a simplified example of the communication process. The actual implementation may update or merge the received values based on the application's data structure.
+
+### Important Vue concepts used in communication
+
+| Vue concept | Purpose |
+|---|---|
+| `props` | Passes information from the parent component to the child component. |
+| `$emit` | Sends an event from the child component to the parent component. |
+| Event listener | Allows the parent component to respond to an event emitted by the child. |
+| Method | Executes the required logic when the event is received. |
+
+### Parent and child communication flow
+
+```text
+order-overview-v2.vue
+        |
+        | Passes schemaPayload and dataPayload
+        v
+dynamicFieldsComponent.vue
+        |
+        | Displays configured fields
+        |
+        | User changes a field value
+        v
+Child component prepares updated data
+        |
+        | Emits updated-payload
+        v
+Parent component receives the event
+        |
+        v
+Parent updates the form data
+```
+
+## 3.5 Field validation and visibility rules
+
+The custom field framework supports field-level configuration that controls how a field behaves in the form.
+
+Two important aspects of this configuration are field validation and field visibility.
+
+### A. Field validation
+
+Field validation determines whether the user has entered the required information correctly.
+
+For example, a field can be configured as mandatory. In that case, the user must provide a value before submitting the form.
+
+The field schema may contain a property such as `required` to identify whether the field is mandatory.
+
+Example:
+
+```javascript
+{
+    fieldName: "Contract Number",
+    displayType: "text",
+    required: true
+}
+```
+
+In this example, the Contract Number field is configured as a mandatory field.
+
+### Common validation properties
+
+| Property | Purpose |
+|---|---|
+| `required` | Determines whether the field must contain a value. |
+| `displayType` | Identifies the type of field to be displayed. |
+| `placeholder` | Displays guidance inside the input field. |
+| Default value | Provides an initial value for the field, when configured. |
+
+The exact validation properties available depend on the field type and the application's implementation.
+
+### B. Field visibility
+
+Field visibility determines whether a configured field should be displayed to the user.
+
+Not every configured field needs to be displayed in every situation. Some fields may depend on other field values or configuration conditions.
+
+For example:
+
+- A delivery-related field may be displayed only when delivery is required.
+- A customer-specific field may be displayed only for a particular customer type.
+- An additional field may remain hidden until a condition is satisfied.
+
+The framework can use visibility-related configuration to control whether a field should be rendered.
+
+### Example of a visibility condition
+
+The following is a simplified example:
+
+```javascript
+{
+    fieldName: "Delivery Instructions",
+    displayType: "textarea",
+    required: false,
+    others: {
+        isVisible: true
+    }
+}
+```
+
+Here, `others.isVisible` represents a visibility-related configuration.
+
+The actual application may contain additional conditions that determine whether a field is displayed.
+
+### Visibility condition in the rendering process
+
+A simplified visibility check may look like this:
+
+```javascript
+field.show && field?.others?.isVisible
+```
+
+This condition checks whether:
+
+- `field.show` is true.
+- `field.others.isVisible` is true.
+
+If both conditions are satisfied, the field can be displayed.
+
+The optional chaining operator (`?.`) is used to safely access a property when an intermediate object may be unavailable.
+
+### Difference between validation and visibility
+
+| Property | Field validation | Field visibility |
+|---|---|---|
+| Purpose | Checks whether the entered value meets the required conditions. | Controls whether the field is displayed. |
+| Main concern | User input | Field display |
+| Example | A mandatory Contract Number must contain a value. | Delivery Instructions are displayed only when delivery is required. |
+| Effect | Can prevent form submission when validation fails. | Can hide or display a field based on conditions. |
+
+Validation and visibility are separate concepts. A field can be visible but optional, visible and mandatory, or hidden based on its configured conditions.
+
+## 3.6 Custom logic and data mapping
+
+The custom field framework can use additional logic to control how fields behave and how their values are processed.
+
+This logic helps the application handle field-specific requirements that cannot be managed through basic field configuration alone.
+
+Custom logic may be applied at different levels depending on the requirement.
+
+### A. Field-level custom logic
+
+Field-level custom logic is associated with an individual field.
+
+It controls how a particular field behaves based on its configuration or user input.
+
+Examples include:
+
+- Showing or hiding a field based on another field's value.
+- Applying a condition to a field.
+- Updating a field value based on user input.
+- Handling specific field-related behavior.
+
+For example, a field may be displayed only when the selected Customer Type is Business.
+
+The application checks the configured condition and determines whether the field should be displayed.
+
+### B. Section-level custom logic
+
+Section-level custom logic is applied to a group of fields or a particular section.
+
+It can be used when multiple fields need to follow a common condition or behavior.
+
+Examples include:
+
+- Controlling the visibility of a group of fields.
+- Applying conditions to multiple fields.
+- Managing section-specific behavior.
+- Handling relationships between fields in the same section.
+
+### C. Data mapping
+
+Data mapping is the process of connecting the configured custom field information with the data structure used by the application.
+
+The schema describes the field configuration, while the data payload contains the corresponding values.
+
+The application must identify which value belongs to which configured field when displaying, updating, or submitting the form.
+
+For example:
+
+**Schema payload**
+
+```javascript
+const schemaPayload = [
+    {
+        fieldName: "Contract Number",
+        displayType: "text",
+        required: true
+    }
+];
+```
+
+**Data payload**
+
+```javascript
+const dataPayload = {
+    "Contract Number": "CNT-1001"
+};
+```
+
+The schema identifies the field and its configuration. The data payload contains the value associated with that field.
+
+### D. Updating custom field values
+
+When a user enters or changes a value, the dynamic field component handles the input and communicates the updated data to the parent component.
+
+A simplified method may look like this:
+
+```javascript
+updateFieldValue(field, value) {
+    this.dataChunk[field.fieldName] = value;
+}
+```
+
+This example demonstrates the basic idea of updating a field value. The actual implementation may use a schema key, field identifier, or another mapping property rather than `field.fieldName` directly.
+
+The parent component can then use the updated data when preparing the form submission.
+
+### E. Example of custom logic
+
+Consider a Customer Type field with two possible values:
+
+- Individual
+- Business
+
+When the user selects Business, additional business-related fields may need to be displayed.
+
+The application checks the selected value and applies the corresponding visibility logic.
+
+Simplified example:
+
+```javascript
+if (customerType === "Business") {
+    showBusinessFields = true;
+} else {
+    showBusinessFields = false;
+}
+```
+
+This is a conceptual example of conditional field behavior. The actual implementation may use configured scripts, schema properties, or component methods.
+
+If a custom logic script is available in the application, its complete implementation should be examined before describing its full behavior. A partial script should not be treated as the complete business rule.
+
+### F. Data preparation and initialization
+
+Before the fields are displayed, the application may need to prepare the schema and existing field values.
+
+Methods such as `getSchema()`, `generateSkeletonAndDefaults()`, and `getSchemaDetails()` may be involved in retrieving and preparing the information required by the dynamic field component.
+
+The following examples explain the general purpose of these operations. They are simplified illustrations and should not be treated as exact copies of the application's implementation.
+
+#### Retrieving the schema
+
+```javascript
+async getSchema() {
+    const schema = await this.loadSchemaFromStoreOrAPI();
+
+    this.schemaPayload = schema;
+}
+```
+
+The purpose of this operation is to retrieve the custom field configuration and make it available to the component.
+
+The actual application may retrieve the schema through its store, API calls, or other existing data-loading methods.
+
+#### Preparing default values
+
+```javascript
+generateSkeletonAndDefaults() {
+    this.dataPayload = {};
+
+    this.schemaPayload.forEach(field => {
+        this.dataPayload[field.fieldName] =
+            field.defaultValue || "";
+    });
+}
+```
+
+This simplified example demonstrates how an initial data structure can be prepared using the configured fields.
+
+The actual application may contain additional handling for different field types, default values, and special configurations.
+
+#### Preparing schema details
+
+```javascript
+getSchemaDetails() {
+    // Prepare the field configuration
+    // and the corresponding field data.
+}
+```
+
+This represents the general purpose of schema preparation.
+
+The actual implementation may include additional processing for special field types and configurations, such as site addresses, tables, pricing tables, and default values.
+
+### G. Important methods and properties
+
+| Method or property | Purpose |
+|---|---|
+| `getSchema()` | Retrieves the custom field schema. |
+| `generateSkeletonAndDefaults()` | Helps prepare the initial field data and default values. |
+| `getSchemaDetails()` | Helps prepare the schema information required by the component. |
+| `schemaPayload` | Contains the custom field configuration. |
+| `dataPayload` | Contains the custom field values. |
+| `dataChunk` | Holds or processes field data within the component, depending on the implementation. |
+| `rightLists[schemaFilter]` | Accesses a list using the configured schema filter. |
+| `updateFieldValue()` | Handles updating a field value. |
+| `field.show` | Represents a field display condition. |
+| `field?.others?.isVisible` | Accesses the visibility configuration safely. |
+
+These methods and properties work together to retrieve, prepare, display, and update custom field information. Their exact responsibilities should be understood from the corresponding implementation in the application.
