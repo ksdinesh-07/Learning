@@ -1,6 +1,6 @@
 # Base-tenant
 
-# Custom Fields – User Guide
+# Custom fields – user guide
 
 **Application:** Base-tenant  
 **Module:** Custom Fields  
@@ -10,7 +10,7 @@
 
 ---
 
-## Document Control
+## Document control
 
 | Field | Details |
 |---|---|
@@ -24,16 +24,16 @@
 
 ---
 
-## Table of Contents
+## Table of contents
 
 1. Introduction
    - 1.1 Purpose
-   - 1.2 Intended Audience
+   - 1.2 Intended audience
    - 1.3 Scope
-2. Custom Field Framework Overview
-   - 2.1 Introduction to the Custom Field Framework
-   - 2.2 Purpose of the Framework
-   - 2.3 Understanding Module-Specific Field Requirements
+2. Custom field framework overview
+   - 2.1 Introduction to the custom field framework
+   - 2.2 Purpose of the framework
+   - 2.3 Understanding module-specific field requirements
 
 ---
 
@@ -63,7 +63,7 @@ The module helps users to:
 - **Display Fields Dynamically:** Display configured fields in the relevant module forms without individually developing each field.
 - **Promote Reusability:** Use a common Custom Field framework across supported modules while maintaining separate configurations for each module.
 
-## 1.2 Intended Audience
+## 1.2 Intended audience
 
 This document is intended for users who are responsible for configuring, managing, or using custom fields in the Base-tenant application.
 
@@ -91,17 +91,17 @@ The scope covers:
 
 ---
 
-# 2. Custom Field Framework Overview
+# 2. Custom field framework overview
 
-## 2.1 Introduction to the Custom Field Framework
+## 2.1 Introduction to the custom field framework
 
-### What Is a Framework?
+### What is a framework?
 
 A framework in software development is a structured foundation that provides reusable components, predefined rules, and common functionality for building and managing application features.
 
 It helps developers implement functionalities consistently without developing every component from scratch.
 
-### What Is the Custom Field Framework?
+### What is the custom field framework?
 
 The Custom Field framework in the Base-tenant application is a reusable, configuration-driven mechanism that allows authorized users to create, configure, and manage additional fields across supported application modules.
 
@@ -123,7 +123,7 @@ The application uses these configurations to determine how the fields should be 
 
 This approach reduces the need to individually hardcode additional fields into each module and allows field configurations to be managed through a common interface.
 
-## 2.2 Purpose of the Framework
+## 2.2 Purpose of the framework
 
 The primary purpose of the Custom Field framework is to accommodate changing business requirements by allowing additional fields to be configured without requiring separate development changes for every field.
 
@@ -145,9 +145,9 @@ The Custom Field framework addresses these requirements through the following ca
 - **Consistent Field Rendering:** Uses a common mechanism to display configured fields across supported module forms.
 - **Adaptability:** Helps accommodate changing business requirements through field configuration.
 
-## 2.3 Understanding Module-Specific Field Requirements
+## 2.3 Understanding module-specific field requirements
 
-### What Is a Module?
+### What is a module?
 
 A module is a separate functional section of an application designed to manage a specific business operation.
 
@@ -160,7 +160,7 @@ For example, a SaaS application may contain the following modules:
 - **Accounts Management:** Maintains customer or organization information.
 - **Lead Management:** Manages potential customers and their related information.
 
-### Why Do Different Modules Require Different Fields?
+### Why do different modules require different fields?
 
 Although these modules belong to the same application, they do not collect the same information.
 
@@ -170,11 +170,11 @@ Each module already contains its standard fields. However, organizations may req
 
 These additional requirements can be accommodated through the Custom Field framework.
 
-### Example – Different Field Requirements Across Modules
+### Example – different field requirements across modules
 
 Consider a SaaS application containing the following four modules. Each module requires additional fields based on its business operations.
 
-#### 1. Order Management Module
+#### 1. Order management module
 
 The Order Management module handles customer orders and maintains information related to each order.
 
@@ -189,7 +189,7 @@ The Order Management module handles customer orders and maintains information re
 - Category
 - Order Type
 
-#### 2. Opportunity Management Module
+#### 2. Opportunity management module
 
 The Opportunity Management module manages potential business deals and tracks their progress.
 
@@ -204,7 +204,7 @@ The Opportunity Management module manages potential business deals and tracks th
 - Close Date
 - Owner
 
-#### 3. Accounts Management Module
+#### 3. Accounts management module
 
 The Accounts Management module maintains customer and organization information.
 
@@ -219,7 +219,7 @@ The Accounts Management module maintains customer and organization information.
 - Last Name
 - Cell Number
 
-#### 4. Lead Management Module
+#### 4. Lead management module
 
 The Lead Management module manages information about potential customers and helps track their details.
 
@@ -234,7 +234,7 @@ The Lead Management module manages information about potential customers and hel
 - Email
 - Cell Number
 
-### Understanding the Example
+### Understanding the example
 
 The examples demonstrate that each module requires its own set of additional fields according to its business purpose.
 
@@ -246,11 +246,11 @@ The configured fields can then be organized and displayed within their respectiv
 
 The following sections explain how to access the Custom Field interface and how the configured fields are organized and managed.
 
-## 2.4 Accessing the Custom Field Module
+## 2.4 Accessing the custom field module
 
 The Custom Fields module can be accessed through the Settings area of the Base-tenant application. Users can select the required business module and configure additional fields according to their requirements.
 
-### Navigation Steps
+### Navigation steps
 
 Follow the steps below to access the Custom Fields configuration page:
 
@@ -266,7 +266,7 @@ Follow the steps below to access the Custom Fields configuration page:
 
  After selecting a module, the application displays its Custom Fields configuration page.
 
-## 2.5 Understanding the Custom Field Configuration Page
+## 2.5 Understanding the custom field configuration page
 
 After selecting a business module, the application displays its Custom Fields configuration page. This page provides the interface for organizing and managing additional fields within the selected module.
 
@@ -276,7 +276,7 @@ The following elements are available on the configuration page.
 <img width="1327" height="736" alt="Gemini_Generated_Image_81a7d3f82cb50943" src="https://github.com/user-attachments/assets/60630a46-afc7-493d-a015-bf795aa4048b" />
 
 
-### 2.5.1 Module Name and Page Title
+### 2.5.1 Module name and page title
 
 The top section displays the name of the selected business module along with the **Custom Fields** page title.
 
@@ -284,7 +284,7 @@ The top section displays the name of the selected business module along with the
 - Identifies the module currently being configured.
 - Helps users understand which module's custom fields they are managing.
 
-### 2.5.2 Add Segment
+### 2.5.2 Add segment
 
 The **Add Segment** option allows users to create separate segments within the Custom Fields configuration.
 
@@ -292,7 +292,7 @@ The **Add Segment** option allows users to create separate segments within the C
 - Provides a way to organize field configurations into separate segments.
 - Helps structure the configuration when different segments are required.
 
-### 2.5.3 Show Fields On
+### 2.5.3 Show fields on
 
 The **Show Fields On** option determines the module views in which the configured fields should be displayed.
 
@@ -326,7 +326,7 @@ The **Publish** option is used to apply the configured changes to the selected m
 - Makes the configured changes available according to the application's publishing workflow.
 - Allows users to publish their field configuration after completing the required changes.
 
-### 2.5.6 Table Configuration
+### 2.5.6 Table configuration
 
 The **Table Configuration** option provides access to settings related to how information is displayed in the module's table or landing page.
 
@@ -334,7 +334,7 @@ The **Table Configuration** option provides access to settings related to how in
 - Allows users to manage the presentation of configured information in the table view.
 - Helps control how relevant field information is displayed in the module's records list.
 
-### 2.5.7 Add Section
+### 2.5.7 Add section
 
 The **Add Section** option allows users to create sections within the currently selected tab.
 
@@ -347,7 +347,7 @@ For example, in the Opportunity module, sections such as **Customer Type** and *
 - Improves the organization of the module form.
 - Makes information easier for users to identify and enter.
 
-### 2.5.8 Add Field
+### 2.5.8 Add field
 
 The **Add Field** option allows users to create additional fields within a section.
 
@@ -358,13 +358,13 @@ For example, the Opportunity module may contain fields such as Opportunity Name,
 - Supports different field types based on the information being collected.
 - Helps customize the module form according to business requirements.
 
-## 2.6 Understanding the Field Organization Structure
+## 2.6 Understanding the field organization structure
 
 The Custom Fields configuration page organizes additional fields using a hierarchical structure consisting of **Tabs, Sections, and Fields**.
 
 This structure helps users arrange information logically within a business module. Instead of displaying all fields in a single form, related information can be grouped into categories and sections.
 
-### 2.6.1 Understanding Tabs
+### 2.6.1 Understanding tabs
 
 A **Tab** represents a category of information within a module. It divides the module form into different areas so that users can access related information separately.
 
@@ -382,7 +382,7 @@ Each tab represents a different category of information associated with an oppor
 - Separate different types of information.
 - Make navigation within the form easier.
 
-### 2.6.2 Understanding Sections
+### 2.6.2 Understanding sections
 
 A **Section** is a group of related fields within a tab. It helps organize fields based on their purpose or the type of information they collect.
 
@@ -393,7 +393,7 @@ For example, under the General Information tab of the Opportunity module, sectio
 - Organize information within a tab.
 - Improve the readability and structure of the form.
 
-### 2.6.3 Understanding Fields
+### 2.6.3 Understanding fields
 
 A **Field** is an individual input element used to collect, display, or select specific information in a module.
 
@@ -413,7 +413,7 @@ Each field is designed to capture a particular piece of information.
 - Allow users to enter or select values.
 - Extend the information maintained in a module.
 
-### 2.6.4 Relationship Between Tabs, Sections, and Fields
+### 2.6.4 Relationship between tabs, sections, and fields
 
 Tabs, Sections, and Fields work together to organize the information displayed in a module.
 
@@ -437,13 +437,13 @@ In this structure:
 3. The **Section** groups related fields within a tab.
 4. The **Fields** collect or display individual pieces of information.
 
-## 2.7 Managing Tabs
+## 2.7 Managing tabs
 
 Tabs are used to divide a module form into different categories of information. They help users organize related information separately and make the form easier to navigate.
 
 In the Custom Fields configuration page, users can work with tabs to organize the information required for a particular business module.
 
-### 2.7.1 Purpose of Managing Tabs
+### 2.7.1 Purpose of managing tabs
 
 Managing tabs helps users:
 
@@ -452,7 +452,7 @@ Managing tabs helps users:
 - Improve the navigation and readability of module forms.
 - Maintain a structured layout for custom fields.
 
-### 2.7.2 Adding a Tab
+### 2.7.2 Adding a tab
 
 Users can add a tab when a module requires a new category of information.
 
@@ -460,7 +460,7 @@ For example, in the Opportunity module, a separate tab can be used to organize i
 
 When adding a tab, users should choose a meaningful name that clearly represents the information that will be organized under it.
 
-### 2.7.3 Organizing Information Within a Tab
+### 2.7.3 Organizing information within a tab
 
 After creating a tab, users can organize its information by adding sections and placing related fields inside those sections.
 
@@ -472,7 +472,7 @@ For example:
 
 This structure helps users locate related information easily.
 
-### 2.7.4 Managing Existing Tabs
+### 2.7.4 Managing existing tabs
 
 Users may need to maintain existing tabs when the information requirements of a module change.
 
@@ -480,13 +480,13 @@ Depending on the options available in the application, tab management may includ
 
 Before modifying or removing an existing tab, users should check whether it contains sections or fields that are still required.
 
-## 2.8 Managing Sections
+## 2.8 Managing sections
 
 Sections are used to group related fields within a tab. They help organize information into smaller, meaningful groups, making module forms easier to understand and navigate.
 
 For example, in the Opportunity module, the **General Information** tab may contain sections such as **Customer Type** and **General Info**. Each section can contain fields related to a particular category of information.
 
-### 2.8.1 Purpose of Managing Sections
+### 2.8.1 Purpose of managing sections
 
 Managing sections helps users:
 
@@ -496,7 +496,7 @@ Managing sections helps users:
 - Separate different categories of information.
 - Make it easier to locate and maintain fields.
 
-### 2.8.2 Adding a Section
+### 2.8.2 Adding a section
 
 Users can create a new section within a selected tab using the **Add Section** option available on the Custom Fields configuration page.
 
@@ -508,7 +508,7 @@ When users select Add Section, the application opens the Add Section page. This 
 Each tab provides different options for defining the section's layout and behaviour.
 <img width="1125" height="625" alt="Screenshot 2026-12-17 073624" src="https://github.com/user-attachments/assets/7cbd4698-0658-4085-b948-205b2029c6e1" />
 
-#### A. Configuration
+#### A. configuration
 
 The Configuration tab contains the settings required to define the section's layout, column names, and data arrangement.
 
@@ -550,7 +550,7 @@ This checkbox controls whether the section is displayed in an expandable format.
 
 When enabled, users can expand or collapse the section to view or hide its contents.
 
-#### B. Custom Logic
+#### B. custom logic
 
 The Custom Logic tab provides an input area where users can write custom JavaScript logic for the section.
 
@@ -563,7 +563,7 @@ The input area supports Vanilla JavaScript, allowing users to define additional 
 
 Users should ensure that the JavaScript logic follows the application's supported implementation requirements.
 
-### 2.8.3 Managing Existing Sections
+### 2.8.3 Managing existing sections
 
 Users may need to modify existing sections when the information requirements of a module change.
 
@@ -578,7 +578,7 @@ Managing sections helps users organize related fields within each tab. The Add S
 
 A well-organized section structure improves the presentation of information and makes module forms easier to use and maintain.
 
-## 2.9 Adding and Configuring Custom Fields
+## 2.9 Adding and configuring custom fields
 
 Custom fields allow users to extend a business module by adding additional information fields according to their requirements.
 
@@ -599,14 +599,14 @@ Each tab provides different settings to define the field's properties, visibilit
 The Configuration tab contains the basic settings required to define a custom field and control how it appears in the module.
 <img width="1127" height="623" alt="edit field" src="https://github.com/user-attachments/assets/aedc7f0e-b9a8-4179-bac2-11b378b4a96b" />
 
-#### A. Field Name
+#### A. field name
 
 Defines the unique name used to identify the field within the application.
 <img width="1127" height="625" alt="Screenshot 2026-12-17 080303" src="https://github.com/user-attachments/assets/09d31835-f522-47b3-981c-6c3175d0b16d" />
 
 For example, `customerType` can be used as the field name for a Customer Type field.
 
-#### B. Source – Landing Table
+#### B. source – landing table
 
 The source settings define the field's source path for different landing table views.
 
@@ -618,7 +618,7 @@ The available fields are:
 
 For example, the source path may be `.type.customerType`.
 
-#### C. Label Name
+#### C. label name
 
 Defines the display name shown to users when they view the field.
 
@@ -629,13 +629,13 @@ The configuration supports language-specific labels:
 
 The available language fields allow the application to display field labels in supported languages.
 
-#### D. Description
+#### D. description
 
 Allows users to enter a description explaining the purpose of the field.
 
 The description can help users understand what information should be entered or selected.
 
-#### E. Input Type
+#### E. input type
 
 Determines the type of input control used to display the field in the module form.
 
@@ -643,13 +643,13 @@ For example, the screenshot shows **Radio Select** as the selected input type.
 
 The available input types determine how users interact with the field, such as entering text, selecting an option, or choosing a date.
 
-#### F. Select Label Position
+#### F. select label position
 
 Determines the position in which the field's option labels are displayed.
 
 For example, the screenshot shows **Horizontal** as the selected label position.
 
-#### G. Additional Field Settings
+#### G. additional field settings
 
 The Configuration tab also provides checkboxes to control specific field properties.
 
@@ -661,7 +661,7 @@ The Configuration tab also provides checkboxes to control specific field propert
 | Read Only | Displays the field without allowing users to edit its value. |
 | Tooltip Description | Provides additional explanatory information through a tooltip. |
 
-#### H. Input Value Preference
+#### H. input value preference
 
 This setting determines how the input options or values for a field are provided.
 
@@ -671,17 +671,17 @@ The available options are:
 - **Choose from Picklist:** Allows users to select values from a configured picklist.
 - **Dynamic:** Allows input values to be provided dynamically.
 
-#### I. Values
+#### I. values
 
 The Values area allows users to add the options that should be available for selection in the field.
 
 For example, a Customer Type field may contain options representing different customer categories.
 
-#### J. Enable Sort
+#### J. enable sort
 
 This checkbox enables sorting for the configured field values.
 
-### 2.9.2 Visibility Rule
+### 2.9.2 Visibility rule
 
 The Visibility Rule tab allows users to define conditions that control when a custom field should be displayed.
 
@@ -690,13 +690,13 @@ A visibility rule can be enabled or disabled using the toggle provided on the pa
 The page displays the field name and input type for reference while configuring the rule.
 <img width="1124" height="626" alt="Screenshot 2026-12-17 080426" src="https://github.com/user-attachments/assets/ac5e021e-52ae-4e74-beb8-130663befc57" />
 
-#### A. Enable Visibility Rule
+#### A. enable visibility rule
 
 The toggle controls whether the visibility rule is active.
 
 When enabled, the configured conditions determine the field's visibility.
 
-#### B. Condition Matching
+#### B. condition matching
 
 The **When** option determines how multiple conditions are evaluated.
 
@@ -705,7 +705,7 @@ The available matching options shown in the interface include:
 - **All:** Requires all configured conditions to match.
 - **Any:** Allows the rule to match when at least one configured condition matches.
 
-#### C. Rule Configuration
+#### C. rule configuration
 
 Each rule allows users to select a field and define a condition for evaluating its value.
 
@@ -716,13 +716,13 @@ For example, the screenshot shows:
 
 This means the rule checks whether the selected Contact type field has an empty value.
 
-#### D. Add Condition
+#### D. add condition
 
 The **Add Condition** option allows users to add additional conditions to the visibility rule.
 
 Multiple conditions can be combined using the selected All or Any matching option.
 
-#### E. Action
+#### E. action
 
 The final dropdown determines the action to perform when the configured conditions are satisfied.
 
@@ -730,7 +730,7 @@ The screenshot shows **Show field** as the selected action.
 
 This allows users to control whether the custom field is displayed based on the configured conditions.
 
-### 2.9.3 Field Validation
+### 2.9.3 Field validation
 
 The Field Validation tab allows users to define conditions for validating the value entered or selected in a custom field.
 
@@ -739,13 +739,13 @@ These rules help ensure that the information provided by users meets the configu
 A toggle is available to enable or disable field validation.
 <img width="1125" height="626" alt="Screenshot 2026-12-17 080545" src="https://github.com/user-attachments/assets/970d8279-96dc-42f0-a1bb-dc38012e1d4a" />
 
-#### A. Enable Field Validation
+#### A. enable field validation
 
 The toggle controls whether the configured validation rules are active.
 
 When enabled, the application evaluates the configured validation conditions.
 
-#### B. Rule Configuration
+#### B. rule configuration
 
 Users can select a condition to determine when validation should be applied.
 
@@ -753,25 +753,25 @@ For example, the screenshot shows **Is empty** as the selected condition.
 
 This condition checks whether the field has been left without a value.
 
-#### C. Validation Message – English
+#### C. validation message – english
 
 Allows users to enter the validation message displayed in English when the configured validation condition is met.
 
 The screenshot indicates that this field is mandatory.
 
-#### D. Validation Message – French
+#### D. validation message – french
 
 Allows users to provide the corresponding validation message in French.
 
 This supports displaying validation messages in different supported languages.
 
-#### E. Add Condition
+#### E. add condition
 
 The **Add Condition** option allows users to configure additional validation conditions.
 
 This provides flexibility when a field requires more than one validation rule.
 
-### 2.9.4 Custom Logic
+### 2.9.4 Custom logic
 
 The Custom Logic tab provides an area for defining additional behaviour for a custom field through custom logic.
 <img width="1127" height="620" alt="Screenshot 2026-12-17 080716" src="https://github.com/user-attachments/assets/e25969fb-9c03-400b-be1c-fcd4eb28349e" />
@@ -780,9 +780,325 @@ It is intended for cases where the standard field configuration, visibility rule
 
 The exact input options and supported JavaScript implementation should be documented based on the Custom Logic tab in the application.
 
-### 2.9.5 Saving Field Configuration
+### 2.9.5 Saving field configuration
 
 After configuring the required field properties and rules, users can select the **Save** option to save the field configuration.
 
 The **Cancel** option allows users to exit the configuration page without proceeding with the save action.
+
+## 2.10 Managing segments
+
+Segments provide an additional way to organize the Custom Fields configuration within a selected business module.
+
+The **Add Segment** option is available on the Custom Fields configuration page. Users can create segments by providing the required details, selecting a table type, and specifying the associated schema name.<img width="1127" height="628" alt="Screenshot 2026-12-17 081434" src="https://github.com/user-attachments/assets/2af540d7-9fa7-45df-aa28-1a76b1627612" />
+
+### 2.10.1 Purpose of segments
+
+Managing segments helps users organize the Custom Fields configuration according to the requirements of a business module.
+
+Segments provide the following benefits:
+
+- Organize configuration into separate segments.
+- Identify different segments using meaningful names and icons.
+- Control the display order of segments.
+- Specify the table type for a segment.
+- Associate a schema name with the segment.
+
+### 2.10.2 Adding a segment
+
+Users can create a new segment by selecting the **Add Segment** option available on the Custom Fields configuration page.
+
+When users select this option, the application opens the **Add Segment** window. This window contains the following configuration fields.
+
+#### A. segment name
+
+The Segment Name field allows users to enter the name of the segment.
+
+The name should clearly identify the purpose or category of the segment within the selected module.
+
+**Example:** Customer Information.
+
+#### B. icon name
+
+The Icon Name field allows users to specify the icon associated with the segment.
+
+The icon helps visually identify the segment within the application interface.
+
+#### C. position
+
+The Position field determines the order in which the segment is arranged within the module.
+
+Users can specify a position to control where the segment appears in relation to other segments.
+
+**Example:** Entering `2` assigns the segment the second position in the configured order.
+
+#### D. table type
+
+The Table Type option determines the table structure selected for the segment.
+
+The available options are:
+
+- **Single:** Selects a single-table type for the segment.
+- **Multiple:** Selects a multiple-table type for the segment.
+
+Users should choose the appropriate option based on the required data structure.
+
+#### E. schema name
+
+The Schema Name field allows users to enter the schema name associated with the segment.
+
+It identifies the schema associated with the segment's data configuration.
+
+Users should provide the appropriate schema name according to the application's configuration requirements.
+
+#### F. add and cancel
+
+After entering the required information, users can select one of the following actions:
+
+- **Add:** Creates the segment using the provided configuration.
+- **Cancel:** Closes the Add Segment window without adding the segment.
+
+The close icon in the top-right corner can also be used to close the window.
+
+### 2.10.3 Expected result
+
+After successfully adding the segment, it becomes available within the Custom Fields configuration page.
+
+The segment is arranged according to its configured position and associated settings.
+
+### 2.10.4 Managing existing segments
+
+Users may need to review or modify existing segments when the configuration requirements of a module change.
+
+Before modifying or removing a segment, users should review its associated configuration to ensure that the changes do not affect information that is still required.
+
+These settings help users organize and maintain the Custom Fields configuration according to the requirements of the selected business module.
+
+## 2.11 Configuring table configuration
+
+Table Configuration allows users to customize the fields displayed in the landing table of a selected business module.
+
+It provides options to select the required table, choose the table data view, add or remove displayed fields, and control whether fields are available in the filter.
+
+Users can access this configuration by selecting the **Table Configuration** option on the Custom Fields configuration page.
+
+When users select this option, the application opens the Table Configuration panel.<img width="1127" height="624" alt="Screenshot 2026-12-17 081706" src="https://github.com/user-attachments/assets/2aedb573-358e-4f33-a444-9a71c4a294e8" />
+
+
+### 2.11.1 Purpose of table configuration
+
+Table Configuration helps users customize the presentation of records within a module's landing table.
+
+It provides the following capabilities:
+
+- Select the table view to configure.
+- Choose the data view for the selected table.
+- Select the fields to display in the table.
+- Control which fields are available for filtering.
+- Organize the fields displayed in the table.
+
+### 2.11.2 Understanding the table configuration panel
+
+The Table Configuration panel contains the following options.
+
+#### A. choose table
+
+The **Choose Table** dropdown allows users to select the landing table for which they want to configure the displayed fields.
+
+For example, the screenshot shows **Landing table (All)** as the selected option.
+
+This allows users to configure the fields displayed in the All records landing table.
+
+#### B. table data view
+
+The **Table Data View** dropdown allows users to select the data view associated with the selected table.
+
+For example, the screenshot shows **Record view (Parent Order Level) table** as the selected option.
+
+The selected data view determines the table structure for which the field configuration is being managed.
+
+#### C. available fields
+
+The **Available Fields** section displays the fields that can be added to the selected table.
+
+Users can select the required fields from this section to include them in the table configuration.
+
+Each available field is displayed with its field name and, where provided, its associated source path.
+
+For example, the screenshot displays fields such as:
+
+- Contact details
+- Choose contact
+- Title
+- Contact type
+- First name
+- Last name
+- Email ID
+- Cell phone
+
+This section helps users identify the fields that can be included in the landing table.
+
+#### D. show in filter
+
+The **Show in Filter** option allows users to control whether an available field is displayed as a filter option.
+
+A toggle is provided for each applicable field.
+
+When enabled, the corresponding field is configured to be available in the filter area.
+
+This helps users filter records based on relevant field information.
+
+#### E. table fields
+
+The **Table Fields** section displays the fields selected for inclusion in the landing table.
+
+These fields determine which information is displayed as columns in the table.
+
+For example, the screenshot shows the following table fields:
+
+- ID
+- Opportunity name
+- Account name
+- Status
+- Site Address
+
+Each table field displays its associated source configuration.
+
+The drag handle displayed beside each field allows users to change the field order within the table.
+
+This helps users arrange the table columns according to their requirements.
+
+### 2.11.3 Adding and organizing table fields
+
+Users can configure the landing table by selecting the required fields from the Available Fields section.
+
+The selected fields are included in the Table Fields section.
+
+Users can organize the selected fields using the available ordering controls.
+
+This allows users to determine which information should appear in the table and how the columns should be arranged.
+
+### 2.11.4 Configuring filter fields
+
+Users can enable the **Show in Filter** option for the fields that should be available for filtering.
+
+This provides a way to make relevant field information available when users need to search or narrow down records in the module.
+
+### 2.11.5 Saving table configuration
+
+After completing the required table configuration, users can select one of the following actions:
+
+- **Save:** Saves the configured table fields and filter settings.
+- **Cancel:** Closes the Table Configuration panel without saving the current changes.
+
+  ## 2.12 Publishing Custom Field Configuration
+
+After completing the Custom Fields configuration, users can publish the changes to apply them to the selected business module.
+
+The **Publish** option is available on the Custom Fields configuration page. It is used to make the configured changes available according to the application's publishing workflow.<img width="1124" height="623" alt="Screenshot 2026-12-17 082159" src="https://github.com/user-attachments/assets/f723907c-8604-4848-aa63-95d6c7349c92" />
+
+### 2.12.1 Purpose of publishing
+
+Publishing is the step used to apply the completed Custom Fields configuration.
+
+It helps make the configured changes available for use in the selected business module.
+
+### 2.12.2 Before publishing
+
+Before publishing, users should review the complete configuration to ensure that all required settings have been provided.
+
+The following items should be checked:
+
+- **Segments:** Verify the segment names, icons, positions, table types, and schema names.
+- **Tabs:** Ensure that the required tabs are configured.
+- **Sections:** Check that sections are organized under the appropriate tabs.
+- **Fields:** Verify field names, labels, input types, and other field properties.
+- **Visibility Rules:** Review the conditions controlling field visibility.
+- **Field Validation:** Verify the configured validation conditions and messages.
+- **Custom Logic:** Review any custom logic added to sections or fields.
+- **Table Configuration:** Confirm that the required table fields and filter options are configured correctly.
+
+### 2.12.3 Publishing the configuration
+
+Follow the steps below to publish the Custom Fields configuration:
+
+1. Open the Custom Fields configuration page for the required module.
+2. Review the configured segments, tabs, sections, and fields.
+3. Verify the Table Configuration settings.
+4. Ensure that the required changes have been completed.
+5. Select the **Publish** option.
+6. Follow any confirmation or additional steps displayed by the application.
+
+## 2.13 Viewing and using custom fields in the selected module
+
+After publishing the Custom Fields configuration, users can access the configured fields through the supported views of the selected business module.
+
+The custom fields are displayed according to their configuration settings, including field type, mandatory status, visibility rules, and other properties.
+
+For example, when custom fields are configured for the Opportunity module, users can access them while creating or editing an opportunity record.
+
+### 2.13.1 Viewing custom fields in the create view
+
+The Create view allows users to enter information when creating a new record.
+
+When users open the Create page of the selected module, the configured custom fields are displayed in their respective tabs and sections, according to the configuration.
+
+Users can interact with the fields based on their input types.
+
+For example:
+- Text fields allow users to enter text.
+- Radio Select fields allow users to select an available option.
+- Multi Line Text fields allow users to enter longer descriptions.
+- Mandatory fields require users to provide a value.
+
+The fields may also follow configured visibility rules and other field properties.
+
+### 2.13.2 Viewing custom fields in the edit view
+
+The Edit view allows users to update information associated with an existing record.
+
+When users open an existing record for editing, the configured custom fields are displayed according to their settings.
+
+Users can update the field values where editing is permitted.
+
+Fields configured as **Read Only** cannot be modified by users through the form.
+
+### 2.13.3 Understanding field behaviour
+
+The behaviour of each custom field depends on its configuration.
+
+| Configuration | Behaviour in the Module |
+|---|---|
+| Mandatory | Requires the user to provide a value. |
+| Hide Field | Controls whether the field is displayed. |
+| Hide Field in Create Mode | Hides the field in the Create view. |
+| Read Only | Prevents users from editing the field value. |
+| Visibility Rule | Controls field visibility based on configured conditions. |
+| Field Validation | Checks field values against configured validation conditions. |
+| Tooltip Description | Provides additional information about the field. |
+
+### 2.13.4 Viewing custom fields in the landing table
+
+Custom fields configured through Table Configuration can also be displayed in the selected module's landing table.
+
+The displayed columns depend on the fields selected in the Table Fields section.
+
+Users can view the configured information in the corresponding table view.
+
+Fields enabled through **Show in Filter** can also be made available for filtering records.
+
+### 2.13.5 Example: opportunity module
+
+Consider an Opportunity record containing the following custom fields:
+
+- Customer Type
+- Description
+- Estimated Value
+- Close Date
+
+When a user creates an Opportunity record, these fields can be displayed within their configured tabs and sections.
+
+The user can enter or select the required information and save the record.
+
+When the same record is opened in the Edit view, the saved custom field values can be displayed for review or modification, depending on the field configuration.
 
