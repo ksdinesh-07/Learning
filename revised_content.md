@@ -437,3 +437,352 @@ In this structure:
 3. The **Section** groups related fields within a tab.
 4. The **Fields** collect or display individual pieces of information.
 
+## 2.7 Managing Tabs
+
+Tabs are used to divide a module form into different categories of information. They help users organize related information separately and make the form easier to navigate.
+
+In the Custom Fields configuration page, users can work with tabs to organize the information required for a particular business module.
+
+### 2.7.1 Purpose of Managing Tabs
+
+Managing tabs helps users:
+
+- Organize information into meaningful categories.
+- Separate different types of information within a module.
+- Improve the navigation and readability of module forms.
+- Maintain a structured layout for custom fields.
+
+### 2.7.2 Adding a Tab
+
+Users can add a tab when a module requires a new category of information.
+
+For example, in the Opportunity module, a separate tab can be used to organize information related to site details or product details.
+
+When adding a tab, users should choose a meaningful name that clearly represents the information that will be organized under it.
+
+### 2.7.3 Organizing Information Within a Tab
+
+After creating a tab, users can organize its information by adding sections and placing related fields inside those sections.
+
+For example:
+
+- **Tab:** General Information
+- **Section:** General Info
+- **Fields:** Opportunity Name, Account Name, First Name
+
+This structure helps users locate related information easily.
+
+### 2.7.4 Managing Existing Tabs
+
+Users may need to maintain existing tabs when the information requirements of a module change.
+
+Depending on the options available in the application, tab management may include editing tab details, changing the organization of tabs, or removing tabs that are no longer required.
+
+Before modifying or removing an existing tab, users should check whether it contains sections or fields that are still required.
+
+## 2.8 Managing Sections
+
+Sections are used to group related fields within a tab. They help organize information into smaller, meaningful groups, making module forms easier to understand and navigate.
+
+For example, in the Opportunity module, the **General Information** tab may contain sections such as **Customer Type** and **General Info**. Each section can contain fields related to a particular category of information.
+
+### 2.8.1 Purpose of Managing Sections
+
+Managing sections helps users:
+
+- Group related fields based on their purpose.
+- Organize information within a tab.
+- Improve the readability of module forms.
+- Separate different categories of information.
+- Make it easier to locate and maintain fields.
+
+### 2.8.2 Adding a Section
+
+Users can create a new section within a selected tab using the **Add Section** option available on the Custom Fields configuration page.
+
+When users select Add Section, the application opens the Add Section page. This page contains two tabs:
+
+1. Configuration
+2. Custom Logic
+
+Each tab provides different options for defining the section's layout and behaviour.
+<img width="1125" height="625" alt="Screenshot 2026-12-17 073624" src="https://github.com/user-attachments/assets/7cbd4698-0658-4085-b948-205b2029c6e1" />
+
+#### A. Configuration
+
+The Configuration tab contains the settings required to define the section's layout, column names, and data arrangement.
+
+**1. Select Section Layout**
+
+This option determines how the fields within the section are arranged.
+
+The dropdown provides two options:
+
+- **One Layout:** Displays the section fields using a single-column layout.
+- **Two Layout:** Displays the section fields using a two-column layout.
+
+**2. Column Name – English**
+
+Allows users to enter the column name in English.
+
+**3. Column Name – French**
+
+Allows users to enter the column name in French.
+
+**4. Column Name – Spanish**
+
+Allows users to enter the column name in Spanish.
+
+These options allow users to define column names in different supported languages.
+
+**5. Data Layout**
+
+This option determines how the section's data is organized.
+
+The available options are:
+
+- **Single Section:** Used to configure a section that appears as a single section.
+- **Repeatable Section:** Used when the section needs to support repeated sets of information.
+
+**6. Show as Expandable Section**
+
+This checkbox controls whether the section is displayed in an expandable format.
+
+When enabled, users can expand or collapse the section to view or hide its contents.
+
+#### B. Custom Logic
+
+The Custom Logic tab provides an input area where users can write custom JavaScript logic for the section.
+
+The input area supports Vanilla JavaScript, allowing users to define additional behaviour based on their requirements.
+
+**Purpose:**
+- Allows users to implement custom section-level logic.
+- Supports JavaScript-based behaviour.
+- Provides flexibility to extend the section's functionality beyond the standard configuration options.
+
+Users should ensure that the JavaScript logic follows the application's supported implementation requirements.
+
+### 2.8.3 Managing Existing Sections
+
+Users may need to modify existing sections when the information requirements of a module change.
+
+The Custom Fields configuration page provides section-level controls, such as editing and deleting sections.
+
+- **Edit Section:** Used to modify the details of an existing section.
+- **Delete Section:** Used to remove a section that is no longer required.
+
+Before deleting a section, users should review the fields associated with it to avoid removing information that is still needed.
+
+Managing sections helps users organize related fields within each tab. The Add Section page provides configuration options to control the section layout, multilingual column names, data arrangement, and expandable behaviour. It also provides a Custom Logic area for implementing additional behaviour using Vanilla JavaScript.
+
+A well-organized section structure improves the presentation of information and makes module forms easier to use and maintain.
+
+## 2.9 Adding and Configuring Custom Fields
+
+Custom fields allow users to extend a business module by adding additional information fields according to their requirements.
+
+Users can add a field within a section using the **Add Field** option on the Custom Fields configuration page. After selecting this option, the application opens the field configuration page.
+<img width="1074" height="632" alt="add fields" src="https://github.com/user-attachments/assets/bfedbc33-16ee-4838-8819-c14961ca1329" />
+
+The field configuration page contains four tabs:
+
+1. Configuration
+2. Visibility Rule
+3. Field Validation
+4. Custom Logic
+
+Each tab provides different settings to define the field's properties, visibility conditions, validation rules, and additional behaviour.
+
+### 2.9.1 Configuration
+
+The Configuration tab contains the basic settings required to define a custom field and control how it appears in the module.
+<img width="1127" height="623" alt="edit field" src="https://github.com/user-attachments/assets/aedc7f0e-b9a8-4179-bac2-11b378b4a96b" />
+
+#### A. Field Name
+
+Defines the unique name used to identify the field within the application.
+<img width="1127" height="625" alt="Screenshot 2026-12-17 080303" src="https://github.com/user-attachments/assets/09d31835-f522-47b3-981c-6c3175d0b16d" />
+
+For example, `customerType` can be used as the field name for a Customer Type field.
+
+#### B. Source – Landing Table
+
+The source settings define the field's source path for different landing table views.
+
+The available fields are:
+
+- **Source – Landing Table (All):** Defines the source path for the All view.
+- **Source – Landing Table (Organization):** Defines the source path for the Organization view.
+- **Source – Landing Table (Individual):** Defines the source path for the Individual view.
+
+For example, the source path may be `.type.customerType`.
+
+#### C. Label Name
+
+Defines the display name shown to users when they view the field.
+
+The configuration supports language-specific labels:
+
+- **Label Name – English:** Defines the field label in English.
+- **Label Name – French:** Defines the field label in French.
+
+The available language fields allow the application to display field labels in supported languages.
+
+#### D. Description
+
+Allows users to enter a description explaining the purpose of the field.
+
+The description can help users understand what information should be entered or selected.
+
+#### E. Input Type
+
+Determines the type of input control used to display the field in the module form.
+
+For example, the screenshot shows **Radio Select** as the selected input type.
+
+The available input types determine how users interact with the field, such as entering text, selecting an option, or choosing a date.
+
+#### F. Select Label Position
+
+Determines the position in which the field's option labels are displayed.
+
+For example, the screenshot shows **Horizontal** as the selected label position.
+
+#### G. Additional Field Settings
+
+The Configuration tab also provides checkboxes to control specific field properties.
+
+| Option | Description |
+|---|---|
+| Mandatory | Marks the field as required. |
+| Hide Field | Controls whether the field is hidden in the form. |
+| Hide Field in Create mode | Hides the field specifically in the Create view. |
+| Read Only | Displays the field without allowing users to edit its value. |
+| Tooltip Description | Provides additional explanatory information through a tooltip. |
+
+#### H. Input Value Preference
+
+This setting determines how the input options or values for a field are provided.
+
+The available options are:
+
+- **Enter Manually:** Allows users to provide the input values manually.
+- **Choose from Picklist:** Allows users to select values from a configured picklist.
+- **Dynamic:** Allows input values to be provided dynamically.
+
+#### I. Values
+
+The Values area allows users to add the options that should be available for selection in the field.
+
+For example, a Customer Type field may contain options representing different customer categories.
+
+#### J. Enable Sort
+
+This checkbox enables sorting for the configured field values.
+
+### 2.9.2 Visibility Rule
+
+The Visibility Rule tab allows users to define conditions that control when a custom field should be displayed.
+
+A visibility rule can be enabled or disabled using the toggle provided on the page.
+
+The page displays the field name and input type for reference while configuring the rule.
+<img width="1124" height="626" alt="Screenshot 2026-12-17 080426" src="https://github.com/user-attachments/assets/ac5e021e-52ae-4e74-beb8-130663befc57" />
+
+#### A. Enable Visibility Rule
+
+The toggle controls whether the visibility rule is active.
+
+When enabled, the configured conditions determine the field's visibility.
+
+#### B. Condition Matching
+
+The **When** option determines how multiple conditions are evaluated.
+
+The available matching options shown in the interface include:
+
+- **All:** Requires all configured conditions to match.
+- **Any:** Allows the rule to match when at least one configured condition matches.
+
+#### C. Rule Configuration
+
+Each rule allows users to select a field and define a condition for evaluating its value.
+
+For example, the screenshot shows:
+
+- Field: Contact type
+- Condition: Is empty
+
+This means the rule checks whether the selected Contact type field has an empty value.
+
+#### D. Add Condition
+
+The **Add Condition** option allows users to add additional conditions to the visibility rule.
+
+Multiple conditions can be combined using the selected All or Any matching option.
+
+#### E. Action
+
+The final dropdown determines the action to perform when the configured conditions are satisfied.
+
+The screenshot shows **Show field** as the selected action.
+
+This allows users to control whether the custom field is displayed based on the configured conditions.
+
+### 2.9.3 Field Validation
+
+The Field Validation tab allows users to define conditions for validating the value entered or selected in a custom field.
+
+These rules help ensure that the information provided by users meets the configured requirements.
+
+A toggle is available to enable or disable field validation.
+<img width="1125" height="626" alt="Screenshot 2026-12-17 080545" src="https://github.com/user-attachments/assets/970d8279-96dc-42f0-a1bb-dc38012e1d4a" />
+
+#### A. Enable Field Validation
+
+The toggle controls whether the configured validation rules are active.
+
+When enabled, the application evaluates the configured validation conditions.
+
+#### B. Rule Configuration
+
+Users can select a condition to determine when validation should be applied.
+
+For example, the screenshot shows **Is empty** as the selected condition.
+
+This condition checks whether the field has been left without a value.
+
+#### C. Validation Message – English
+
+Allows users to enter the validation message displayed in English when the configured validation condition is met.
+
+The screenshot indicates that this field is mandatory.
+
+#### D. Validation Message – French
+
+Allows users to provide the corresponding validation message in French.
+
+This supports displaying validation messages in different supported languages.
+
+#### E. Add Condition
+
+The **Add Condition** option allows users to configure additional validation conditions.
+
+This provides flexibility when a field requires more than one validation rule.
+
+### 2.9.4 Custom Logic
+
+The Custom Logic tab provides an area for defining additional behaviour for a custom field through custom logic.
+<img width="1127" height="620" alt="Screenshot 2026-12-17 080716" src="https://github.com/user-attachments/assets/e25969fb-9c03-400b-be1c-fcd4eb28349e" />
+
+It is intended for cases where the standard field configuration, visibility rules, and validation options do not cover the required behaviour.
+
+The exact input options and supported JavaScript implementation should be documented based on the Custom Logic tab in the application.
+
+### 2.9.5 Saving Field Configuration
+
+After configuring the required field properties and rules, users can select the **Save** option to save the field configuration.
+
+The **Cancel** option allows users to exit the configuration page without proceeding with the save action.
+
