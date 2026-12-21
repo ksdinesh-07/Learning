@@ -1,10 +1,9 @@
-# Base-tenant
+# Halleyx BSS
 
 # Fields – user guide
 
-**Application:** Halleyx BSS SaaS platform  
+**Application:** Halleyx BSS 
 **Module:** Fields  
-**Last Updated:** 14.12.2026  
 **Document Version:** 1.0  
 **Document Status:** Draft
 
@@ -18,8 +17,6 @@
 | Application Name | Halleyx BSS SaaS platform |
 | Module Name | Fields |
 | Document Version | 1.0 |
-| Created Date | 14.12.2026 |
-| Last Updated | 14.12.2026 |
 | Document Status | Draft |
 
 ---
@@ -42,7 +39,7 @@ The Fields module in the Halleyx BSS SaaS platform provides a centralized way to
 
 Different application modules handle different business operations and therefore require different types of information. For example, the Order module may contain predefined fields for customer and delivery details, while the Payment module may contain predefined fields for payment methods, transaction references, amounts, and payment dates. Organizations may also have additional requirements for collecting and managing information beyond the standard fields available in these modules.
 
-The Fields module helps address these requirements by allowing authorized users to manage the available predefined fields and configure additional fields for supported application modules. Users can organize fields, configure their properties, define mandatory settings, control field visibility, establish validation rules, and specify selectable options where applicable.
+The Fields module helps address these requirements by allowing authorized users to manage the available predefined fields and configure additional fields for supported application modules. Users can organize fields, configure their properties, define mandatory settings, control field visibility, establish validation rules.
 
 The module also provides options to manage how configured fields are displayed in application forms and landing tables. These configurations can be published and made available in their respective supported modules, where the fields are displayed dynamically through a common Field framework.
 
@@ -50,7 +47,7 @@ This approach provides flexibility in managing field requirements, reduces the n
 
 ## 1.1 Purpose
 
-The purpose of the Fields module is to provide a flexible and reusable framework for managing predefined and additional fields according to the requirements of different organizations and application modules within the Halleyx BSS SaaS platform.
+The purpose of the Fields module is to provide a flexible and reusable framework for managing predefined and additional fields according to the requirements of different organizations and application modules within the Halleyx BSS platform.
 
 The module helps users to:
 
@@ -63,7 +60,7 @@ The module helps users to:
 
 ## 1.2 Intended audience
 
-This document is intended for users who are responsible for configuring, managing, or using field configurations in the Base-tenant application.
+This document is intended for users who are responsible for configuring, managing, or using field configurations in the Halleyx BSS.
 
 It is particularly useful for:
 
@@ -84,7 +81,7 @@ The scope covers:
 - **Configuring Properties:** Defining field names, types, mandatory settings, visibility, and selectable options.
 - **Understanding Validation:** Learning how input values are validated based on configured rules.
 - **Managing Table Presentation:** Selecting fields for module landing tables, arranging their display order, and configuring filter options.
-- **Publishing Changes:** Saving configurations and publishing the changes to the respective application modules.
+- **Save Changes:** Saving configurations and publishing the changes to the respective application modules.
 
 # 2. Fields framework overview
 
@@ -98,7 +95,7 @@ It helps maintain consistency across different parts of an application and reduc
 
 ### What is the Fields framework?
 
-The Fields framework in the Halleyx BSS SaaS platform provides a centralized interface to organize, configure, and manage field information across supported application modules.
+The Fields framework in the Halleyx BSS platform provides a centralized interface to organize, configure, and manage field information across supported application modules.
 
 Different application modules handle different business operations and require different types of information. The Fields framework allows authorized users to manage these requirements through a common configuration interface.
 
@@ -111,11 +108,12 @@ The framework supports the following major functionalities:
 - **Segment Management:** Allows users to create segments to organize field configurations within a module. Users can define segment details such as its name, icon, position, and table type.
 - **Tab Management:** Allows users to create tabs within the configuration to divide information into different categories and make navigation easier.
 - **Section Management:** Allows users to create sections within tabs to group related fields and maintain an organized layout.
-- **Field Management:** Allows users to add and configure fields within sections. Users can define field properties such as names, labels, types, mandatory settings, default values, and other available options.
+- **Field Management:** Allows users to add and configure fields within sections. Users can define field properties such as names, labels, types and other available options.
 - **Visibility and Validation:** Provides options to define conditions that control when fields are displayed and how user-entered information is validated.
-- **<img width="1339" height="736" alt="Gemini_Generated_Image_20753dc2885e5014" src="https://github.com/user-attachments/assets/f8fc10c6-593c-4343-8b0d-2595f0d0185b" /> Logic:** Supports additional field behaviour through custom logic and data mapping options.
+  <img width="1326" height="736" alt="Gemini_Generated_Image_3441e307b4675028" src="https://github.com/user-attachments/assets/0fef1dad-da3a-4aa9-a4f7-bbdcd1625688" />
+- ** Custom Logic:** Supports additional field behaviour through custom logic and data mapping options.
 - **Table Configuration:** Allows users to select the fields displayed in the module landing tables, arrange their display order, and configure filter options.
-- **Save and Publish:** Allows users to save configuration changes and publish them to the respective application modules.
+- **Save ** Allows users to save configuration changes to the respective application modules.
 
 The framework uses these configurations to determine how field information is organized, displayed, and handled within the supported application modules.
 
@@ -133,12 +131,12 @@ The framework supports the following objectives:
 
 - **Centralized Management:** Provides a common interface for managing field configurations across supported application modules.
 - **Flexible Organization:** Allows users to organize information using segments, tabs, and sections.
-- **Field Configuration:** Provides options to configure field properties, including field names, labels, types, mandatory settings, and selectable options.
+- **Field Configuration:** Provides options to configure field properties, including field names, labels, types and etc.
 - **Controlled Field Behaviour:** Allows users to define visibility conditions, validation rules, and additional behaviour through custom logic.
 - **Module-specific Configuration:** Supports separate field configurations based on the requirements of individual application modules.
 - **Table Customization:** Allows users to control which fields appear in landing tables and how they are arranged.
 - **Dynamic Field Display:** Uses the configured information to display fields within the relevant module forms and landing tables.
-- **Configuration Publishing:** Allows users to save configuration changes and publish them to the respective application modules.
+- **Save Configuration :** Allows users to save configuration changes and publish them to the respective application modules.
 - **Reduced Development Effort:** Reduces the need for individual development changes whenever supported field configurations need to be adjusted.
 
 By providing these capabilities through a common framework, the application can accommodate different business requirements while maintaining a consistent approach to field management.
@@ -292,7 +290,6 @@ The general workflow is:
 6. **Configure Field Behaviour:** Set visibility rules, validation conditions, and custom logic where required.
 7. **Configure Tables:** Select and arrange the fields that should appear in the module landing table.
 8. **Save Configuration:** Save the changes made to the configuration.
-9. **Publish Configuration:** Publish the saved changes to make them available in the respective application module.
 
 After publishing, the application uses the updated configuration to display and handle the corresponding information within the supported module.
 
@@ -300,7 +297,7 @@ The following sections explain each configuration option and its usage in detail
 
 ## 2.7 Accessing the Field module
 
-The Fields module can be accessed through the Settings area of the Halleyx BSS SaaS. Users can select the required business module and configure additional fields according to their requirements.
+The Fields module can be accessed through the Settings area of the Halleyx BSS. Users can select the required business module and configure additional fields according to their requirements.
 
 ### Navigation steps
 
@@ -323,6 +320,7 @@ Follow the steps below to access the Fields configuration page:
 The module name and page title identify the application module whose field configuration is currently open.
 
 This helps users understand which module they are configuring and ensures that changes are made in the correct module.
+<img width="1127" height="628" alt="Screenshot 2026-12-21 075456" src="https://github.com/user-attachments/assets/dcce3e53-89a8-484f-8a75-7ceff86509e0" />
 
 ### 2.8.2 Add Segment
 
@@ -338,46 +336,37 @@ While creating a segment, users can provide details such as:
 
 These details help organize the field configuration according to the module's requirements.
 
-### 2.8.3 Show Fields On
-
-The Show Fields On option determines the views in which the configured fields should be available.
-
-For example:
-- **Create View:** Makes the configured fields available when creating a new record.
-- **Edit View:** Makes the configured fields available when editing an existing record.
-
-The available views help control where users can access the configured fields.
-
-### 2.8.4 Tabs
+### 2.8.3 Tabs
 
 Tabs help divide the configuration into separate categories within a segment.
 
 Users can select a tab to access the sections and fields organized under it. This makes it easier to manage configurations when a module contains different groups of information.
 
-### 2.8.5 Publish
+### 2.8.4 Save
 
-The Publish option makes the saved configuration changes available in the respective application module.
+The Save option makes the saved configuration changes available in the respective application module.
 
 Users should save their configuration changes before publishing them. Once published, the updated configuration can be used by the corresponding module.
 
-### 2.8.6 Table Configuration
+### 2.8.5 List Configuration
 
-The Table Configuration option allows users to manage the fields displayed in the module's landing table.
+The List Configuration option allows users to manage the fields displayed in the module's landing table.
 
 Users can select the required table and configure its displayed columns using the available options.
+<img width="1127" height="629" alt="Screenshot 2026-12-21 081749" src="https://github.com/user-attachments/assets/e0065f5a-cb9b-45b8-acba-1e7fef01bcaf" />
+
 
 The configuration includes:
 
 - **Choose Table:** Selects the table for which the configuration needs to be managed.
 - **Table Data View:** Displays the available table configuration.
 - **Available Fields:** Lists the fields that can be added to the table.
-- **Show in Filter:** Controls whether a field is available as a filter.
 - **Table Fields:** Displays the fields selected for the table.
 - **Field arrangement:** Allows users to organize the order in which the selected fields appear.
 
 After making the required changes, users can save the table configuration or cancel the changes.
 
-### 2.8.7 Add Section
+### 2.8.6 Add Section
 
 The Add Section option allows users to create sections within a selected tab.
 
@@ -385,11 +374,12 @@ Sections help group related fields and organize the information displayed in the
 
 Users can configure the section using the available options, such as its layout, column names, data layout, and expandable behaviour.
 
-### 2.8.8 Add Field
+### 2.8.9 Add Field
 
 The Add Field option allows users to add an additional field to a section.
 
 After adding a field, users can configure its available properties and behaviour through the configuration options.
+<img width="1123" height="577" alt="Screenshot 2026-12-21 081250" src="https://github.com/user-attachments/assets/095f0aed-2eed-46e8-86d1-265f1491b63b" />
 
 These options include:
 
