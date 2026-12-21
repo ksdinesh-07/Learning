@@ -424,6 +424,7 @@ For example, `customerType` can be used as the field name for a Customer Type fi
 The source settings define the field's source path for different landing table views.
 
 The available fields are:
+<img width="434" height="587" alt="Screenshot 2026-12-21 110729" src="https://github.com/user-attachments/assets/074af35b-1781-40df-b468-3114ccbbf6cc" />
 
 - **Source – Landing Table (All):** Defines the source path for the All view.
 - **Source – Landing Table (Organization):** Defines the source path for the Organization view.
@@ -486,15 +487,6 @@ The available options are:
 - **Choose from Picklist:** Allows users to select values from a configured picklist.
 - **Dynamic:** Allows input values to be provided dynamically.
 
-**9. Values**
-
-The Values area allows users to add the options that should be available for selection in the field.
-
-For example, a Customer Type field may contain options representing different customer categories.
-
-**10. Enable sort**
-
-This checkbox enables sorting for the configured field values.
 
 #### B. Visibility rule
 
@@ -586,7 +578,7 @@ This provides flexibility when a field requires more than one validation rule.
 
 The Custom Logic tab provides an area for defining additional behaviour for a field through custom logic.
 
-<img width="1127" height="620" alt="Screenshot 2026-12-17 080716" src="https://github.com/user-attachments/assets/e25969fb-9c03-400b-be1c-fcd4eb28349e" />
+<img width="1127" height="620" alt="Screenshot 2026-12-17 080716" src="https://github.com/user-attachments/assets/e25969fb-9c03-400b-be1c-fcd4eb28349ee" />
 
 It is intended for cases where the standard field configuration, visibility rules, and validation options do not cover the required behaviour.
 
@@ -698,7 +690,7 @@ When users select this option, the application opens the Table Configuration pan
 
 <img width="1127" height="624" alt="Screenshot 2026-12-17 081706" src="https://github.com/user-attachments/assets/2aedb573-358e-4f33-a444-9a71c4a294e8" />
 
-#### 2.8.13.1 Purpose of table configuration
+#### 2.8.13.1 Purpose of List configuration
 
 Table Configuration helps users customize the presentation of records within a module's landing table.
 
@@ -792,21 +784,21 @@ After completing the required table configuration, users can select one of the f
 - **Save:** Saves the configured table fields and filter settings.
 - **Cancel:** Closes the Table Configuration panel without saving the current changes.
 
-### 2.8.14 Publishing Fields module configuration
+### 2.8.14 Save module configuration
 
-After completing the Fields module configuration, users can publish the changes to apply them to the selected business module.
+After completing the Fields module configuration, save can publish the changes to apply them to the selected business module.
 
-The **Publish** option is available on the Fields module configuration page. It is used to make the configured changes available according to the application's publishing workflow.
+The **save** option is available on the Fields module configuration page. It is used to make the configured changes available according to the application's publishing workflow.
 
 <img width="1124" height="623" alt="Screenshot 2026-12-17 082159" src="https://github.com/user-attachments/assets/f723907c-8604-4848-aa63-95d6c7349c92" />
 
-#### 2.8.14.1 Purpose of publishing
+#### 2.8.14.1 Purpose of save
 
 Publishing is the step used to apply the completed Fields module configuration.
 
 It helps make the configured changes available for use in the selected business module.
 
-#### 2.8.14.2 Before publishing
+#### 2.8.14.2 Before Save
 
 Before publishing, users should review the complete configuration to ensure that all required settings have been provided.
 
@@ -821,7 +813,7 @@ The following items should be checked:
 - **Custom Logic:** Review any custom logic added to sections or fields.
 - **List Configuration:** Confirm that the required table fields and filter options are configured correctly.
 
-#### 2.8.14.3 Publishing the configuration
+#### 2.8.14.3 Save the configuration
 
 Follow the steps below to publish the Fields module configuration:
 
@@ -829,12 +821,12 @@ Follow the steps below to publish the Fields module configuration:
 2. Review the configured segments, tabs, sections, and fields.
 3. Verify the Table Configuration settings.
 4. Ensure that the required changes have been completed.
-5. Select the **Publish** option.
+5. Select the **Save** option.
 6. Follow any confirmation or additional steps displayed by the application.
 
 ### 2.8.15 Viewing and using configured fields in the selected module
 
-After publishing the Fields module configuration, users can access the configured fields through the supported views of the selected business module.
+After Save the Fields module configuration, users can access the configured fields through the supported views of the selected business module.
 
 The fields are displayed according to their configuration settings, including field type, mandatory status, visibility rules, and other properties.
 
@@ -853,7 +845,6 @@ For example:
 - Text fields allow users to enter text.
 - Radio Select fields allow users to select an available option.
 - Multi Line Text fields allow users to enter longer descriptions.
-- Mandatory fields require users to provide a value.
 
 The fields may also follow configured visibility rules and other field properties.
 
