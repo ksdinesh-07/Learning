@@ -1,1790 +1,2506 @@
+# Halleyx BSS
 
-# Base-tenant
+# Fields – user guide
 
-# CUSTOM FIELDS – USER GUIDE 
-
-**Document Version:** 1.0
-
-**Module:** Custom Field
-
-**Application:** Base-tenant
-
-**Last Updated:** 14.12.2026
-
-**Document Status:**
+**Application:** Halleyx BSS 
+**Module:** Fields  
+**Document Version:** 1.0  
+**Document Status:** Draft
 
 ---
 
-## Document Control
+## Document control
 
 | Field | Details |
 |---|---|
-| Document Name | Custom Field User Guide & Manual |
-| Module Name | Custom Field |
-| Version | 1.0 |
-| Created Date | 14.12.2026 |
-| Last Updated |  |
+| Document Name | Fields – User Guide and Manual |
+| Application Name | Halleyx BSS SaaS platform |
+| Module Name | Fields |
+| Document Version | 1.0 |
+| Document Status | Draft |
 
 ---
 
-## Table of Contents
+**TABLE OF CONTENTS**
 
----
+- [1. Introduction](#1-introduction)
+  - [1.1 Purpose](#11-purpose)
+  - [1.2 Intended audience](#12-intended-audience)
+  - [1.3 Scope](#13-scope)
+- [2. Fields framework overview](#2-fields-framework-overview)
+  - [2.1 Introduction to the Fields framework](#21-introduction-to-the-fields-framework)
+    - [What is a framework?](#what-is-a-framework)
+    - [What is the Fields framework?](#what-is-the-fields-framework)
+  - [2.2 Purpose of the framework](#22-purpose-of-the-framework)
+  - [2.3 Understanding module-specific field requirements](#23-understanding-module-specific-field-requirements)
+    - [2.3.1What is a module?](#231what-is-a-module)
+    - [2.3.2 Why do different modules require different fields?](#232-why-do-different-modules-require-different-fields)
+    - [2.3.3 Example – different field requirements across modules](#233-example-different-field-requirements-across-modules)
+      - [1. Order management module](#1-order-management-module)
+      - [2. Opportunity management module](#2-opportunity-management-module)
+      - [3. Accounts management module](#3-accounts-management-module)
+      - [4. Lead management module](#4-lead-management-module)
+    - [2.3.4 Understanding the example](#234-understanding-the-example)
+  - [2.4 Accessing the Fields Module](#24-accessing-the-fields-module)
+    - [2.4.1 Navigation Steps](#241-navigation-steps)
+  - [2.5 Understanding the Fields Configuration Interface](#25-understanding-the-fields-configuration-interface)
+    - [2.5.1 Module Name and Page Title](#251-module-name-and-page-title)
+    - [2.5.2 Understanding the Configuration Structure](#252-understanding-the-configuration-structure)
+    - [2.5.3 Understanding the Configuration Workflow](#253-understanding-the-configuration-workflow)
+- [3. Configuring the Fields Module](#3-configuring-the-fields-module)
+  - [3.1 Managing the Module Structure](#31-managing-the-module-structure)
+    - [3.1.1 Adding a Segment](#311-adding-a-segment)
+    - [3.1.2 Understanding Segment Properties](#312-understanding-segment-properties)
+    - [3.1.3 Managing Tabs](#313-managing-tabs)
+    - [3.1.4 Adding and Configuring Sections](#314-adding-and-configuring-sections)
+    - [3.1.5 Choosing a One-Column or Two-Column Layout](#315-choosing-a-one-column-or-two-column-layout)
+    - [3.1.6 Choosing the Data Layout Type](#316-choosing-the-data-layout-type)
+    - [3.1.7 Configuring Section-Level Custom Logic](#317-configuring-section-level-custom-logic)
+  - [3.2 Adding and Configuring Fields](#32-adding-and-configuring-fields)
+    - [3.2.1 Understanding the Add Field Panel](#321-understanding-the-add-field-panel)
+    - [3.2.2 Configuration Tab](#322-configuration-tab)
+      - [A. Field Name](#a-field-name)
+      - [B. Source](#b-source)
+      - [C. Label Name](#c-label-name)
+      - [D. Description](#d-description)
+      - [E. Input Type](#e-input-type)
+      - [F. Mandatory](#f-mandatory)
+      - [G. Hide Field](#g-hide-field)
+      - [H. Show Placeholder as Label](#h-show-placeholder-as-label)
+      - [I. Read Only](#i-read-only)
+      - [J. Tooltip Description](#j-tooltip-description)
+    - [3.2.3 Available Input Types](#323-available-input-types)
+      - [A. Text and Content Fields](#a-text-and-content-fields)
+      - [B. Contact Information Fields](#b-contact-information-fields)
+      - [C. Numeric and Financial Fields](#c-numeric-and-financial-fields)
+      - [D. Date and Time Fields](#d-date-and-time-fields)
+      - [E. Selection Fields](#e-selection-fields)
+      - [F. Lookup and User Fields](#f-lookup-and-user-fields)
+      - [G. File Upload Fields](#g-file-upload-fields)
+      - [H. Structured Data Fields](#h-structured-data-fields)
+      - [I. Display and Document Fields](#i-display-and-document-fields)
+      - [J. Action Fields](#j-action-fields)
+    - [3.2.4 Additional Settings for Selected Input Types](#324-additional-settings-for-selected-input-types)
+    - [3.2.5 Visibility Rule Tab](#325-visibility-rule-tab)
+      - [A. Understanding Visibility Rules](#a-understanding-visibility-rules)
+      - [B. Configuring Visibility Conditions](#b-configuring-visibility-conditions)
+      - [C. Example of a Visibility Rule](#c-example-of-a-visibility-rule)
+    - [3.2.6 Field Validation Tab](#326-field-validation-tab)
+      - [A. Understanding Field Validation](#a-understanding-field-validation)
+      - [B. Configuring Validation Conditions](#b-configuring-validation-conditions)
+      - [C. Validation Messages](#c-validation-messages)
+      - [D. Example of Field Validation](#d-example-of-field-validation)
+    - [3.2.7 Custom Logic Tab](#327-custom-logic-tab)
+      - [A. Understanding Custom Logic](#a-understanding-custom-logic)
+      - [B. Data Mapping](#b-data-mapping)
+      - [C. Example of Lookup Field Data Mapping](#c-example-of-lookup-field-data-mapping)
+    - [3.2.8 Saving Field Configuration](#328-saving-field-configuration)
+  - [3.3 Configuring the landing table](#33-configuring-the-landing-table)
+    - [3.3.1 Purpose of Table Configuration](#331-purpose-of-table-configuration)
+    - [3.3.2 Understanding the Table Configuration panel](#332-understanding-the-table-configuration-panel)
+      - [A. Choose Table](#a-choose-table)
+      - [B. Table Data View](#b-table-data-view)
+      - [C. Available Fields](#c-available-fields)
+      - [D. Table Fields](#d-table-fields)
+    - [3.3.3 Adding and organizing table fields](#333-adding-and-organizing-table-fields)
+    - [3.3.5 Saving table configuration](#335-saving-table-configuration)
+  - [3.4 Saving and publishing module configuration](#34-saving-and-publishing-module-configuration)
+    - [3.4.1 Reviewing the configuration before publishing](#341-reviewing-the-configuration-before-publishing)
+  - [3.5 Viewing and using configured fields](#35-viewing-and-using-configured-fields)
+    - [3.5.1 Viewing fields in the Create view](#351-viewing-fields-in-the-create-view)
+    - [3.5.2 Viewing fields in the Edit view](#352-viewing-fields-in-the-edit-view)
+    - [3.5.3 Viewing fields in the landing table](#353-viewing-fields-in-the-landing-table)
+    - [3.5.4 Example – Opportunity module](#354-example-opportunity-module)
+- [4. Working of the Fields module framework](#4-working-of-the-fields-module-framework)
+  - [4.1 How the Fields framework works](#41-how-the-fields-framework-works)
+    - [4.1.1 Field definition](#411-field-definition)
+    - [4.1.2 Schema creation and storage](#412-schema-creation-and-storage)
+    - [4.1.3 Schema retrieval](#413-schema-retrieval)
+    - [4.1.4 Schema and data preparation](#414-schema-and-data-preparation)
+    - [4.1.5 Dynamic field rendering](#415-dynamic-field-rendering)
+    - [4.1.6 User input and data updates](#416-user-input-and-data-updates)
+    - [4.1.7 Validation and form submission](#417-validation-and-form-submission)
+    - [4.1.8 Overall workflow](#418-overall-workflow)
+  - [4.2 Configuration-driven architecture](#42-configuration-driven-architecture)
+    - [4.2.1 Non-configuration-driven architecture](#421-non-configuration-driven-architecture)
+    - [4.2.2 Configuration-driven architecture](#422-configuration-driven-architecture)
+    - [4.2.3 Comparison between both architectures](#423-comparison-between-both-architectures)
+    - [4.2.4 Schema payload](#424-schema-payload)
+    - [4.2.5 Data payload](#425-data-payload)
+    - [4.2.6 Relationship between schema and data](#426-relationship-between-schema-and-data)
+  - [4.3 Dynamic field rendering](#43-dynamic-field-rendering)
+    - [4.3.1 Parent component](#431-parent-component)
+    - [4.3.2 Dynamic field component](#432-dynamic-field-component)
+    - [4.3.3 Section-based field processing](#433-section-based-field-processing)
+    - [4.3.4 Field rendering process](#434-field-rendering-process)
+    - [4.3.5 Field processing pipeline](#435-field-processing-pipeline)
+    - [4.3.6 Passing schema and data through props](#436-passing-schema-and-data-through-props)
+  - [4.4 Communication between parent and child components](#44-communication-between-parent-and-child-components)
+    - [4.4.1 Parent-to-child communication using props](#441-parent-to-child-communication-using-props)
+    - [4.4.2 Child-to-parent communication using events](#442-child-to-parent-communication-using-events)
+    - [4.4.3 Data synchronization](#443-data-synchronization)
+    - [4.4.4 Parent and child communication flow](#444-parent-and-child-communication-flow)
+  - [4.5 Field validation and visibility rules](#45-field-validation-and-visibility-rules)
+    - [4.5.1 Field validation](#451-field-validation)
+    - [4.5.2 Field validation configuration](#452-field-validation-configuration)
+    - [4.5.3 Section-level validation](#453-section-level-validation)
+    - [4.5.4 Field visibility](#454-field-visibility)
+    - [4.5.5 Visibility conditions](#455-visibility-conditions)
+    - [4.5.6 Difference between validation and visibility](#456-difference-between-validation-and-visibility)
+  - [4.6 Custom logic and data mapping](#46-custom-logic-and-data-mapping)
+    - [4.6.1 Field-level custom logic](#461-field-level-custom-logic)
+    - [4.6.2 Section-level and schema-level logic](#462-section-level-and-schema-level-logic)
+    - [4.6.3 Custom logic execution](#463-custom-logic-execution)
+    - [4.6.4 Data mapping](#464-data-mapping)
+    - [4.6.5 Updating field values](#465-updating-field-values)
+    - [4.6.6 Data preparation and initialization](#466-data-preparation-and-initialization)
+    - [4.6.7 Picklist and reference data preparation](#467-picklist-and-reference-data-preparation)
+    - [4.6.8 Important methods and properties](#468-important-methods-and-properties)
+  - [4.7 Supporting components and framework helpers](#47-supporting-components-and-framework-helpers)
+    - [4.7.1 dynamicFieldDefinition.vue](#471-dynamicfielddefinitionvue)
+    - [4.7.2 leftpannelComponent.vue](#472-leftpannelcomponentvue)
+    - [4.7.3 discardComponent.vue](#473-discardcomponentvue)
+    - [4.7.4 lookupComponent.vue](#474-lookupcomponentvue)
+    - [4.7.5 addressComponent.vue](#475-addresscomponentvue)
+    - [4.7.6 Global mixin and plugin helpers](#476-global-mixin-and-plugin-helpers)
 
 
-## 1. Introduction
+# 1. Introduction
 
-The Custom Field module in the Base-tenant SaaS application provides the flexibility to configure additional fields based on the business requirements of different organizations and application modules.
+The Fields module in the Halleyx BSS platform provides a centralized way to manage and configure fields based on the business requirements of different organizations and application modules.
 
-Within the same application, different modules may need to collect different types of information. For example, the Order module may require customer and delivery details, while a Project Management module may require project codes, project dates, and project manager information. Similarly, different organizations may have their own requirements for collecting and managing information.
+Different application modules handle different business operations and therefore require different types of information. For example, the Order module may contain predefined fields for customer and delivery details, while the Payment module may contain predefined fields for payment methods, transaction references, amounts, and payment dates. Organizations may also have additional requirements for collecting and managing information beyond the standard fields available in these modules.
 
-The standard fields available in an application module may not always cover all these requirements. Custom Fields provide a flexible way to define and configure additional fields for supported modules without requiring every field to be individually hardcoded.
+The Fields module helps address these requirements by allowing authorized users to manage the available predefined fields and configure additional fields for supported application modules. Users can organize fields, configure their properties, define mandatory settings, control field visibility, establish validation rules.
 
-Users can configure field names, select appropriate field types, define mandatory settings, control field visibility, and configure selectable options where applicable.
+The module also provides options to manage how configured fields are displayed in application forms and landing tables. These configurations can be published and made available in their respective supported modules, where the fields are displayed dynamically through a common Field framework.
 
-The configured fields can be displayed dynamically in their respective supported modules. This allows different modules to maintain their own field configurations while using a reusable Custom Field framework within the same application.
+This approach provides flexibility in managing field requirements, reduces the need for individual development of field configurations, and helps organizations accommodate changing business requirements across different application modules.
 
-This approach helps improve application flexibility, reusability, and adaptability to changing business requirements.
+## 1.1 Purpose
 
-### 1.1 Purpose
+The purpose of the Fields module is to provide a flexible and reusable framework for managing predefined and additional fields according to the requirements of different organizations and application modules within the Halleyx BSS platform.
 
-The purpose of the Custom Field module is to provide a flexible and reusable way to configure additional fields based on the requirements of different organizations and application modules within the Base-tenant SaaS application.
+The module helps users to:
 
-This module help users to:
+- **Manage Predefined Fields:** Configure and manage the available predefined fields according to the requirements of supported application modules.
+- **Configure Additional Fields:** Create and configure additional fields to capture information beyond the existing predefined fields.
+- **Organize Field Structures:** Arrange fields using segments, tabs, and sections to maintain a structured presentation of information.
+- **Configure Field Properties:** Define field names, types, mandatory settings, visibility rules, validation conditions, and selectable options.
+- **Manage Table Presentation:** Select fields to be displayed in module landing tables, arrange their order, and configure filter options.
+- **Display Fields Dynamically:** Display configured fields in the relevant module forms and landing tables using a common framework.
 
-- **Support Different Module Requirements:** Configure different sets of additional fields for modules such as Orders and other supported application modules.
-- **Collect Business-Specific Information:** Add fields that are not available in the standard application forms.
-- **Configure Field Properties:** Define field names, field types, mandatory settings, visibility, and selectable options where applicable.
-- **Reduce Individual Field Development:** Configure additional fields without requiring a separate development process for every field.
-- **Display Fields Dynamically:** Make configured fields available in the relevant supported module forms.
-- **Improve Reusability:** Use the Custom Field framework across supported modules while maintaining separate field configurations for each module.
+## 1.2 Intended audience
 
-Overall, the purpose of this module is to make the application more adaptable to changing business requirements by allowing additional fields to be configured and displayed dynamically.
+This document is intended for users who are responsible for configuring, managing, or using field configurations in the Halleyx BSS.
 
-### 1.2 Intended Audience
+It is particularly useful for:
 
-This document is intended for users who are responsible for configuring, managing, or using custom fields in the Base-tenant application.
+- Administrators responsible for managing predefined and additional field configurations.
+- Users who manage field structures and module-specific field requirements.
+- Business users who need to understand and work with configured fields in different application modules.
+- Users who need to understand the available Fields functionalities, configuration options, and workflows.
 
-### 1.3 Scope
+## 1.3 Scope
 
-This document covers the available functionalities and user workflows of the Custom Field module.
+This document explains the functionalities, configuration options, and user workflows of the Fields module.
 
-The scope includes:
+The scope covers:
 
-- Accessing the Custom Field module.
-- Understanding the Custom Field interface.
-- Creating and configuring additional fields.
-- Selecting supported field types.
-- Configuring field properties.
-- Setting required and visibility options.
-- Configuring dropdown options where applicable.
-- Understanding field validation.
-- Viewing configured fields in supported application modules.
-- Managing and using custom fields.
-- Troubleshooting common issues.
+- **Accessing the Module:** Navigating to the Fields module.
+- **Understanding the Interface:** Exploring the available sections and interface elements.
+- **Managing Field Structures:** Organizing predefined and additional fields within supported modules.
+- **Configuring Properties:** Defining field names, types, mandatory settings, visibility, and selectable options.
+- **Understanding Validation:** Learning how input values are validated based on configured rules.
+- **Managing Table Presentation:** Selecting fields for module landing tables, arranging their display order, and configuring filter options.
+- **Save Changes:** Saving configurations and publishing the changes to the respective application modules.
 
+# 2. Fields framework overview
 
-## 2. Module Overview
+## 2.1 Introduction to the Fields framework
 
-### 2.1 Introduction to the Custom Field Framework
+### What is a framework?
 
-The Custom Field framework in the Base-tenant application provides a configurable approach to defining and displaying additional fields within supported application modules.
+A framework is a structured foundation that provides reusable components, common rules, and predefined functionalities for building and managing application features.
 
-In a traditional form-based application, each field is generally defined individually within the application's user interface. If an organization requires a new field, changes to the field properties, or modifications to the form arrangement, development changes may be necessary.
+It helps maintain consistency across different parts of an application and reduces the need to develop the same functionality repeatedly.
 
-The Custom Field framework reduces this dependency by separating field configuration from the individual form implementation.
+### What is the Fields framework?
 
-Instead of manually defining every additional field within a module's form, the application uses configuration information to determine:
+The Fields framework in the Halleyx BSS provides a centralized interface to organize, configure, and manage field information across supported application modules.
 
-- What fields should be displayed.
-- What label should be displayed for each field.
-- What type of input component should be used.
-- Whether the field is mandatory.
-- Whether the field should be visible.
-- What options should be available for selection.
-- How the fields should be arranged within the form.
-- How the entered values should be maintained.
+Different application modules handle different business operations and require different types of information. The Fields framework allows authorized users to manage these requirements through a common configuration interface.
 
-These configurations are used by the application to generate the required fields dynamically in supported modules.
+The framework provides a structured approach to organizing field configurations using segments, tabs, sections, and fields. Users can create the required structure, configure field properties, define field behaviour, and control how information is displayed within the respective application modules.
 
-This approach allows authorized users to modify field definitions and available configuration properties through the Custom Field interface without individually hardcoding every additional field in the module.
+Instead of managing each field configuration separately within individual modules, users can use the Fields interface to manage these configurations through a common framework.
 
+The framework supports the following major functionalities:
 
-### 2.2 Purpose of the Framework
+- **Segment Management:** Allows users to add specific segments to a particular module. Users can configure segment details such as its name, icon, position, and table type.-
+- **Tab Management:** Allows users to create tabs within the configuration to divide information into different categories and make navigation easier.
+- **Section Management:** Allows users to create sections within tabs to group related fields and maintain an organized layout.
+- **Field Management:** Allows users to add and configure fields within sections. Users can define field properties such as names, labels, types and other available options.
+- **Visibility and Validation:** Provides options to define conditions that control when fields are displayed and how user-entered information is validated.
+- **Custom Logic:** Allows users to write JavaScript logic using the Vennia JS editor to define additional behaviour and customize field operations based on specific requirements.-
+- **Table Configuration:** Allows users to select the fields displayed in the module landing tables, arrange their display order, and configure filter options.
+- **Save:** Allows users to save configuration changes to the respective application modules.
 
-The primary purpose of the Custom Field framework is to provide a flexible and reusable mechanism for configuring and displaying fields across supported application modules.
+The framework uses these configurations to determine how field information is organized, displayed, and handled within the supported application modules.
 
-In a SaaS application, different modules perform different business operations. Therefore, each module requires its own set of fields, input types, validation rules, and form layouts.
+This provides a common approach to managing field configurations while allowing each module to maintain its own business-specific requirements.
 
-For example, an Order Management module may require order-related information, whereas a Project Management module may require project details, timelines, budgets, and resource information.
+## 2.2 Purpose of the framework
 
-When a new module or business functionality is introduced into an existing application, its form may require additional fields and different input components.
+The primary purpose of the Fields framework is to provide a centralized and flexible way to manage field configurations across different application modules.
 
-Traditionally, developers may need to define each field, its properties, input component, validation, and placement individually within the module's code.
+Different organizations may have different requirements for collecting, organizing, and displaying business information. Similarly, each application module may require its own field structure based on the business operations it supports.
 
-The Custom Field framework provides a configuration-driven approach to reduce this dependency.
+The Fields framework helps accommodate these requirements by allowing authorized users to manage predefined fields and configure additional fields through the available configuration options.
 
-Instead of individually hardcoding every field and its display structure, the application can use field configurations to determine:
+The framework supports the following objectives:
 
-- Which fields belong to a particular module.
-- What field labels should be displayed.
-- Which input component should be used.
-- What properties should be applied to each field.
-- Whether a field is mandatory or optional.
-- Whether a field should be visible.
-- What selectable options should be available.
-- How fields should be arranged within the form.
-- How entered values should be captured and updated.
+- **Centralized Management:** Provides a common interface for managing field configurations across supported application modules.
+- **Flexible Organization:** Allows users to organize information using segments, tabs, and sections.
+- **Field Configuration:** Provides options to configure field properties, including field names, labels, types and etc.
+- **Controlled Field Behaviour:** Allows users to define visibility conditions, validation rules, and additional behaviour through custom logic.
+- **Module-specific Configuration:** Supports separate field configurations based on the requirements of individual application modules.
+- **Table Customization:** Allows users to control which fields appear in landing tables and how they are arranged.
+- **Dynamic Field Display:** Uses the configured information to display fields within the relevant module forms and landing tables.
+- **Save Configuration :** Allows users to save configuration changes and publish them to the respective application modules.
+- **Reduced Development Effort:** Reduces the need for individual development changes whenever supported field configurations need to be adjusted.
 
-A reusable dynamic rendering mechanism can then interpret the available configuration and display the appropriate fields and supported input components.
+By providing these capabilities through a common framework, the application can accommodate different business requirements while maintaining a consistent approach to field management.
 
-This approach makes the framework useful not only when different organizations have different requirements, but also when different modules within the same application require different field structures.
+## 2.3 Understanding module-specific field requirements
 
-**Example – Different Module Requirements**
+### 2.3.1What is a module?
 
-Consider a SaaS application containing the following modules:
+A module is a separate functional section of an application designed to manage a specific business operation.
 
-**1. Order Module**
+Each module provides its own functionalities and forms for collecting, organizing, and managing information related to that operation.
 
-Required fields:
-- Customer type
+For example, a SaaS application may contain the following modules:
+
+- **Order Management:** Handles customer orders and maintains order-related information.
+- **Opportunity Management:** Manages potential business deals and tracks their progress.
+- **Accounts Management:** Maintains customer and organization information.
+- **Lead Management:** Manages potential customers and their related information.
+
+### 2.3.2 Why do different modules require different fields?
+
+Although these modules belong to the same application, each module handles a different business process and therefore requires different types of information.
+
+For example, the Order module handles customer orders and requires information such as order status, order type, and due date. The Opportunity module manages potential business deals and requires information such as opportunity type, estimated value, and expected close date.
+
+Each module contains predefined fields to support its standard business operations. However, organizations may also have specific requirements for managing additional information or modifying how available fields are configured and displayed.
+
+The Fields framework provides a common interface to manage these configurations according to the requirements of each supported module.
+
+### 2.3.3 Example – different field requirements across modules
+
+Consider a SaaS application containing the following four modules. Each module handles different business information and has its own field requirements.
+
+#### 1. Order management module
+
+The Order Management module handles customer orders and maintains information related to each order.
+
+**Examples of fields:**
+
 - Account Name
 - Account ID
+- First Name
+- Last Name
+- Order Status
+- Order Due Date
+- Category
+- Order Type
+
+#### 2. Opportunity management module
+
+The Opportunity Management module manages potential business deals and tracks their progress.
+
+**Examples of fields:**
+
+- Opportunity Name
+- Account Name
+- Opportunity Type
+- Contract Type
+- Account ID
+- Estimated Value
+- Close Date
+- Owner
+
+#### 3. Accounts management module
+
+The Accounts Management module maintains customer and organization information.
+
+**Examples of fields:**
+
+- Account Name
+- Status
+- Account Owner
+- Number of Sites
 - Title
+- First Name
+- Last Name
+- Cell Number
+
+#### 4. Lead management module
+
+The Lead Management module manages information about potential customers and helps track their details.
+
+**Examples of fields:**
+
+- Customer Type
+- Account Name
+- Lead Type
+- Lead Source
+- Lead Owner
+- Choose Contact
+- Email
+- Cell Number
+
+### 2.3.4 Understanding the example
+
+The examples demonstrate that each application module has its own field requirements based on the business operations it supports.
+
+Some fields are already available as predefined fields, while other fields may need to be added or configured according to the organization's requirements.
+
+The Fields framework allows users to manage these requirements separately for each supported module. Users can organize the configurations into segments, tabs, and sections, add fields where required, configure their properties, and control how the information is displayed.
+
+The configurations can then be saved and published to make the changes available in the respective application modules.
+
+
+## 2.4 Accessing the Fields Module
+
+### 2.4.1 Navigation Steps
+
+The Fields module can be accessed through the Settings area of Halleyx BSS. Users can select the required business module and configure additional fields according to their requirements.
+
+Follow the steps below to access the Fields configuration page:
+
+1. **Log in to Halleyx BSS SaaS:** Open the application and log in using your registered credentials.
+
+   <img width="1127" height="624" alt="Screenshot 2026-12-16 233055" src="https://github.com/user-attachments/assets/0d61e0e8-b788-4eef-8473-39bc6fbc7bc8" />
+
+2. **Navigate to Settings:** From the application interface, open the Settings section.
+
+   <img width="1124" height="622" alt="settings jpg" src="https://github.com/user-attachments/assets/53e1cc1b-f432-486b-922c-cd2d81bb79e6" />
+
+3. **Select Fields:** Under Settings, select the **Fields** option to access the field configuration area.
+
+   <img width="1124" height="618" alt="Screenshot 2026-12-16 231703" src="https://github.com/user-attachments/assets/a9bdb4c4-a962-4568-a338-1e8d1d3f95dd" />
+
+4. **Select the Required Module:** Choose the business module for which you want to configure fields, such as Order Management, Opportunity, Accounts Management, or Lead Management.
+
+   <img width="1124" height="625" alt="Screenshot 2026-12-16 232550" src="https://github.com/user-attachments/assets/72e05761-c5e1-4ef5-b220-12d4b5ff6b05" />
+
+5. **Open the Configuration Page:** After selecting the required module, the application displays its Fields configuration page.
+
+   <img width="1127" height="625" alt="Screenshot 2026-12-16 232906" src="https://github.com/user-attachments/assets/bdc39eec-932a-4f2c-a79a-cbe250d2cfff" />
+
+The configuration page provides options to organize segments, tabs, sections, and fields. It also allows users to configure field behaviour and customize the module's landing table.
+
+## 2.5 Understanding the Fields Configuration Interface
+
+The Fields configuration interface provides a structured workspace for managing and customizing fields within the selected application module.
+
+It contains different configuration options that help users identify the selected module, understand the arrangement of segments, tabs, sections, and fields, and follow the configuration workflow.
+
+### 2.5.1 Module Name and Page Title
+
+The module name and page title identify the application module whose field configuration is currently open.
+
+This helps users understand which module they are configuring and ensures that changes are made to the correct module.
+
+<img width="1127" height="628" alt="Screenshot 2026-12-21 075456" src="https://github.com/user-attachments/assets/dcce3e53-89a8-484f-8a75-7ceff86509e0" />
+
+### 2.5.2 Understanding the Configuration Structure
+
+The Fields framework follows a structured arrangement to organize field configurations within each supported application module.
+
+The configuration is organized using the following components:
+
+<img width="1326" height="736" alt="Gemini_Generated_Image_3441e307b4675028" src="https://github.com/user-attachments/assets/0fef1dad-da3a-4aa9-a4f7-bbdcd1625688" />
+
+**1. Segments**
+
+Segments provide a way to group and organize field configurations within a module. Users can create segments and define details such as the segment name, icon, position, and table type.
+
+**2. Tabs**
+
+Tabs divide the configuration into separate categories. They help users navigate between different groups of information within a segment.
+
+**3. Sections**
+
+Sections are used to group related fields within a tab. They provide an organized area for displaying and managing fields.
+
+**4. Fields**
+
+Fields represent the individual information items within a section. Users can add fields and configure their properties based on the requirements of the application module.
+
+The general structure can be understood as follows:
+
+**Segment → Tabs → Sections → Fields**
+
+Each component serves a specific purpose in organizing the configuration and helps maintain a clear structure when managing multiple fields.
+
+### 2.5.3 Understanding the Configuration Workflow
+
+The Fields framework follows a configuration workflow that allows users to organize, customize, and save field configurations.
+
+The general workflow is:
+
+1. **Select the Module:** Open the required application module for which the field configuration needs to be managed.
+2. **Create Segments:** Add segments to organize the required configurations.
+3. **Create Tabs:** Divide the configuration into relevant categories.
+4. **Create Sections:** Group related fields within the respective tabs.
+5. **Add and Configure Fields:** Add the required fields and define their properties.
+6. **Configure Field Behaviour:** Set visibility rules, validation conditions, and custom logic where required.
+7. **Configure Tables:** Select and arrange the fields that should appear in the module's landing table.
+8. **Save Configuration:** Save the changes made to the configuration.
+
+After the configuration is saved and published, where applicable, the application uses the updated settings to display and handle the corresponding information within the supported module.
+
+The following sections explain each configuration option and its usage in detail.
+
+# 3. Configuring the Fields Module
+
+## 3.1 Managing the Module Structure
+
+The Fields module allows users to organize the configuration of a selected application module using segments, tabs, and sections. These components provide a structured arrangement for grouping related information and managing fields.
+
+The following sections explain how to create and configure each component.
+
+### 3.1.1 Adding a Segment
+
+The **Add Segment** option allows users to create a new segment within the selected module. Segments help organize different groups of information and provide a separate configuration area within the module.
+
+To add a segment, select the **Add Segment** option and provide the required details in the configuration panel.
+
+<img width="1127" height="626" alt="Screenshot 2026-12-21 163449" src="https://github.com/user-attachments/assets/7ba1776f-fbb4-4bfd-9197-c6136ee97a8f" />
+
+After entering the required details, select **Add** to create the segment.
+
+### 3.1.2 Understanding Segment Properties
+
+While creating a segment, users can configure the following properties:
+
+- **Segment Name:** Defines the name used to identify the segment within the module.
+- **Icon Name:** Specifies the icon associated with the segment.
+- **Position:** Determines the display order or position of the segment.
+- **Table Type:** Specifies whether the segment uses a Single or Multiple table type.
+- **Schema Name:** Identifies the schema associated with the segment.
+
+These properties help define how the segment is identified, organized, and associated with the module's configuration.
+
+### 3.1.3 Managing Tabs
+
+Tabs help divide the configuration into separate categories within a segment. They allow users to organize related sections and fields under different headings.
+
+Users can select a tab to access the sections and fields organized under it. This makes it easier to navigate and manage configurations when a module contains different groups of information.
+
+For example, an Order Management module may contain the following tabs:
+
+- Order Information
+- Site Details
+- Product Details
+- Billing Details
+
+Each tab can contain multiple sections based on the information that needs to be collected.
+
+### 3.1.4 Adding and Configuring Sections
+
+Sections are used to group related fields within a tab. When adding or editing a section, users can configure its layout, column names, and data arrangement through the **Configuration** tab.
+
+The available settings depend on the selected section layout.
+
+<img width="1127" height="630" alt="Screenshot 2026-12-21 164552" src="https://github.com/user-attachments/assets/11c7072b-585f-459b-b245-dc1100f48844" />
+
+*Figure: One-column layout*
+
+<img width="1127" height="624" alt="Screenshot 2026-12-21 162531" src="https://github.com/user-attachments/assets/2086fcc9-7b77-4bb1-a9fc-b55f5bf2f431" />
+
+*Figure: Two-column layout*
+
+The section configuration includes the following settings:
+
+| Setting | Description |
+|---|---|
+| Select Section Layout | Allows users to choose One Column or Two Column to determine how fields are arranged. |
+| Column Name | Allows users to enter a name for each column. Separate labels can be provided for the languages enabled for the tenant. |
+| Data Layout | Determines whether the section stores a single set of information or multiple entries. |
+| Show as Expandable Section | When enabled for a Repeatable Section, displays repeated entries in expandable areas. |
+| Use Single Header for Both Columns | Available for a two-column layout. Allows both columns to share a single header. |
+
+Complete the required section details and column names based on the selected layout and tenant language settings.
+
+The section drawer also contains a **Custom Logic** tab, which is explained in Section 3.1.7.
+
+### 3.1.5 Choosing a One-Column or Two-Column Layout
+
+The section layout determines how fields are arranged within a section. Users can choose between One Column and Two Column layouts based on the form's requirements.
+
+**One-Column Layout**
+
+Choose **One Column** when fields should be displayed vertically in a single column.
+
+This layout is useful when:
+
+- The form contains longer fields or descriptions.
+- Information needs to be displayed in a simple top-to-bottom arrangement.
+- A single-column form structure is preferred.
+
+**Two-Column Layout**
+
+Choose **Two Column** when related fields can be displayed side by side.
+
+This layout is useful when:
+
+- Multiple related fields need to be displayed together.
+- The form requires a more compact arrangement.
+- Information can be logically divided into two columns.
+
+For a two-column layout, users can configure separate column names. They can also enable **Use Single Header for Both Columns** when both columns should share one header.
+
+Check the layout in Preview to ensure that the fields are displayed correctly, particularly on smaller screens.
+
+### 3.1.6 Choosing the Data Layout Type
+
+The **Data Layout** setting determines whether a section stores one set of information or multiple entries.
+
+Users can choose between the following options:
+
+**Single Section**
+
+Choose **Single Section** when the user needs to enter only one set of information within the section.
+
+*Example:* A Requester Details section that collects one name, one email address, and one phone number.
+
+**Repeatable Section**
+
+Choose **Repeatable Section** when the user needs to add multiple records of the same type within a section.
+
+*Example:* An Order Items section where the user can add several items, each containing its own item name, quantity, and description.
+
+When **Repeatable Section** is selected, users can also configure the **Show as Expandable Section** option:
+
+- **Enabled:** Each repeated entry is displayed in an expandable area. This helps keep the form compact when multiple records are added.
+- **Disabled:** Repeated entries are displayed without the expandable presentation.
+
+Use Repeatable Section only when the information represents multiple records. The setting should be selected based on the type of data being collected rather than only its visual appearance.
+
+### 3.1.7 Configuring Section-Level Custom Logic
+
+The section drawer also provides a **Custom Logic** tab. It allows users to define additional logic for a section when the standard configuration options are not sufficient.
+
+Section-level custom logic can be used when a section requires additional data preparation or processing based on the application's requirements.
+
+<img width="1127" height="629" alt="Screenshot 2026-12-21 164741" src="https://github.com/user-attachments/assets/952668d4-c683-4b80-9138-917af40162ff" />
+
+**Example: Section-Level Custom Logic**
+
+Consider an Order Items section that stores multiple item entries. A custom logic requirement might involve calculating the total price of each item and the overall order subtotal.
+
+The following JavaScript illustrates this example:
+
+```javascript
+// Get all order items
+const orderItems = this.formData.orderItems || [];
+
+// Prepare each order item
+const preparedItems = orderItems.map((item) => {
+    const quantity = Number(item.quantity) || 0;
+    const unitPrice = Number(item.unitPrice) || 0;
+
+    return {
+        ...item,
+        lineTotal: quantity * unitPrice
+    };
+});
+
+// Calculate the order subtotal
+const subtotal = preparedItems.reduce((total, item) => {
+    return total + item.lineTotal;
+}, 0);
+
+// Update the form data
+this.formData.orderItems = preparedItems;
+this.formData.orderSubtotal = subtotal;
+```
+*Explanation:*
+
+1. Reads the repeated order item entries.
+2. Calculates the line total for each item using its quantity and unit price.
+3. Creates updated item objects containing the calculated line totals.
+4. Calculates the subtotal of all order items.
+5. Updates the form data with the prepared items and calculated subtotal.
+
+
+## 3.2 Adding and Configuring Fields
+
+The Fields module allows users to add individual fields within a section and configure their properties according to the requirements of the selected application module.
+
+Each field can be configured with an appropriate input type, display settings, visibility conditions, validation rules, and custom logic where supported.
+
+### 3.2.1 Understanding the Add Field Panel
+
+The **Add Field** panel provides different configuration options for defining the properties and behaviour of a field.
+
+When adding a new field, the panel contains four tabs:
+
+1. **Configuration:** Defines the field name, label, input type, and other basic properties.
+2. **Visibility Rule:** Controls whether the field is displayed or hidden based on specified conditions.
+3. **Field Validation:** Defines validation conditions to check the information entered by the user.
+4. **Custom Logic:** Allows additional field-level behaviour and data mapping to be configured where supported.
+
+The available settings may vary depending on the selected input type. Configure the field name and input type first, then complete the settings relevant to that field.
+
+### 3.2.2 Configuration Tab
+
+The Configuration tab contains the field's identity, display, and behaviour settings. Some settings are available only for particular input types.
+
+<img width="1126" height="626" alt="Screenshot 2026-12-21 181956" src="https://github.com/user-attachments/assets/05d3ee90-108f-41b5-9c7d-055a904a70a7" />
+
+The Configuration tab includes the following settings:
+
+| Setting | Description |
+|---|---|
+| Field Name | Required identifier used to identify the field in the form data. Use a clear, unique name. |
+| Source | Optional source reference used by the field when applicable. |
+| Label Name | Text displayed to the person filling out the form. Separate labels can be provided for the languages enabled for the tenant. |
+| Description | Additional information that explains the purpose of the field. |
+| Input Type | Required selection that determines which field component is displayed. |
+| Mandatory | Makes the field required when the selected input type supports this setting. |
+| Hide Field | Hides the field from the form display. |
+| Show Placeholder as Label | Uses the placeholder as the field's label presentation where supported. |
+| Read Only | Displays the field value without allowing the user to edit it. |
+| Tooltip Description | Adds guidance that users can view for the field. Tooltip content can be configured using the available tooltip modes. |
+
+#### A. Field Name
+
+Enter a meaningful name that identifies the information being collected.
+
+Examples:
+
+- `requesterName`
+- `deliveryAddress`
+- `itemQuantity`
+
+Avoid using the same field name for different fields in the same data structure. A clear field name also makes it easier to understand the form configuration later.
+
+#### B. Source
+
+Use Source when the field needs a source reference as part of its configuration. The exact source behaviour depends on the selected input type and the options available in the panel.
+
+#### C. Label Name
+
+Enter the label that the person filling out the form should see. If multiple tenant languages are enabled, provide a label for each language that the form must support.
+
+For example:
+
+- English: Requester name
+- French: Nom du demandeur
+- Spanish: Nombre del solicitante
+
+Use a label that clearly tells the user what information is expected.
+
+#### D. Description
+
+Enter additional information when the label alone is not enough to explain the field. Keep the description short and relevant.
+
+#### E. Input Type
+
+Select the input type that matches the information the user needs to provide. The available input types are grouped by purpose and explained in Section 3.2.3.
+
+#### F. Mandatory
+
+Enable Mandatory when the user must provide a value before the form can proceed.
+
+This option is not displayed for every input type. For example, the field builder does not show it for Header, Button, Switch, Suite run, and the upload field types.
+
+#### G. Hide Field
+
+Enable this option when the field should not be displayed in the form.
+
+Use a Visibility Rule instead when the field should appear or disappear depending on another field's value.
+
+#### H. Show Placeholder as Label
+
+Enable this option when the placeholder should also be used as the label presentation.
+
+This setting is not available for every input type. Make sure the field remains understandable to the person completing the form.
+
+#### I. Read Only
+
+Enable Read Only when the user should be able to see the field value but should not change it.
+
+For example, a value populated by the platform may need to be displayed without allowing manual changes.
+
+#### J. Tooltip Description
+
+Enable **Tooltip Description** when users need additional guidance about a field.
+
+The tooltip configuration provides the following choices, depending on the selected mode:
+
+- **Static Value:** Enter tooltip text. Separate tooltip text can be provided for each configured language. The text field has a 250-character limit.
+
+- **Dynamic Values:** Choose how the tooltip content is obtained:
+  - **Custom Logic:** Provide the logic used to determine the tooltip content.
+  - **Field History:** Display previous values from the field history. The maximum number of values can be configured from 1 to 7.
+  - **Field Data:** Select the fields whose data should be used in the tooltip.
+
+Keep tooltip content short and focused. It should help the user understand what to enter without repeating the field label.
+
+### 3.2.3 Available Input Types
+
+The Input Type dropdown provides different field components for collecting, displaying, or working with information.
+
+Choose an input type based on the kind of information required in the form.
+
+#### A. Text and Content Fields
+
+| Field Type | Purpose |
+|---|---|
+| Single Line Text | Collects short text, such as names, titles, or brief information. |
+| Single Border Text | Collects short text using a single-border input field. |
+| Multi Line Text | Collects longer text, such as comments, feedback, or descriptions. |
+| Text Editor | Allows users to enter and format rich text. |
+| Header | Displays headings or titles to organize form sections. |
+
+#### B. Contact Information Fields
+
+| Field Type | Purpose |
+|---|---|
+| Email | Collects email addresses. |
+| Phone Number | Collects contact phone numbers. |
+| URL | Collects website links or web addresses. |
+| Address | Collects address information, such as street, city, state, and postal code. |
+
+#### C. Numeric and Financial Fields
+
+| Field Type | Purpose |
+|---|---|
+| Number | Collects numerical values, such as quantities or measurements. |
+| Currency | Collects monetary values, such as prices, fees, or expenses. |
+| Formula | Displays calculated values based on a formula and other field values. |
+
+#### D. Date and Time Fields
+
+| Field Type | Purpose |
+|---|---|
+| Date | Allows users to select a date using a date picker. |
+
+#### E. Selection Fields
+
+| Field Type | Purpose |
+|---|---|
+| Dropdown | Allows users to select one option from a predefined list. |
+| Radio Select | Displays multiple options and allows users to select one. |
+| Checkbox | Allows users to select options using checkboxes. |
+| Multiselect | Allows users to select multiple options from a list. |
+| Switch | Allows users to enable or disable an option. |
+| Status | Displays or collects a status value, such as Pending, Active, or Completed. |
+
+#### F. Lookup and User Fields
+
+| Field Type | Purpose |
+|---|---|
+| Lookup | Allows users to search for and select an existing record from a data source. |
+| Multi Lookup | Allows users to select multiple existing records from a data source. |
+| User | Allows users to select an existing application user. |
+
+#### G. File Upload Fields
+
+| Field Type | Purpose |
+|---|---|
+| Upload - Profile Picture | Allows users to upload a profile image. |
+| Upload - Regular | Allows users to upload a single file, such as a document or image. |
+| Upload - Multiple | Allows users to upload multiple files in one field. |
+
+#### H. Structured Data Fields
+
+| Field Type | Purpose |
+|---|---|
+| Collection | Groups related information into a structured collection of data. |
+| Table | Displays information in rows and columns for working with tabular data. |
+
+#### I. Display and Document Fields
+
+| Field Type | Purpose |
+|---|---|
+| Cards | Presents information in a card-based layout for easier viewing and selection. |
+| Document Template | Provides a document-template-based component for working with structured document content. |
+
+#### J. Action Fields
+
+| Field Type | Purpose |
+|---|---|
+| Button | Provides a clickable button for triggering an available form action. |
+| Suite Run | Provides a specialized component for Suite run-related functionality. |
+
+### 3.2.4 Additional Settings for Selected Input Types
+
+Some input types display additional settings after they are selected. These settings allow users to configure the field according to its specific requirements.
+
+The following additional settings are available in the field configuration panel:
+
+| Input Type | Additional Settings |
+|---|---|
+| Button | Button type, position, and colour code. |
+| Upload - Regular | Supported document types and maximum file size. |
+| Upload - Multiple | Supported document types and maximum file size. |
+| Checkbox | Label position. |
+| Radio Select | Label position. |
+| User | User roles that can be selected. |
+| Number | Minimum and maximum limits. |
+| Lookup | A Multi Type option that changes the lookup to allow multiple selections. |
+| Table | Table column labels, column input type, and data mapping for each column. |
+
+For **Upload - Regular** and **Upload - Multiple**, the available file type and maximum-size choices are controlled by the platform.
+
+The current configuration panel includes the following file types:
+
+- JPG
+- JPEG
+- PNG
+- XLSX
+- PDF
+- TXT
+
+The available maximum file-size choices are:
+
+- 1 MB
+- 5 MB
+- 10 MB
+- 15 MB
+- 20 MB
+
+**Note:** The Multi Lookup option is configured through the Lookup input type by enabling **Multi Type**. It is not a separate lookup configuration panel.
+
+Not every field type has the same settings. After selecting an input type, review the options displayed in the Configuration tab and complete the settings that apply to that field.
+
+### 3.2.5 Visibility Rule Tab
+
+The Visibility Rule tab controls whether a field is shown or hidden based on the value or state of another field.
+
+This is useful when some questions are relevant only after the user makes a particular selection.
+
+<img width="1126" height="618" alt="Screenshot 2026-12-21 182133" src="https://github.com/user-attachments/assets/e4b02e34-af58-43f7-bbf1-b9fb457db772" />
+
+#### A. Understanding Visibility Rules
+
+The Visibility Rule tab includes the following controls:
+
+- **Visibility Rule Switch:** Enables or disables the visibility rule for the field.
+- **Field Name and Input Type:** Identifies the field whose visibility is being configured.
+- **When:** Determines how multiple conditions are evaluated:
+  - **All:** Every configured condition must match.
+  - **Any:** At least one configured condition must match.
+- **Rule:** Select the field or value that the condition should check, then select the comparison condition available for it.
+- **Add Condition:** Adds another condition to the rule.
+- **Then:** Choose the action to perform when the condition or conditions match:
+  - **Show Field:** Displays the field.
+  - **Hide Field:** Hides the field.
+
+#### B. Configuring Visibility Conditions
+
+Follow the steps below to configure a visibility rule:
+
+1. Open the field configuration panel for the field whose visibility you want to control.
+2. Select **Visibility Rule**.
+3. Enable the Visibility Rule switch.
+4. Under **When**, choose **All** if every condition must be true, or **Any** if at least one condition is enough.
+5. Configure the first rule by selecting the relevant field and comparison condition.
+6. Select **Add Condition** if another condition is required.
+7. Under **Then**, choose **Show Field** or **Hide Field**.
+8. Save the field configuration.
+9. Open Preview and test the rule with values that make the condition true and false.
+
+#### C. Example of a Visibility Rule
+
+**Example: Show equipment details only when needed**
+
+Imagine the form contains these fields:
+
+- **Equipment Required?:** A field where the user chooses Yes or No.
+- **Equipment Details:** A field where the user enters the required equipment information.
+
+Configure a visibility rule for **Equipment Details** so that it is shown when **Equipment Required?** matches Yes.
+
+Choose **Hide Field** as the action when the condition does not match, if that is the intended behaviour.
+
+Use **All** for combined requirements. For example, show a delivery instruction field only when the delivery option is selected and the delivery method is not empty.
+
+Use **Any** when either of multiple conditions should cause the field to appear.
+
+The available fields and comparison conditions depend on the selected input type and the values configured in the form. Always test both outcomes in Preview so that a field does not remain visible when it should be hidden.
+
+### 3.2.6 Field Validation Tab
+
+The Field Validation tab defines checks for an individual field. Validation helps ensure that the information entered by the user meets the form's requirements.
+
+<img width="1124" height="625" alt="Screenshot 2026-12-21 182243" src="https://github.com/user-attachments/assets/9ed841bf-aab3-470e-9dbc-f3cb5bf2ffec" />
+
+#### A. Understanding Field Validation
+
+The Field Validation tab includes the following controls:
+
+- **Field Validation Switch:** Enables or disables validation for the field.
+- **Field Name and Input Type:** Identifies the field being validated.
+- **Rule:** Select a validation condition that matches the selected input type.
+- **Validation Message:** Enter the message that should be shown when the value does not satisfy the rule. The message can be configured for the languages available in the tenant.
+- **Add Condition:** Adds another validation condition when required.
+
+The available validation conditions depend on the field type.
+
+For example, the Date field may provide conditions such as:
+
+- Is Empty
+- Is Selected Date
+- Is Null
+- Is Not Null
+- Is Before
+- Is After
+- Is Greater Than or Equal to a Specific Date
+
+Other input types may provide different conditions. Select a condition that matches the value the field is expected to collect.
+
+#### B. Configuring Validation Conditions
+
+Follow the steps below to configure field validation:
+
+1. Open the field configuration panel.
+2. Select **Field Validation**.
+3. Enable the Field Validation switch.
+4. Select the validation condition from the Rule dropdown.
+5. Add another condition if required.
+6. Enter a clear validation message for the relevant language or languages.
+7. Save the field configuration.
+8. Open Preview and test values that should pass and fail the validation.
+
+#### C. Validation Messages
+
+Validation messages inform users when the information entered does not meet the configured conditions.
+
+A good validation message should explain what the user needs to correct.
+
+Examples:
+
+- Enter a valid quantity.
+- Select a delivery date.
+- Provide a valid email address.
+
+Avoid messages such as "Invalid input" when a more useful explanation can be provided.
+
+#### D. Example of Field Validation
+
+**Example: Required delivery date**
+
+Consider a form containing a **Delivery Date** field. The user must select a delivery date before proceeding.
+
+A validation rule can be configured to check whether the date is empty.
+
+If the condition is not satisfied, the following validation message can be displayed:
+
+"Select a delivery date."
+
+This helps users identify the missing information and correct it before proceeding.
+
+**Note:** Do not assume that every input type supports the same validation conditions. Use the options displayed for the selected field type.
+
+### 3.2.7 Custom Logic Tab
+
+The Custom Logic tab provides additional field-level behaviour for supported fields. The controls shown depend on the selected input type.
+
+<img width="1126" height="629" alt="Screenshot 2026-12-21 182353" src="https://github.com/user-attachments/assets/2cd949c8-12aa-4052-9fe2-fcc072c96968" />
+
+#### A. Understanding Custom Logic
+
+Custom Logic allows users to configure additional behaviour for a field when the standard configuration settings are not sufficient.
+
+For lookup fields, the tab provides a **Data Mapping** switch and an editor area.
+
+Data mapping can be enabled when the values returned by the lookup source need to be mapped into the form's expected data structure.
+
+#### B. Data Mapping
+
+Data mapping defines how information retrieved from a lookup source is assigned to the corresponding fields in the form.
+
+For example, when an employee record is selected from a lookup field, the retrieved record may contain several properties. Data mapping can be used to assign the required properties, such as employee ID and employee name, to their corresponding form fields.
+
+When configuring data mapping:
+
+1. Open the field configuration panel.
+2. Select **Custom Logic**.
+3. Review the controls displayed for the selected input type.
+4. For a supported lookup field, enable **Data Mapping** if mapping is required.
+5. Enter the mapping in the editor using the expected format.
+6. Save the field configuration.
+7. Test the lookup and confirm that the expected values are populated.
+
+#### C. Example of Lookup Field Data Mapping
+
+Imagine a lookup field that retrieves an employee record.
+
+The source record may contain several properties, while the form needs only the employee name and employee ID.
+
+Data mapping can be used to map the source data to the values expected by the form.
+
+For example:
+
+| Source Record Property | Target Form Field |
+|---|---|
+| Employee ID | Employee ID |
+| Employee Name | Employee Name |
+
+After selecting an employee from the lookup field, the corresponding employee ID and employee name can be populated in the target fields based on the configured mapping.
+
+**Note:** The actual mapping syntax and available data properties depend on the platform's supported Custom Logic interface. Use the expected syntax and data structure provided by the application.
+
+Incorrect mapping or code may cause unexpected behaviour or errors. Test the configured lookup and confirm that the expected values are populated.
+
+### 3.2.8 Saving Field Configuration
+
+After completing the required settings across the Configuration, Visibility Rule, Field Validation, and Custom Logic tabs, save the field configuration.
+
+Before saving, review the following:
+
+1. Confirm that the field name is meaningful and unique.
+2. Verify that the correct input type has been selected.
+3. Check the field label and description.
+4. Review the mandatory, read-only, and hidden settings.
+5. Verify the visibility conditions, if configured.
+6. Check the validation rules and messages, if configured.
+7. Verify the custom logic or data mapping, if configured.
+
+After reviewing the settings, select the available save or add action in the field configuration panel.
+
+The configured field is then added to the selected section and can be used as part of the module's form configuration.
+
+Open Preview to verify that the field is displayed correctly and that its configured behaviour works as expected. 
+
+
+
+## 3.3 Configuring the landing table
+
+Table Configuration allows users to customize the fields displayed in the landing table of a selected business module.
+
+It provides options to select the required table, choose the table data view, add or remove displayed fields, and control whether fields are available for filtering.
+
+Users can access this configuration by selecting the **Table Configuration** option on the Fields module configuration page.
+
+When users select this option, the application opens the Table Configuration panel.
+
+<img width="1127" height="624" alt="Screenshot 2026-12-17 081706" src="https://github.com/user-attachments/assets/2aedb573-358e-4f33-a444-9a71c4a294e8" />
+
+### 3.3.1 Purpose of Table Configuration
+
+Table Configuration helps users customize the presentation of records within a module's landing table.
+
+It provides the following capabilities:
+
+- Select the table view to configure.
+- Choose the data view for the selected table.
+- Select the fields to display in the table.
+- Control which fields are available for filtering.
+- Organize the fields displayed in the table.
+
+### 3.3.2 Understanding the Table Configuration panel
+
+The Table Configuration panel contains the following options.
+
+#### A. Choose Table
+
+The **Choose Table** dropdown allows users to select the landing table for which they want to configure the displayed fields.
+
+For example, the interface may show **Landing table (All)** as the selected option.
+
+This allows users to configure the fields displayed in the All records landing table.
+
+#### B. Table Data View
+
+The **Table Data View** dropdown allows users to select the data view associated with the selected table.
+
+For example, the interface may show **Record view (Parent Order Level) table** as the selected option.
+
+The selected data view determines the table structure for which the field configuration is being managed.
+
+#### C. Available Fields
+
+The **Available Fields** section displays the fields that can be added to the selected table.
+
+Users can select the required fields from this section to include them in the table configuration.
+
+Each available field is displayed with its field name and, where provided, its associated source path.
+
+For example, the available fields may include:
+
+- Contact details
+- Choose contact
+- Title
+- Contact type
 - First name
 - Last name
 - Email ID
-- Phone Number
-- Telephone Number
-- Lead ID
-- Order Status
-- Number of Sites
-- Order due date
-- Category
-- Description
-- Notes
-- Attachment
-- Order type
-- Owner
+- Cell phone
 
-**2. Oppertunities Module**
+#### D. Table Fields
 
-Required fields:
-- Customer type
-- Oppertunity name
-- Account Name
-- Number of Sites
-- Lead ID
-- Oppertunity type
-- Contract type
-- Status
-- Account ID
-- Description
-- Estimated value
-- Close date
-- Owner
+The **Table Fields** section displays the fields selected for inclusion in the landing table.
 
-**3. Accounts Module**
+These fields determine which information is displayed as columns in the table.
 
-Required fields:
-- Customer type
+For example, the selected table fields may include:
+
+- ID
+- Opportunity name
 - Account name
 - Status
-- Account Owner
-- Description
-- Number of sites
-- Title
-- First name
-- Last name
-- Type
-- Email
-- Telephone number
-- Cell number
+- Site Address
 
-**4. Lead Module**
+Each table field displays its associated source configuration.
 
-Required fields:
-- Customer type
-- Account name
-- Status
-- Lead type
-- Lead Source
-- Description
-- Number of sites
-- Lead owner
-- choose contact
-- Title
-- First name
-- Last name
-- Type
-- Email
-- Telephone number
-- Cell number
+The drag handle displayed beside each field allows users to change the field order within the table.
+
+This helps users arrange the table columns according to their requirements.
+
+### 3.3.3 Adding and organizing table fields
+
+Users can configure the landing table by selecting the required fields from the **Available Fields** section.
+
+The selected fields are included in the **Table Fields** section.
+
+Users can organize the selected fields using the available ordering controls.
+
+This allows users to determine which information should appear in the table and how the columns should be arranged.
 
 
-Each module has a different set of business requirements and therefore needs different field definitions and input components.
+### 3.3.5 Saving table configuration
 
-Using a configuration-driven approach, the framework can identify the relevant field configuration for the module and generate the corresponding form elements.
+After completing the required table configuration, users can select one of the following actions:
+
+- **Save:** Saves the configured table fields and filter settings.
+- **Cancel:** Closes the Table Configuration panel without saving the current changes.
+
+## 3.4 Saving and publishing module configuration
+
+After completing the Fields module configuration, users can save the changes to make the configured settings available according to the application's publishing workflow.
+
+The **Save** option is available on the Fields module configuration page. It is used to save the completed configuration for the selected business module.
+
+<img width="1124" height="623" alt="Screenshot 2026-12-17 082159" src="https://github.com/user-attachments/assets/f723907c-8604-4848-aa63-95d6c7349c92" />
+
+### 3.4.1 Reviewing the configuration before publishing
+
+Before saving or publishing the configuration, users should review the completed settings to ensure that all required details have been provided.
+
+The following items should be checked:
+
+- **Segments:** Verify the segment names, icons, positions, table types, and schema names.
+- **Tabs:** Ensure that the required tabs are configured.
+- **Sections:** Check that sections are organized under the appropriate tabs.
+- **Fields:** Verify field names, labels, input types, and other field properties.
+- **Visibility Rules:** Review the conditions controlling field visibility.
+- **Field Validation:** Verify the configured validation conditions and messages.
+- **Custom Logic:** Review any custom logic added to sections or fields.
+- **Table Configuration:** Confirm that the required table fields and filter options are configured correctly.
+
+Reviewing these settings helps ensure that the module configuration is complete and consistent before it is applied.
+
+After the save or publishing process is completed successfully, the configured changes become available according to the application's publishing workflow.
+
+## 3.5 Viewing and using configured fields
+
+After saving and publishing the Fields module configuration, users can access the configured fields through the supported views of the selected business module.
+
+The fields are displayed according to their configuration settings, including input type, mandatory status, visibility rules, read-only settings, and other properties.
+
+For example, when fields are configured for the Opportunity module, users can access them while creating or editing an opportunity record.
+
+### 3.5.1 Viewing fields in the Create view
+
+The Create view allows users to enter information when creating a new record in the selected business module.
+
+When users open the Create page, the configured fields are displayed within their respective tabs and sections according to the module configuration.
+
+Users can interact with the fields based on their configured input types.
 
 For example:
-- A date field can be displayed using a date input component.
-- A dropdown field can be displayed using a selection component.
-- A number field can be displayed using a numerical input.
-- A checkbox field can be displayed using a checkbox component.
-- A text area can be displayed for longer descriptions.
 
-The same reusable rendering mechanism can support these different forms, provided that the required field types and module integrations are supported.
+- **Text fields:** Allow users to enter text.
+- **Radio Select fields:** Allow users to select one option from the available choices.
+- **Multi Line Text fields:** Allow users to enter longer descriptions.
+- **Dropdown fields:** Allow users to select an option from a list.
+- **Date fields:** Allow users to select a date.
 
-**Expected Outcome**
+The fields also follow their configured properties and conditions.
 
-The framework reduces the need to individually hardcode every additional field and its display structure. It provides a reusable approach for configuring and rendering different field structures across supported modules.
+For example:
 
-### 2.3 Framework Flexibility and Reusability
+- Fields marked as **Mandatory** require users to provide a value before submitting the form.
+- Fields with configured **Visibility Rules** are displayed or hidden based on the specified conditions.
+- Fields configured as **Read Only** cannot be modified by users.
+- Fields with **Tooltips** provide additional information when users interact with the associated information icon.
 
-The Custom Field framework is designed around the separation of field configuration and field rendering.
+### 3.5.2 Viewing fields in the Edit view
 
-This means that the field definition is maintained separately from the component responsible for displaying the field.
+The Edit view allows users to view and update information associated with an existing record.
 
-When a module requires a particular form structure, the application can provide the relevant configuration to the reusable dynamic field component.
+When users open an existing record for editing, the configured fields are displayed according to their respective tabs, sections, and field properties.
 
-The component interprets the configuration and displays the appropriate input elements.
+The previously saved values are displayed in the corresponding fields, allowing users to review the existing information.
 
-This provides three important capabilities:
+Users can update the field values where editing is permitted.
 
-**1. Module-Specific Configuration**
+For example:
 
-Different modules can use different field definitions according to their business requirements.
+- Text fields allow users to modify the existing text.
+- Dropdown fields allow users to select another available option.
+- Date fields allow users to update the selected date.
+- Multi Line Text fields allow users to modify the existing description.
 
-**2. Reusable Rendering Components**
+Fields configured as **Read Only** cannot be modified by users through the form.
 
-A common dynamic rendering component can display multiple supported field types without requiring a separate rendering implementation for every configured field.
+Visibility rules and field validation settings also apply according to their configured conditions.
 
-**3. Extensibility**
+### 3.5.3 Viewing fields in the landing table
 
-When additional modules or business requirements are introduced, the configuration-driven approach can reduce repeated development work, provided that the new module is integrated with the framework and its required field types and behaviours are supported.
+The landing table displays records belonging to the selected business module.
 
-### 2.3 Field Configuration
+Fields configured through **Table Configuration** can be displayed as columns in the landing table.
 
-The Field Configuration page is available under **Settings → Fields**. It allows administrators to create and manage the structure of different application modules by configuring tabs, sections, and individual fields.
+The displayed columns depend on the fields selected in the **Table Fields** section and their configured order.
 
-The configuration is organized into three levels:
+For example, the landing table may display the following columns:
 
-- **Tabs:** Divide the module form into different categories of information.
-- **Sections:** Group related fields within a tab.
-- **Fields:** Represent individual input elements used to collect information.
+- ID
+- Opportunity Name
+- Account Name
+- Status
+- Site Address
 
-For example, the Order module contains tabs such as Order Information, Site Details, Product Details, and Billing Details. Each tab can contain multiple sections, and each section can contain multiple fields.
+Users can view the configured information for the available records directly in the landing table.
 
-#### 2.3.1 Tab Configuration
+Fields enabled through the **Show in Filter** option can also be made available for filtering records.
 
-Tabs are used to divide the information in a module into separate categories.
+This allows users to narrow down the displayed records based on the available filter fields.
 
-For example, the module configuration can contain the following tabs:
+### 3.5.4 Example – Opportunity module
 
-**General Information**
-
-Contains general information and contact-related sections.
-
-**Site Info**
-
-Contains site-related fields such as:
-
-| Field Name | Input Type | Purpose |
-|---|---|---|
-| Site Name | Lookup | Allows users to select or identify a site. |
-| Site Address | Site Address | Captures the address information associated with the site. |
-| Description | Textarea | Allows users to enter additional information about the site. |
-| Trigger Remap | Header | Represents a configured header or section-level element related to remapping. |
-
-**Product Details**
-
-Contains product-related information.
-
-| Field Name | Input Type | Purpose |
-|---|---|---|
-| Products | Pricing Table | Displays or manages product and pricing information. |
-
-The tabs help organize information so that users can enter and manage related details in the appropriate area of the module.
-
-#### 2.3.2 Section Configuration
-
-Sections are containers used to group related fields within a tab.
-
-For example, the General Information tab can contain the following sections:
+Consider an Opportunity module configured with the following fields:
 
 - Customer Type
-- General Info
-- Contact Details
+- Description
+- Estimated Value
+- Close Date
 
-Administrators can create new sections or edit existing sections using the available section configuration options.
+These fields can be organized into the required tabs and sections using the Fields module configuration.
 
-When an administrator selects the Edit Section option, the Edit Section interface provides two tabs:
+**A. Viewing fields in the Create view**
 
-1. Configuration
-2. Custom Logic
+When a user opens the Create Opportunity page, the configured fields are displayed within their respective sections.
 
-##### A. Configuration Tab
+The user can enter or select the required information based on the input type of each field.
 
-The Configuration tab controls the layout, column names, and display behaviour of the selected section.
+For example:
 
-The following details are based on the existing General Info section configuration.
+- Customer Type allows the user to select the required customer category.
+- Description allows the user to enter details about the opportunity.
+- Estimated Value allows the user to enter the expected value.
+- Close Date allows the user to select the expected closing date.
 
-| Field / Property | Configured Value | Purpose |
-|---|---|---|
-| Select Section Layout | Two Column | Determines how the fields are arranged within the section. |
-| Column Name 1 - English | General Info | Defines the English name of the first column or section heading. |
-| Column Name 1 - French | Informations générales | Defines the French translation of the column name. |
-| Column Name 1 - Spanish | Empty | Defines the Spanish translation of the column name. This is currently marked as required. |
-| Data Layout | Single Section | Determines how the section's data is organized. |
-| Show as Expandable Section | Unchecked | Controls whether the section can be expanded or collapsed. |
-| Use Single Header for Both Columns | Checked | Uses one common header for both columns instead of separate headers. |
+**B. Viewing fields in the Edit view**
 
-**Explanation of Section Configuration Properties**
+After an Opportunity record has been created, the user can open the record in the Edit view.
 
-- **Select Section Layout:** Determines the number and arrangement of columns used to display fields. For example, Two Column arranges fields into two columns.
-- **Column Name:** Defines the heading displayed for a column. Separate language values allow the heading to be displayed in supported languages.
-- **Data Layout:** Determines how the section's data is structured within the configured layout.
-- **Show as Expandable Section:** When enabled, allows users to expand or collapse the section to show or hide its contents.
-- **Use Single Header for Both Columns:** When enabled, both columns share a common section header.
+The previously saved field values are displayed in their respective fields.
 
-##### B. Custom Logic Tab
+Users can review or modify the information depending on the field configuration and editing permissions.
 
-The Custom Logic tab provides a code editor for configuring additional logic associated with the selected section.
+**C. Viewing fields in the landing table**
 
-Administrators can use this area to define custom data-handling or mapping behaviour for the section.
+The Opportunity landing table displays the fields selected through Table Configuration.
+<img width="1127" height="628" alt="Screenshot 2026-12-22 000357" src="https://github.com/user-attachments/assets/d122add2-49d4-439a-aa13-40aa96ef8856" />
 
-The exact behaviour depends on the JavaScript logic configured in the editor.
+For example, the table may display the Opportunity Name, Account Name, Status, and other selected fields as columns.
 
-#### 2.3.3 Field Configuration
+Users can view the configured information and use the available filter options to find relevant opportunity records.
 
-Fields are individual input elements placed inside sections. They allow users to enter, select, or view information in the application form.
+This example demonstrates how the Fields module configuration controls the presentation of information across the Create view, Edit view, and landing table of the Opportunity module.
 
-Administrators can add new fields or edit existing fields within a section.
 
-For example, the Customer Type section contains a Customer Type field with the Radio Select input type.
+# 4. Working of the Fields module framework
 
-When an administrator selects the Edit Field option, the Edit Field interface provides four tabs:
+## 4.1 How the Fields framework works
 
-1. Configuration
-2. Visibility Rule
-3. Field Validation
-4. Custom Logic
+The Fields module framework allows users to create, configure, and manage additional fields within a business module. It follows a schema-driven approach in which the application uses the saved field configuration to generate and display the required fields dynamically.
 
-Each tab controls a different aspect of the selected field.
+The framework connects field configuration, schema storage, schema retrieval, dynamic rendering, data handling, validation, and form submission to provide a flexible way of managing fields across different modules.
 
-##### A. Configuration Tab
+### 4.1.1 Field definition
 
-The Configuration tab defines the basic properties and input behaviour of an individual field.
+Field definition is the initial stage of the Fields module framework. Users can create and configure fields by providing the required details, such as field name, input type, default value, and other available properties.
 
-The available properties include:
+The configuration process is handled by `dynamicFieldDefinition.vue`, which manages the creation and modification of field definitions.
 
-| Field / Property | Purpose |
+Users can organize fields within the configured structure using:
+
+- **Segments:** Organize different areas of the module.
+- **Tabs:** Separate information into different categories.
+- **Sections:** Group related fields within a tab.
+- **Fields:** Define the individual input elements displayed within a section.
+
+For example, a user can create a field named `Contract Number`, select a text-based input type, and configure its mandatory status and other properties.
+
+### 4.1.2 Schema creation and storage
+
+After configuring the required fields, the application prepares the field configuration as a schema.
+
+The schema contains the information required to identify each field and determine its properties, display type, validation settings, visibility conditions, and other configurations.
+
+The configured schema is stored through the application's custom schema management process.
+
+A simplified field configuration looks like this:
+
+```javascript
+{
+    fieldName: "Contract Number",
+    displayType: "input",
+    type: "String",
+    required: true,
+    others: {
+        isVisible: true
+    }
+}
+```
+
+This configuration describes a mandatory text input field named Contract Number.
+
+### 4.1.3 Schema retrieval
+
+When a user opens a module, the parent component retrieves the corresponding field schema.
+
+The application uses the module-specific schema name to identify and retrieve the required configuration.
+
+For example, when a user opens the Order module, the application retrieves the configured Order schema and prepares the fields for display.
+
+The schema retrieval process uses the custom schema API:
+
+```text
+/customSchema/getSchema?module=<moduleSchemaName>
+```
+
+The response contains the schema configuration along with its associated metadata.
+
+The parent component extracts the required schema information from the API response and prepares it for the dynamic field component.
+
+### 4.1.4 Schema and data preparation
+
+After retrieving the schema, the application prepares the field configuration and corresponding data payload.
+
+The schema determines how each field should be displayed, while the data payload contains the actual values associated with those fields.
+
+For a new record, the application initializes the required field values based on their configured properties and default values.
+
+For an existing record, the application prepares the previously saved values so that they can be displayed in the corresponding fields.
+
+The prepared schema and data are then passed to the dynamic field component for rendering.
+
+### 4.1.5 Dynamic field rendering
+
+Once the schema and data are prepared, the parent component passes them to `dynamicFieldsComponent.vue`.
+
+The dynamic field component processes the configuration and identifies the appropriate UI component for each field.
+
+For example:
+
+| Configured field type | Corresponding UI element |
 |---|---|
-| Field Name | Defines the internal name used to identify the field in the application. |
-| Source - Landing Table (All) | Defines the field's source mapping for the general landing-table context. |
-| Source - Landing Table (Organization) | Defines the field's source mapping for organization records. |
-| Source - Landing Table (Individual) | Defines the field's source mapping for individual records. |
-| Label Name - English | Defines the field label displayed in English. |
-| Label Name - French | Defines the field label displayed in French. |
-| Description | Provides additional information about the field. |
-| Input Type | Determines which input component is used to display and collect the field value. |
-| Select Label Position | Determines the position of the label in relation to the input options. |
-| Mandatory | Determines whether users must provide a value before proceeding. |
-| Hide Field | Controls whether the field is displayed in the form. |
-| Hide Field in Create Mode | Controls whether the field is hidden specifically in Create mode. |
-| Read Only | Determines whether users can modify the field value. |
-| Tooltip Description | Provides additional explanatory information through a tooltip. |
-| Input Value Preference | Determines how the field values are provided. |
-| Values | Displays or defines the values associated with the selected input preference. |
-| Enable Sort | Controls whether sorting is enabled for the configured values. |
+| Input | Text input |
+| Number | Number input |
+| Date | Date picker |
+| Dropdown | Selection list |
+| Multiselect | Multiple selection control |
+| Checkbox | Checkbox input |
+| Address | Address autocomplete component |
+| Lookup | Lookup selection component |
+| Table | Configured data table |
 
-**Input Value Preference**
+The component uses reusable input components and specialized child components to render the configured fields.
 
-The Input Value Preference determines how the field's values are supplied.
+This allows different business modules to display fields based on their respective schema configurations without requiring a separate hardcoded form for every field.
 
-The available options include:
+### 4.1.6 User input and data updates
 
-- **Enter Manually:** Allows values to be entered manually.
-- **Choose from Picklist:** Allows users to select from predefined values.
-- **Dynamic:** Uses dynamically supplied values based on the field configuration.
+Once the fields are displayed, users can enter new information or update existing values.
 
-##### B. Visibility Rule Tab
+The dynamic field component handles input events and updates the corresponding field data.
 
-The Visibility Rule tab allows administrators to define conditions that determine when a field should be displayed.
+Depending on the field type, the component uses appropriate methods to process the changes.
 
-It includes the following configuration options:
+Examples include:
 
-- **Visibility Rule Toggle:** Enables or disables the visibility rule.
-- **Field Name:** Identifies the field for which the rule is configured.
-- **Input Type:** Displays the configured field input type.
-- **Condition Logic:** Determines whether all or any of the configured conditions must match.
-- **Condition Field:** Selects the field used to evaluate the condition.
-- **Value:** Specifies the value against which the condition is evaluated.
-- **Add Condition:** Allows additional conditions to be included.
-- **Action:** Defines what happens when the configured conditions are satisfied, such as Show Field.
+- `updateFieldValue()` for standard field value updates.
+- `changeValueForObject()` for object-based field values.
+- `changeValueForStatus()` for status field changes.
+- `receivedAddressData()` for address information.
+- `handleLookupSelectedValue()` for lookup selections.
 
-##### C. Field Validation Tab
+The updated information is maintained within the field data structure and can be communicated to the parent component.
 
-The Field Validation tab allows administrators to configure conditions that determine whether the entered or selected field value is valid.
+### 4.1.7 Validation and form submission
 
-It includes the following options:
+Before the form is submitted, the application processes the configured field values and checks the applicable validation conditions.
 
-- **Field Validation Toggle:** Enables or disables field validation.
-- **Field Name:** Identifies the field being validated.
-- **Input Type:** Displays the field's input type.
-- **Condition:** Defines the validation condition, such as Is Empty or Is Selected.
-- **Value:** Specifies the value used in the validation condition, where applicable.
-- **Add Condition:** Allows additional validation conditions to be configured.
-- **Validation Message - English:** Defines the error message displayed in English when validation fails.
-- **Validation Message - French:** Defines the corresponding error message in French.
+The framework supports mandatory field validation, configured field validation rules, and visibility-related conditions.
 
-##### D. Custom Logic Tab
+The dynamic field component communicates its validation status to the parent component through the `is-validation-error-form` event.
 
-The Custom Logic tab allows administrators to configure additional JavaScript-based logic for an individual field.
+The parent component maintains the validation state and can prevent submission when the required validation conditions are not satisfied.
 
-It contains:
+After successful validation, the parent component prepares the required data and passes it through the module's existing create or update process.
 
-- **Data Mapping Toggle:** Enables or disables the data mapping functionality.
-- **Script / Code Editor:** Provides an editor to enter the JavaScript logic used for field-related data handling and mapping.
+The module's existing submission logic then handles saving or updating the record.
 
-The configured logic can be used to transform, map, or synchronize field values with the relevant data structure, depending on the implementation.
+### 4.1.8 Overall workflow
+
+The following diagram represents the general workflow of the Fields module framework, from field configuration to form submission.
+
+```text
+Field configuration
+        |
+        v
+Schema creation and storage
+        |
+        v
+Schema retrieval
+        |
+        v
+Schema and data preparation
+        |
+        v
+Dynamic field rendering
+        |
+        v
+User enters or updates values
+        |
+        v
+Field validation and data synchronization
+        |
+        v
+Parent component processes the data
+        |
+        v
+Form submission
+        |
+        v
+Module data saved or updated
+```
 
 
+## 4.2 Configuration-driven architecture
 
-### 2.4 How the Custom Field Framework Works
+The Fields module follows a configuration-driven architecture. Instead of manually creating every form field inside the module component, the application uses the saved field configuration to generate the required fields dynamically.
 
-The Custom Field framework follows a configuration-driven process to create, configure, load, and display additional fields within supported application modules.
+This approach separates field configuration from the rendering logic and allows supported field changes to be managed through the configuration interface.
 
-Instead of manually defining every field inside an individual module's form, the application uses the field configurations maintained through the Custom Field interface.
+To understand this architecture, it is useful to compare the traditional non-configuration-driven approach with the configuration-driven approach used by the Fields module framework.
 
-These configurations describe the field names, input types, mandatory settings, visibility properties, selectable options, and other applicable field behaviours.
+### 4.2.1 Non-configuration-driven architecture
 
-When a supported module, such as the Order module, opens its Create or Edit form, the application retrieves the relevant field schema and prepares the corresponding data structure.
+In a non-configuration-driven approach, developers manually define individual fields inside the application component.
 
-The reusable dynamic field component then uses the schema and data to generate the appropriate form fields.
+For example:
 
-The overall process can be understood through the following stages.
+```html
+<input type="text" placeholder="Enter name" />
 
-**Stage 1 – Field Definition**
+<input type="number" placeholder="Enter quantity" />
 
-The process begins when an authorized user opens the Custom Field configuration interface and identifies the additional information that needs to be collected by a particular application module.
+<input type="date" />
+```
 
-The user defines the field by providing a field name and selecting an appropriate field type.
+In this approach, the field structure is directly defined inside the component.
 
-The field name identifies the purpose of the field, while the selected field type determines the kind of input component that will be used to collect information.
+Each field is created using the required HTML elements and application logic. Adding or modifying fields generally requires changes to the application code.
 
-For example, an organization may want to collect a Contract Number when creating an order.
+For example, if a new field needs to be added to an existing form, the developer must update the component, define the required input element, and implement the corresponding behaviour.
 
-The administrator can define the field as follows:
+This approach can become difficult to maintain when multiple business modules require different field structures.
 
-| Property | Configuration |
-|---|---|
-| Field Name | Contract Number |
-| Field Type | Input |
+### 4.2.2 Configuration-driven architecture
 
-Other examples of field types include:
+In a configuration-driven approach, field details are maintained in a schema instead of defining every field directly inside the module component.
 
-- Input: Allows users to enter text.
-- Dropdown: Allows users to select a value from predefined options.
-- Date: Allows users to select a date.
-- Number: Allows users to enter numerical values.
-- Checkbox: Allows users to select or deselect an option.
-- Textarea: Allows users to enter longer descriptions.
-- Lookup: Allows users to select or search for a related record.
+The application reads the schema and displays the corresponding fields using a reusable dynamic component.
 
-The available field types determine the type of information that can be collected through the configured field.
+For example:
 
-At this stage, the field is defined within the Custom Field configuration interface. Its additional properties can be configured in the next stage.
-
-**Stage 2 – Field Property Configuration**
-
-After defining the field, the user configures the properties that determine how the field should behave and appear within the application.
-
-The available configuration options depend on the selected field type and the properties supported by the Custom Field framework.
-
-Common field properties include:
-
-| Property | Purpose |
-|---|---|
-| Field Name | Identifies the field within the configuration. |
-| Label Name | Defines the text displayed to users. |
-| Input Type | Determines the type of input component. |
-| Required | Specifies whether the field must contain a value. |
-| Hide Field | Controls whether the field is hidden. |
-| Read Only | Determines whether users can modify the field value. |
-| Tooltip Description | Provides additional information about the field. |
-| Options | Defines selectable values for supported selection fields. |
-
-For example, the Contract Number field can be configured as follows:
-
-| Property | Configuration |
-|---|---|
-| Field Name | Contract Number |
-| Field Type | Input |
-| Required | Enabled |
-| Hide Field | Disabled |
-| Read Only | Disabled |
-
-If the selected field type supports additional settings, those settings can also be configured.
-
-For example, a dropdown field may require a list of selectable options.
-
-Consider a Contract Type field with the following options:
-
-- New Contract
-- Renewal
-- Extension
-
-When the field is displayed in the form, users can select one of the configured values instead of entering arbitrary text.
-
-The field configuration interface may also provide additional tabs for configuring visibility rules, field validation, and custom logic.
-
-These settings help control when a field is displayed, what conditions apply to its value, and how additional field-specific behaviour is handled.
-
-The completed configuration defines how the field should be presented and used when it is loaded by the supported module.
-
-**Stage 3 – Configuration Storage**
-
-After the field properties have been configured, the field definition is maintained as configuration information that can be retrieved by the relevant supported application module.
-
-The configuration contains the information required to identify the field and determine its display properties and behaviour.
-
-These field definitions are organized within the relevant schema structure.
-
-For example, a simplified configuration for the Contract Number field may look like this:
-
-```js
+```javascript
 const schemaPayload = {
     generalInfo: {
-        contractNumber: {
-            fieldName: "Contract Number",
-            displayType: "input",
-            required: true,
-            show: true,
-            others: {
-                isVisible: true
+        type: "Object",
+        schema: {
+            contractNumber: {
+                fieldName: "Contract Number",
+                displayType: "input",
+                type: "String",
+                required: true
+            },
+            contractDate: {
+                fieldName: "Contract Date",
+                displayType: "date",
+                required: false
             }
         }
     }
 };
 ```
 
-In this example:
+In this example, the schema defines two fields:
 
-- `schemaPayload` represents the field configuration structure.
-- `generalInfo` identifies the section containing the field.
-- `contractNumber` identifies the configured field.
-- `fieldName` contains the field label.
-- `displayType` specifies the input component.
-- `required` indicates whether the field is mandatory.
-- `show` indicates whether the field is enabled for display.
-- `others.isVisible` provides an additional visibility condition.
+- **Contract Number:** Configured as a text input field and marked as mandatory.
+- **Contract Date:** Configured as a date field and marked as optional.
 
-The configuration describes the structure and behaviour of the field. It does not represent the actual information entered by the user.
+The dynamic field component processes the configuration and displays the corresponding input elements.
 
-For example, the field configuration may define a Contract Number as a mandatory input field, while the actual contract number, such as `CN-2026-001`, is maintained separately as form data.
+When users add or modify supported field settings through the configuration interface, the application can use the updated schema to determine how the fields should be displayed.
 
-This separation allows the application to retrieve field definitions independently of the values entered into the form.
+This approach allows different business modules to use the same dynamic rendering mechanism with different field configurations.
 
-**Stage 4 – Schema Loading**
+### 4.2.3 Comparison between both architectures
 
-When a supported module loads its Create or Edit form, the application must retrieve the relevant field schema before generating the dynamic fields.
+The following table highlights the differences between non-configuration-driven and configuration-driven architectures.
 
-In the Order module, the `getSchema()` method coordinates this process.
+| Non-configuration-driven architecture | Configuration-driven architecture |
+|---|---|
+| Fields are manually defined in components. | Fields are defined through configuration. |
+| Changes may require code modifications. | Supported changes can be managed through configuration. |
+| Field structure is closely connected to component code. | Field structure is separated from rendering logic. |
+| Individual field implementations may be repeated. | Reusable components can render different field types. |
+| Field behaviour is generally controlled through code. | Supported behaviour can be controlled through field configuration and rules. |
+| Different forms may require separate field implementations. | Different modules can use a common rendering mechanism with different schemas. |
 
-The method retrieves the schema from the available application source, assigns it to the component's `schemaPayload` property, and prepares the information required for form generation.
+The configuration-driven approach improves reusability and reduces the need for repeated field definitions in individual module components.
 
-A simplified example of this process is shown below:
+### 4.2.4 Schema payload
 
-```js
-async getSchema() {
-    let schema = await this.loadSchemaFromStoreOrAPI();
+The schema payload contains the configuration details of the fields.
 
-    this.schemaPayload = JSON.parse(
-        JSON.stringify(schema)
-    );
+In the Fields module framework, the schema is organized using a hierarchical structure containing sections and their associated field definitions.
 
-    this.duplicateSchema = JSON.parse(
-        JSON.stringify(this.schemaPayload)
-    );
+The top-level schema contains section keys such as `generalInfo` and `contactDetails`. Each section contains its own schema, which defines the fields available within that section.
 
-    const transformedObject =
-        await this.generateSkeletonAndDefaults();
+A simplified example is:
 
-    if (!this.$route.params.orderId) {
-        this.orderData = cloneDeep(transformedObject);
-        this.initialOrderData = cloneDeep(transformedObject);
-    }
-
-    this.generateTabsLayoutsAndValidation();
-}
-```
-
-The main operations performed in this process are:
-
-1. **Retrieve the Schema:** `loadSchemaFromStoreOrAPI()` retrieves the relevant configuration from the Vuex store or API.
-2. **Assign the Schema:** The retrieved configuration is assigned to `schemaPayload`, making the field definitions available to the module.
-3. **Create a Separate Copy:** `duplicateSchema` maintains a separate copy of the schema for the component's processing.
-4. **Prepare Initial Data:** `generateSkeletonAndDefaults()` prepares the initial data structure corresponding to the configured fields.
-5. **Initialize New Order Data:** When creating a new order, the generated data is assigned to `orderData` and `initialOrderData`.
-6. **Prepare the Form:** `generateTabsLayoutsAndValidation()` prepares the information required for the form layout and validation.
-
-The application therefore loads the field definitions and prepares the required form information before displaying the dynamic fields.
-
-**Stage 5 – Initial Data Preparation**
-
-The schema defines which fields are available and how they should be displayed. However, the application also needs a corresponding data structure to store the values entered by users.
-
-For this reason, the framework prepares an initial data structure based on the configured fields.
-
-The `generateSkeletonAndDefaults()` method generates this structure using `getSchemaDetails()`.
-
-A simplified example is shown below:
-
-```js
-getSchemaDetails(schema) {
-    const dataPayload = {};
-
-    for (const section in schema) {
-        dataPayload[section] = {};
-
-        for (const key in schema[section]) {
-            const field = schema[section][key];
-
-            if (field.displayType === "number") {
-                dataPayload[section][key] = 0;
-            } else if (field.displayType === "checkbox") {
-                dataPayload[section][key] = false;
-            } else {
-                dataPayload[section][key] = "";
+```javascript
+const schemaPayload = {
+    generalInfo: {
+        type: "Object",
+        others: {
+            name: "General Info"
+        },
+        schema: {
+            contractNumber: {
+                fieldName: "Contract Number",
+                displayType: "input",
+                type: "String",
+                required: true,
+                others: {
+                    isVisible: true
+                }
+            },
+            contractDate: {
+                fieldName: "Contract Date",
+                displayType: "date",
+                required: false,
+                others: {
+                    isVisible: true
+                }
             }
         }
     }
+};
+```
 
+In this example, `generalInfo` represents a section containing two field definitions.
+
+The schema contains information such as:
+
+- **Section name and structure:** Identifies the section and organizes its associated fields.
+- **Field name:** Identifies the configured field.
+- **Field type:** Specifies the data type associated with the field.
+- **Display type:** Determines the type of UI element used to render the field.
+- **Mandatory or required settings:** Specifies whether the field requires a value.
+- **Default values and field options:** Defines initial values or available selection options.
+- **Visibility configuration:** Determines whether the field should be displayed based on configured conditions.
+- **Validation settings:** Contains applicable validation conditions and messages.
+- **Additional field properties:** Stores other settings associated with the field.
+
+The dynamic field component uses these configurations to determine how the fields should be displayed and managed.
+
+### 4.2.5 Data payload
+
+The data payload contains the actual values associated with the configured fields.
+
+It is used to display existing information and process values entered or updated by users.
+
+For example:
+
+```javascript
+const dataPayload = {
+  generalInfo: {
+    // Read by dynamicFieldsComponent via dataChunk[field.fieldName]
+    "Contract Number": "CNT-1001",
+    "Contract Date": "2026-12-21",
+
+    // Read by schema-key lookups (getRawValue / table getters)
+    contractNumber: "CNT-1001",
+    contractDate: "2026-12-21"
+  },
+
+  // Optional top-level metadata (not part of schema but harmless)
+  _id: "CTR-2026-0001",
+  displayID: "CTR-2026-0001"
+};
+```
+
+In this example, the data payload contains the values corresponding to the Contract Number and Contract Date fields.
+
+The framework accesses field values using the configured `fieldName` property.
+
+For example:
+
+```javascript
+dataChunk[field.fieldName]
+```
+
+This expression allows the component to retrieve the corresponding field value using the field name defined in the schema.
+
+The data payload is used in different scenarios:
+
+- **Create view:** Holds the initial or default values for a new record.
+- **Edit view:** Contains previously saved values associated with an existing record.
+- **User updates:** Holds the values entered or modified by users during form interaction.
+
+The data payload provides the information that is displayed and updated through the dynamically rendered fields.
+
+### 4.2.6 Relationship between schema and data
+
+The schema payload and data payload work together to render and manage the configured fields.
+
+The schema defines the field structure and behaviour, while the data payload contains the corresponding field values.
+
+The dynamic field component uses both payloads to determine what should be displayed and what information should be associated with each field.
+
+For example, consider the following schema and data payloads.
+
+**Schema payload:**
+
+```javascript
+const schemaPayload = {
+    generalInfo: {
+        type: "Object",
+        schema: {
+            contractNumber: {
+                fieldName: "Contract Number",
+                displayType: "input",
+                type: "String",
+                required: true
+            },
+            contractDate: {
+                fieldName: "Contract Date",
+                displayType: "date",
+                required: false
+            }
+        }
+    }
+};
+```
+
+**Data payload:**
+
+```javascript
+const dataPayload = {
+  generalInfo: {
+    "Contract Number": "CNT-1001",
+    "Contract Date": "2026-12-21",
+
+    contractNumber: "CNT-1001",
+    contractDate: "2026-12-21"
+  },
+
+  _id: "CTR-2026-0001",
+  displayID: "CTR-2026-0001"
+};
+```
+
+The relationship between these payloads can be understood as follows:
+
+| Schema configuration | Corresponding data value |
+|---|---|
+| Contract Number | CNT-1001 |
+| Contract Date | 2026-12-21 |
+
+The schema identifies the fields and defines how they should be displayed. The data payload provides the values that appear in those fields.
+
+The relationship works through the field identification configured in the schema. In the example, the `fieldName` property is used to access the corresponding value from the data payload.
+
+The overall process is:
+
+1. The application retrieves the schema configuration for the selected module.
+2. The application prepares the corresponding data payload.
+3. The dynamic field component processes the schema to identify the fields and their display properties.
+4. The component uses the data payload to populate the corresponding fields.
+5. When users enter or modify information, the field values are updated in the data structure.
+6. The parent component processes the updated data through the module's existing submission workflow.
+
+This relationship allows the Fields module framework to use a common dynamic rendering mechanism while supporting different field structures and data values across business modules.
+
+
+## 4.3 Dynamic field rendering
+
+Dynamic field rendering allows the application to display fields based on the saved configuration rather than relying on individually hardcoded form elements.
+
+The parent component prepares the required information, and `dynamicFieldsComponent.vue` processes that information to generate the corresponding UI elements.
+
+This approach allows the same dynamic field component to render different field structures based on the schema and data provided by different business modules.
+
+### 4.3.1 Parent component
+
+The parent component is responsible for preparing and managing the information required by the dynamic field component.
+
+In the Order module, `order-overview-v2.vue` is an example of a parent component involved in managing the order form.
+
+Its responsibilities include:
+
+- Retrieving the required schema.
+- Preparing the existing or initial field data.
+- Passing the schema and data to the dynamic field component.
+- Receiving field-related events.
+- Managing validation and dependent visibility processes.
+- Handling the form's create or update process.
+
+The parent component also provides the necessary module context and additional configuration properties required by the dynamic field component.
+
+For example, the parent component retrieves the Order schema and prepares the corresponding data before passing them to `dynamicFieldsComponent.vue`.
+
+### 4.3.2 Dynamic field component
+
+The `dynamicFieldsComponent.vue` component acts as a reusable child component that processes the field configuration and displays the corresponding UI elements.
+
+It receives the following important properties from the parent component:
+
+| Property | Purpose |
+|---|---|
+| `schema-payload` | Contains the configured schema and field definitions. |
+| `schema-filter` | Identifies the active section to be rendered. |
+| `data-payload` | Contains the current record data. |
+| `custom-options` | Provides additional or overridden field options. |
+| `variables` | Provides index or repeated-section context. |
+| `layout` | Controls the section's column layout. |
+| `edit-mode` | Controls the field's editable or read-only behaviour. |
+| `validate-all-fields` | Triggers validation across the section's fields. |
+| `module` | Provides the module context. |
+
+The component uses these properties to determine which section and fields should be processed.
+
+Based on the received configuration, it prepares the required field information and renders the appropriate input components.
+
+### 4.3.3 Section-based field processing
+
+The schema is organized into sections, and the dynamic field component processes the fields associated with the active section.
+
+The `schema-filter` property identifies the section that needs to be rendered.
+
+For example:
+
+```html
+<dynamic-fields-component
+    :schema-payload="schemaPayload"
+    :schema-filter="'generalInfo'"
+    :data-payload="dataPayload"
+/>
+```
+
+Here:
+
+- `schema-payload` provides the complete section-based configuration.
+- `schema-filter` identifies the `generalInfo` section.
+- `data-payload` provides the corresponding field values.
+
+The component uses the section key to access its field definitions and prepare the rendering structure.
+
+This allows the application to render one section at a time instead of processing every section as a separate form.
+
+### 4.3.4 Field rendering process
+
+The component processes the field configuration and determines the appropriate UI element based on `displayType`.
+
+The following table provides examples of supported field types and their corresponding components.
+
+| Configured field type | Rendering component or control |
+|---|---|
+| Input | `hlx-input` |
+| Dropdown | `hlx-select` |
+| Multiselect | `hlx-select` / multiselect control |
+| Status | `hlx-status` |
+| User | `hlx-select` |
+| Radio | `hlx-input` with radio buttons |
+| Cascader | `hlx-cascader` |
+| Lookup | `lookupComponent.vue` |
+| Address | `addressComponent.vue` |
+| Table | `hlx-table` |
+| Pricing table | `pricing-table-component` |
+| Pricing summary | `pricingSummaryComponent` |
+| Cards | `hlx-card` |
+| Document list | Document list rendering component |
+
+The component also supports specialized field types such as collections, uploads, formula fields, buttons, and reference links.
+
+The rendering process uses the configured field properties to determine which component should be displayed and how it should behave.
+
+### 4.3.5 Field processing pipeline
+
+The dynamic field component follows an internal processing sequence before displaying the configured fields.
+
+The general process is:
+
+1. The component receives the schema and data payload.
+2. Schema and data changes trigger the relevant watchers.
+3. The `processData()` method initiates field processing.
+4. The `processFields()` method processes the fields associated with the active section.
+5. Field options and additional metadata are prepared.
+6. Option-bearing fields are processed using the available normalization helpers.
+7. Visibility conditions are evaluated.
+8. The component identifies the appropriate rendering control using `displayType`.
+9. The configured fields are displayed in the form.
+
+The component uses `leftLists[schemaFilter]` and `rightLists[schemaFilter]` to process the fields associated with the selected section.
+
+These structures help organize fields according to the configured section layout, such as one-column or two-column arrangements.
+
+The processing pipeline ensures that the configured fields are prepared before they are displayed to the user.
+
+### 4.3.6 Passing schema and data through props
+
+The parent component passes the required schema and data to the dynamic field component using Vue props.
+
+For example:
+
+```html
+<dynamic-fields-component
+    :schema-payload="schemaPayload"
+    :schema-filter="sectionKey"
+    :data-payload="dataPayload"
+    :module="module"
+/>
+```
+
+In this example:
+
+- `schema-payload` passes the field configuration.
+- `schema-filter` identifies the section to be rendered.
+- `data-payload` passes the corresponding record data.
+- `module` provides the business module context.
+
+The child component receives these properties and uses them to render and manage the configured fields.
+
+The actual component also receives additional properties and event handlers depending on the module's requirements.
+
+This parent-to-child communication allows the dynamic field component to remain reusable while the parent component manages module-specific data and operations.
+
+## 4.4 Communication between parent and child components
+
+The parent and child components communicate to exchange field configuration, field values, and processing information.
+
+In Vue, this communication is handled using props and custom events.
+
+### 4.4.1 Parent-to-child communication using props
+
+Props are used to pass information from a parent component to a child component.
+
+The parent component passes the schema, data, active section, and other required configuration properties to `dynamicFieldsComponent.vue`.
+
+For example:
+
+```html
+<dynamic-fields-component
+    :schema-payload="schemaPayload"
+    :schema-filter="sectionKey"
+    :data-payload="dataPayload"
+    :validate-all-fields="validateAllFields"
+/>
+```
+
+The child component receives these properties through its declared props.
+
+The following are examples of the component's actual prop definitions:
+
+```javascript
+props: {
+    schemaPayload: {
+        type: Object,
+        default: () => ({})
+    },
+    schemaFilter: {
+        type: String,
+        default: ""
+    },
+    dataPayload: {
+        type: Object,
+        default: () => ({})
+    },
+    validateAllFields: {
+        type: Boolean,
+        default: false
+    }
+}
+```
+
+These properties allow the child component to access the information prepared by the parent component.
+
+### 4.4.2 Child-to-parent communication using events
+
+When a field changes or a particular operation is performed, the child component can communicate the information to the parent component through Vue custom events.
+
+The dynamic field component supports events such as:
+
+| Event | Purpose |
+| ----- | ------- |
+| `is-validation-error-form` | Communicates the section's validation error state. |
+| `loader` | Communicates the component's loading state. |
+| `has-dep-vis-rule` | Indicates that dependent visibility rules need to be processed. |
+| `additional-lookup-attribute` | Communicates additional lookup attributes. |
+| `emit-from-table-cta` | Communicates a table call-to-action event. |
+
+For example, the parent component can listen for validation changes:
+
+```html
+<dynamic-fields-component
+    :schema-payload="schemaPayload"
+    :schema-filter="sectionKey"
+    :data-payload="dataPayload"
+    @is-validation-error-form="validationError"
+/>
+```
+
+The parent component handles the event using its corresponding method.
+
+```javascript
+validationError(event, index, sectionKey, type, moduleLabel) {
+    const key = typeof sectionKey === "string" && sectionKey
+        ? sectionKey
+        : "__general";
+
+    this.validationPayload[key] = !!event;
+}
+```
+
+The method maintains the validation status for the corresponding section.
+
+### 4.4.3 Data synchronization
+
+Data synchronization ensures that the updated field values are available for further processing.
+
+The general process is:
+
+1. The parent passes the field configuration and existing data to the child.
+2. The child displays the configured fields.
+3. The user enters or updates a value.
+4. The dynamic field component processes the input.
+5. The corresponding field value is updated in the component's data structure.
+6. The component triggers applicable dependent rules and events.
+7. The parent component handles the required processing and submission operations.
+
+The framework uses field-specific methods to handle different data types and input events.
+
+### 4.4.4 Parent and child communication flow
+
+The following flow illustrates how information is exchanged between the parent component and the dynamic field component.
+
+```text
+          Parent component
+                 |
+                 | Props
+                 v
+     Dynamic field component
+                 |
+                 v
+       Configured fields displayed
+                 |
+                 v
+        User updates a field
+                 |
+                 v
+       Field value processing
+                 |
+                 | 
+                 v
+          Parent component
+                 |
+                 v
+       Validation and processing
+                 |
+                 v
+         Updated form data
+```
+
+Props and events help separate the responsibilities of the parent and child components while allowing them to work together.## 3.5 Field validation and visibility rules
+
+The Fields module supports field-level configuration that controls how a field behaves within the form.
+
+Two important aspects of this configuration are field validation and field visibility.
+
+## 4.5 Field validation and visibility rules
+
+Field validation and visibility rules control how configured fields behave within a module. Field validation checks whether the entered information satisfies the configured conditions, while visibility rules determine whether a field should be displayed based on specific conditions.
+
+These features allow users to configure field behaviour without manually creating separate validation and visibility logic for every field.
+
+### 4.5.1 Field validation
+
+Field validation determines whether the user has entered the required information according to the configured conditions.
+
+The framework supports mandatory field validation and additional validation conditions configured through the Field Validation tab.
+
+For example, a field can be configured as mandatory using the `required` property.
+
+```javascript
+{
+    fieldName: "Contract Number",
+    displayType: "input",
+    required: true
+}
+```
+
+In this example, the Contract Number field is configured as a mandatory field.
+
+The component evaluates the field's value and applies the configured validation conditions.
+
+### 4.5.2 Field validation configuration
+
+The Field Validation tab allows users to configure conditions and corresponding validation messages.
+
+The configuration can contain:
+
+- Validation enablement.
+- Condition definitions.
+- Field comparison conditions.
+- Validation messages.
+- Language-specific validation messages.
+
+The field configuration may also contain properties such as:
+
+| Property | Purpose |
+| -------- | ------- |
+| `required` | Determines whether the field is mandatory. |
+| `others.validationMessage` | Contains the configured validation message. |
+| `others.showValidation` | Controls the display of the validation message. |
+
+The framework uses these configurations to determine whether the field is valid and whether an error message should be displayed.
+
+### 4.5.3 Section-level validation
+
+The dynamic field component communicates the validation status of a section through the `is-validation-error-form` event.
+
+The parent component receives the Boolean validation status and maintains it in `validationPayload`.
+
+For example:
+
+```javascript
+data() {
     return {
-        dataPayload
+        validationPayload: {}
     };
 }
 ```
 
-The method processes the schema section by section and creates a corresponding data property for each configured field.
+The parent component can use this information to identify sections containing validation errors.
 
-The initial values are assigned according to the field type in this simplified example.
+This allows the module to check the validation state of the configured sections before processing form submission.
 
-For example:
+### 4.5.4 Field visibility
 
-- Number fields are initialized with `0`.
-- Checkbox fields are initialized with `false`.
-- Other fields are initialized with an empty string.
+Field visibility determines whether a configured field should be displayed to the user.
 
-The actual application also contains additional field-specific handling, including special processing for site addresses, tables, pricing tables, and configured default values.
-
-For example, if the schema contains Contract Number and Contract Type fields, the initial data structure may look like this:
-
-```js
-const orderData = {
-    generalInfo: {
-        contractNumber: "",
-        contractType: ""
-    }
-};
-```
-
-Here, the data structure follows the same section and field organization as the schema.
-
-The field definitions are maintained in `schemaPayload`, while the corresponding initial values are maintained in `orderData`.
-
-This preparation ensures that the dynamic field component has both the configuration and the corresponding data required to generate the form.
-
-**Stage 6 – Dynamic Form Rendering**
-
-After the schema and initial data have been prepared, the application passes them to the reusable component called `dynamicFieldsComponent.vue`.
-
-This component is responsible for generating the appropriate form fields based on the supplied configuration.
-
-Instead of writing separate input elements for every configured field inside the Order form, the application uses the field definitions to determine which input components need to be displayed.
+Not every configured field needs to be displayed in every situation. Some fields may depend on other field values or configuration conditions.
 
 For example:
 
-```vue
-<dynamicFieldsComponent
-    :view-mode="'createAndEditView'"
-    :schema-payload="schemaPayload"
-    :data-payload="orderData"
-    :schema-filter="section.layout.columns[0].value"
-    :layout="'2-column'"
-    :module="{ name: 'order', code: 'order' }"
-    @updated-payload="handleDataUpdate"
-/>
-```
+- A delivery-related field may be displayed only when delivery is required.
+- A customer-specific field may be displayed only for a particular customer type.
+- An additional field may remain hidden until a configured condition is satisfied.
 
-The properties passed to the component have the following purposes:
+The framework uses visibility-related properties and conditions to control the display of fields.
 
-| Property | Purpose |
-|---|---|
-| `schemaPayload` | Provides the field definitions and configurations. |
-| `dataPayload` | Provides the current form data. |
-| `schemaFilter` | Identifies the section of the schema to be displayed. |
-| `viewMode` | Specifies the form's viewing mode. |
-| `layout` | Specifies how the fields should be arranged. |
-| `module` | Identifies the application module using the component. |
-| `updated-payload` | Receives updated data emitted by the dynamic field component. |
+### 4.5.5 Visibility conditions
 
-Inside the dynamic field component, the application accesses the fields belonging to the selected schema section and checks their configuration before rendering them.
+The Visibility Rule tab allows users to configure conditions that determine when a field should be displayed.
 
-For example, the rendering logic uses conditions such as:
+The configuration can include:
 
-```vue
-<div
-    v-if="
-        field.show &&
-        field?.others?.isVisible &&
-        field.displayType === 'input'
-    "
->
-    <label>{{ field.fieldName }}</label>
-    <input type="text" />
-</div>
-```
+- Visibility rule enablement.
+- Matching conditions using All or Any.
+- Field comparison conditions.
+- Configured actions such as Show field.
 
-The important parts of this condition are:
+A simplified field configuration looks like this:
 
-1. `field.show` checks whether the field is enabled for display.
-2. `field.others.isVisible` checks the additional visibility condition.
-3. `field.displayType` identifies the type of input component that should be rendered.
-
-The actual application supports multiple field types, including input, dropdown, date, number, checkbox, radio, lookup, textarea, and other specialized components.
-
-For example:
-
-| Display Type | Corresponding UI Component |
-|---|---|
-| Input | Text input |
-| Dropdown | `hlx-select` |
-| Lookup | `lookupComponent` |
-| Date | Date input component |
-| Textarea | Text area component |
-
-The dynamic field component uses the configuration to select the appropriate rendering branch and display the field.
-
-As a result, the fields configured through the Custom Field interface can appear in the relevant supported module form without individually defining each field in the module's page template.
-
-**Stage 7 – User Data Entry**
-
-Once the dynamic fields have been rendered, users can enter information or select values in the displayed form fields.
-
-Each field is connected to its corresponding property in the form data structure.
-
-For example, consider the following initial data:
-
-```js
-const orderData = {
-    generalInfo: {
-        contractNumber: "",
-        contractType: ""
-    }
-};
-```
-
-When the user enters a Contract Number and selects a Contract Type, the corresponding data properties are updated.
-
-The resulting data may look like this:
-
-```js
-const orderData = {
-    generalInfo: {
-        contractNumber: "CN-2026-001",
-        contractType: "New Contract"
-    }
-};
-```
-
-In this example:
-
-- The Contract Number value is stored in `generalInfo.contractNumber`.
-- The selected Contract Type is stored in `generalInfo.contractType`.
-
-The dynamic field component manages the field-level interaction and communicates updated information to its parent component through the `updated-payload` event.
-
-The parent component can receive this information through an event handler, such as `handleDataUpdate`.
-
-This establishes communication between the reusable dynamic field component and the module's main form.
-
-The dynamic component handles the field display and its updates, while the parent module maintains the overall form data.
-
-**Stage 8 – Validation and Form Submission**
-
-Before the form can be submitted, the configured field properties and applicable validation rules are used during form processing.
-
-The Custom Field framework supports configuration of properties such as mandatory settings and field validation rules.
-
-For example, if the Contract Number field is configured as mandatory, the user must provide an acceptable value before the relevant form operation can be completed.
-
-Field validation may also include additional conditions and validation messages configured for the field.
-
-The validation process helps ensure that the information entered into the form satisfies the applicable requirements.
-
-After the required validation and form-processing steps are completed, the final form data is handled by the supported module's normal submission process.
-
-For example, when a user creates an order, the Order module handles the submission of the order information, including the values collected through the dynamically generated fields.
-
-The Custom Field framework provides the configured fields and their corresponding values to the module, while the module remains responsible for its normal form submission process.
-
-**Overall Process Flow**
-
-The complete process can be summarized as follows:
-
-1. An authorized user defines a field through the Custom Field interface.
-2. The user configures its properties, such as input type, mandatory settings, and visibility.
-3. The configured field definition is maintained as schema information.
-4. The supported module retrieves the relevant schema when its form loads.
-5. The application prepares the initial data structure for the configured fields.
-6. The reusable dynamic field component generates the appropriate form fields.
-7. Users enter information, and the component communicates the updated data to the parent form.
-8. The applicable validation and normal module submission processes handle the final form data.
-
-This process allows the Custom Field framework to provide reusable, configuration-based field generation across supported application modules.
-
-It also separates the responsibility of defining and configuring fields from the responsibility of collecting and processing the information entered by users.
-
-
-### 2.5 Configuration-Driven Architecture
-
-Configuration-Driven Architecture is an application design approach in which the structure and behaviour of form fields are controlled by configuration settings rather than defining every field individually in the application code.
-
-To understand this approach, it is useful to compare **Non-Configuration-Driven Architecture** with **Configuration-Driven Architecture**.
-
-#### A. Non-Configuration-Driven Architecture
-
-In a Non-Configuration-Driven Architecture, form fields are defined directly in the application code. Developers manually create each field, specify its input type, configure its properties, and decide where it should appear in the form.
-
-For example, consider an Order form that requires the following fields:
-
-- Contract Number
-- Contract Type
-- Contract Date
-
-In this approach, developers need to write the code for each field separately.
-
-**Example:**
-
-```vue
-<template>
-    <div>
-        <label>Contract Number</label>
-        <input
-            type="text"
-            v-model="contractNumber"
-        />
-
-        <label>Contract Type</label>
-        <select v-model="contractType">
-            <option>New Contract</option>
-            <option>Renewal</option>
-        </select>
-
-        <label>Contract Date</label>
-        <input
-            type="date"
-            v-model="contractDate"
-        />
-    </div>
-</template>
-
-<script>
-export default {
-    data() {
-        return {
-            contractNumber: "",
-            contractType: "",
-            contractDate: ""
-        };
-    }
-};
-</script>
-```
-
-**How it works:**
-
-1. Developers define each field directly in the Vue component.
-2. The input type is specified in the template.
-3. The field values are maintained through component data.
-4. If a new field needs to be added, developers must modify the application code.
-5. If the field structure or behaviour changes, the corresponding code must also be updated.
-
-**Limitations:**
-
-- Adding or modifying fields requires code changes.
-- Different modules may require separate implementations of similar fields.
-- Maintaining multiple forms with similar field structures can increase development effort.
-- Field configurations are not independently managed through a configuration interface.
-
-#### B. Configuration-Driven Architecture
-
-In a Configuration-Driven Architecture, field definitions and their properties are maintained as configuration information. Instead of individually writing code for every field, the application reads these configurations and dynamically generates the required form fields.
-
-In the Custom Field framework, administrators or authorized users can configure fields through the Custom Field interface by specifying properties such as:
-
-- Field Name
-- Field Type
-- Mandatory Settings
-- Field Visibility
-- Read-Only Settings
-- Selectable Options
-- Field Validation Rules
-
-For example, an administrator can configure the following fields for the Order module:
-
-| Field Name | Field Type | Mandatory |
-|---|---|---|
-| Contract Number | Input | Yes |
-| Contract Type | Dropdown | Yes |
-| Contract Date | Date | No |
-
-These definitions are maintained in the schema. When the Create Order form is opened, the application reads the schema and uses the reusable dynamic field component to generate the corresponding fields.
-
-**Simplified schema example:**
-
-```js
-const schema = {
-    generalInfo: {
-        contractNumber: {
-            fieldName: "Contract Number",
-            displayType: "input",
-            required: true
-        },
-
-        contractType: {
-            fieldName: "Contract Type",
-            displayType: "dropdown",
-            required: true,
-            options: [
-                "New Contract",
-                "Renewal"
-            ]
-        },
-
-        contractDate: {
-            fieldName: "Contract Date",
-            displayType: "date",
-            required: false
-        }
-    }
-};
-```
-
-**How it works:**
-
-1. An administrator or authorized user defines the required fields through the Custom Field interface.
-2. The application maintains the field definitions and properties in the schema.
-3. The application loads the relevant schema when the supported module is opened.
-4. The initial data structure is prepared for the configured fields.
-5. The dynamic field component reads the schema and generates the corresponding input components.
-6. Users enter or select values in the generated fields.
-7. The component updates the corresponding data payload and communicates the updated information to the parent component.
-
-**Advantages:**
-
-- Administrators can configure supported fields through the interface.
-- Adding or modifying configured fields generally does not require developers to write separate input components for each field.
-- The same dynamic field framework can be reused across supported modules.
-- Field properties can be managed through configuration settings.
-- The application can support different field requirements for different organizations and modules.
-
-**Note:** The configuration-driven approach still requires developers to implement the reusable framework and integrate it with each supported module. It does not mean that every new module becomes automatically compatible with Custom Fields.
-
-#### C. Comparison Between Both Architectures
-
-| Non-Configuration-Driven Architecture | Configuration-Driven Architecture |
-|---|---|
-| Fields are defined directly in application code. | Fields are defined through configuration settings. |
-| Developers manually create individual form fields. | A reusable dynamic component generates fields based on the schema. |
-| Adding a new field generally requires code changes. | Supported fields can generally be added through the configuration interface. |
-| Field properties are maintained in the component code. | Field properties are maintained in the schema. |
-| Similar forms may require repeated field implementations. | A common framework can be reused across supported modules. |
-| Changes depend on developer modifications. | Authorized users can manage supported field configurations through the interface. |
-
-#### D. How Configuration-Driven Architecture Works in the Custom Field Framework
-
-The Custom Field framework follows the configuration-driven approach by separating field definitions from the actual information entered by users.
-
-It uses three important components:
-
-**1. Schema**
-
-The schema contains the field definitions and configuration properties, such as field name, display type, mandatory settings, and visibility.
-
-**2. Data Payload**
-
-The data payload maintains the actual values entered or selected by users in the generated form fields.
-
-**3. Dynamic Field Component**
-
-The dynamic field component reads the schema and corresponding data payload. It generates the appropriate input components and manages updates to the form data.
-
-The relationship between these components can be represented as follows:
-
-```text
-Custom Field Configuration
-          |
-          v
-    Schema Preparation
-          |
-          v
-   Initial Data Preparation
-          |
-          v
-   Dynamic Field Component
-          |
-          v
-    Generated Form Fields
-          |
-          v
-       User Data Entry
-          |
-          v
-      Data Payload Update
-```
-
-For example, when a user opens the Create Order page, the application loads the Order module's field configuration and prepares the corresponding form data. The dynamic field component uses these details to display the configured fields.
-
-When the user enters a Contract Number or selects a Contract Type, the corresponding values are updated in the data payload.
-
-Overall, the Custom Field framework uses Configuration-Driven Architecture to separate field configuration from form implementation. This makes it possible to manage supported field definitions through the interface and generate form fields dynamically using a reusable component.
-
-
-### 2.6 Dynamic Field Rendering
-
-Dynamic Field Rendering is one of the central capabilities of the Custom Field framework. It allows the application to generate form fields automatically based on the field configurations maintained in the schema.
-
-In a traditional form, developers manually define each input field in the application code. However, in the Custom Field framework, the application uses a reusable Vue component called `dynamicFieldsComponent.vue` to display configured fields.
-
-The component receives the field configuration (schema) and the corresponding form data from its parent component. It reads the configuration, identifies the fields that need to be displayed, checks their visibility settings, and selects the appropriate input component based on each field's display type.
-
-This means that the same dynamic component can be reused in different supported application modules, even when those modules have different field configurations.
-
-For example, the Order module may require fields such as Account Name, Order Due Date, and Description, while another module may require fields such as Opportunity Name, Estimated Value, and Close Date. The dynamic field component can display the respective fields based on the configuration supplied by each module.
-
-#### A. Role of `dynamicFieldsComponent.vue`
-
-`dynamicFieldsComponent.vue` is a reusable component responsible for displaying and managing configured form fields.
-
-Instead of writing separate template code for every additional field, the parent component passes the required configuration and data to this dynamic component.
-
-The component uses the supplied information to:
-
-- Identify the fields belonging to the selected section.
-- Check whether each field is configured to be displayed.
-- Determine the input component based on the field's display type.
-- Display the corresponding field label and current value.
-- Apply configured field properties, such as mandatory settings.
-- Handle changes made by users.
-- Communicate updated form data to the parent component.
-
-For example, when the user opens the Create Order page, the parent component provides the Order schema and current order data to `dynamicFieldsComponent.vue`. The dynamic component uses these inputs to generate the fields required for the selected section.
-
-#### B. How the Parent Component Passes Information
-
-The dynamic field component does not independently decide which module's configuration it should load. The parent component provides the required information through component properties (props).
-
-In the Order module, the parent component is `order-overview-v2.vue`.
-
-The parent component passes the schema, form data, selected section, viewing mode, and layout information to the dynamic component.
-
-**Example:**
-
-```vue
-<dynamicFieldsComponent
-    :view-mode="'createAndEditView'"
-    :schema-payload="schemaPayload"
-    :data-payload="orderData"
-    :schema-filter="section.layout.columns[0].value"
-    :layout="'2-column'"
-    :module="{ name: 'order', code: 'order' }"
-    @updated-payload="handleDataUpdate"
-/>
-```
-
-**Explanation of the properties:**
-
-| Property | Purpose |
-|---|---|
-| `schemaPayload` | Provides the field definitions and configuration properties. |
-| `dataPayload` | Provides the current form data, including initialized or user-entered values. |
-| `schemaFilter` | Identifies the section of the schema that needs to be displayed. |
-| `viewMode` | Specifies the mode in which the dynamic fields are displayed, such as Create and Edit view. |
-| `layout` | Specifies how the fields should be arranged, such as a one-column or two-column layout. |
-| `module` | Identifies the application module using the dynamic component. |
-| `updated-payload` | Event emitted by the child component to communicate updated form data to the parent component. |
-
-The parent component supplies these properties so that the dynamic component can display the correct fields using the appropriate configuration.
-
-#### C. Selecting the Fields for the Current Section
-
-A form may contain multiple tabs and sections. Each section can have its own set of configured fields.
-
-The dynamic component does not need to process every field in the complete schema when displaying one particular section. It uses the `schemaFilter` property to identify the selected section.
-
-The `rightLists[schemaFilter]` collection is used in the rendering template to access the field definitions belonging to that section.
-
-**Example schema:**
-
-```js
-const schemaPayload = {
-    generalInfo: {
-        contractNumber: {
-            fieldName: "Contract Number",
-            displayType: "input"
-        },
-        contractType: {
-            fieldName: "Contract Type",
-            displayType: "dropdown"
-        }
-    },
-
-    contactInfo: {
-        emailId: {
-            fieldName: "Email ID",
-            displayType: "email"
-        },
-        phoneNumber: {
-            fieldName: "Phone Number",
-            displayType: "phonenumber"
-        }
-    }
-};
-```
-
-In this example, the schema contains two sections:
-
-- `generalInfo` contains Contract Number and Contract Type.
-- `contactInfo` contains Email ID and Phone Number.
-
-If the selected `schemaFilter` is `generalInfo`, the component accesses the field definitions belonging to that section.
-
-If the selected `schemaFilter` is `contactInfo`, it accesses the fields belonging to the Contact Info section instead.
-
-This allows the same dynamic component to display different groups of fields depending on the section selected by the parent component.
-
-#### D. Checking Field Visibility Before Rendering
-
-After identifying the fields belonging to the selected section, the component checks whether each field should actually be displayed.
-
-The application uses visibility properties in the field configuration to determine whether a field is eligible for rendering.
-
-The following conditions are used in the rendering logic:
-
-```js
-field.show &&
-field?.others?.isVisible
-```
-
-**Explanation:**
-
-- `field.show`: Checks whether the field is enabled for display.
-- `field?.others?.isVisible`: Checks the additional visibility setting maintained under the field's `others` configuration.
-
-Both conditions must be satisfied for the field to pass these visibility checks.
-
-For example:
-
-| Field | `show` | `others.isVisible` | Rendering result |
-|---|---|---|---|
-| Contract Number | `true` | `true` | Passes visibility checks |
-| Contract Type | `false` | `true` | Does not pass visibility checks |
-| Contract Date | `true` | `false` | Does not pass visibility checks |
-
-The component also checks whether the field's display type has a corresponding rendering branch in the template.
-
-Therefore, a field is displayed only when the required visibility conditions are satisfied and its display type is supported by the rendering logic.
-
-#### E. Selecting the Input Component Based on Display Type
-
-Each configured field has a `displayType` property. This property determines which type of user interface component should be used to display the field.
-
-The dynamic component reads this property and follows the corresponding rendering branch in its template.
-
-For example:
-
-| Display Type | Corresponding UI Component | Purpose |
-|---|---|---|
-| `input` | Text input | Allows users to enter text. |
-| `dropdown` | `hlx-select` | Allows users to select an option. |
-| `lookup` | `lookupComponent` | Allows users to search for and select a record. |
-| `date` | Date input component | Allows users to select a date. |
-| `textarea` | Text area component | Allows users to enter longer text. |
-| `number` | Number input | Allows users to enter numerical values. |
-| `checkbox` | Checkbox component | Allows users to select or clear a checkbox. |
-| `radio` | Radio component | Allows users to select an option from a group. |
-
-The application contains additional display types and corresponding rendering branches.
-
-**Simplified example:**
-
-```vue
-<template
-    v-for="(field, key) in rightLists[schemaFilter]"
-    :key="key"
->
-    <div
-        v-if="
-            field.show &&
-            field?.others?.isVisible &&
-            field.displayType === 'input'
-        "
-    >
-        <label>
-            {{ field.fieldName }}
-        </label>
-
-        <input type="text" />
-    </div>
-</template>
-```
-
-**Explanation of the code:**
-
-1. `rightLists[schemaFilter]` retrieves the fields belonging to the selected section.
-2. `v-for` iterates through the configured fields one by one.
-3. `field.show` checks whether the field is enabled for display.
-4. `field?.others?.isVisible` checks the additional visibility setting.
-5. `field.displayType === 'input'` checks whether the current field is an input field.
-6. When all the conditions are satisfied, Vue renders the corresponding field in the form.
-
-This is a simplified example showing the rendering of an input field. The actual application contains additional rendering branches for other supported field types.
-
-#### F. Selecting the Corresponding Form Data
-
-Displaying a field is only one part of dynamic rendering. The component must also access the correct data associated with that field.
-
-The parent component supplies the complete form data through `dataPayload`.
-
-However, the form data may contain multiple sections. Therefore, the dynamic component uses a computed property called `dataChunk` to identify the data belonging to the currently selected section.
-
-**Example code:**
-
-```js
-dataChunk() {
-    const isArray = Array.isArray(
-        this.dataPayload[this.schemaFilter]
-    );
-
-    return isArray
-        ? this.dataPayload[this.schemaFilter][this.variables.index]
-        : (this.dataPayload[this.schemaFilter] ?? {});
-}
-```
-
-**Explanation:**
-
-1. The component accesses the data using the selected `schemaFilter`.
-2. `Array.isArray()` checks whether the selected section contains an array.
-3. If the section contains an array, the component retrieves the item at the specified index.
-4. If the section contains an object, the component retrieves that section's object directly.
-5. If the selected section does not contain data, an empty object is returned.
-
-This allows the same dynamic component to work with both object-based and array-based sections.
-
-**Example 1 – Object-based section**
-
-```js
-const orderData = {
-    generalInfo: {
-        contractNumber: "CN-2026-001",
-        contractType: "New Contract"
-    }
-};
-```
-
-If `schemaFilter` is `generalInfo`, the component retrieves:
-
-```js
+```javascript
 {
-    contractNumber: "CN-2026-001",
-    contractType: "New Contract"
-}
-```
-
-The component can then use these values when displaying the corresponding fields.
-
-**Example 2 – Array-based section**
-
-```js
-const orderData = {
-    sites: [
-        {
-            siteName: "Site A"
-        },
-        {
-            siteName: "Site B"
-        }
-    ]
-};
-```
-
-If `schemaFilter` is `sites` and `variables.index` is `1`, the component retrieves:
-
-```js
-{
-    siteName: "Site B"
-}
-```
-
-This is useful when a section contains multiple records, such as multiple site entries.
-
-#### G. Updating Field Values When Users Enter Information
-
-Dynamic field rendering also handles changes made by users.
-
-When a user enters a value, selects an option, or changes information in a generated field, the dynamic component updates the corresponding property in the form data.
-
-The component uses the `updateFieldValue()` method to handle field updates.
-
-**Example code:**
-
-```js
-updateFieldValue(value, field) {
-    this.dataChunk[field.fieldName] = value;
-
-    this.$emit(
-        "updated-payload",
-        this.dataPayload
-    );
-}
-```
-
-**Explanation:**
-
-1. The user enters or selects a value in a generated field.
-2. The field component triggers an update.
-3. `updateFieldValue()` receives the new value and the corresponding field information.
-4. `this.dataChunk[field.fieldName]` updates the value associated with that field in the selected section.
-5. `$emit()` sends an event named `updated-payload` along with the updated form data.
-6. The parent component receives this event and can process the updated data.
-
-For example, if the user enters `CN-2026-001` in the Contract Number field, the corresponding data property is updated.
-
-```js
-const orderData = {
-    generalInfo: {
-        contractNumber: "CN-2026-001"
+    fieldName: "Delivery Instructions",
+    displayType: "textarea",
+    required: false,
+    others: {
+        isVisible: true
     }
-};
+}
 ```
 
-This allows the parent component to receive the latest form information from the dynamic component.
-
-#### H. How Dynamic Field Rendering Works in the Create Order Page
-
-The complete process can be understood using the Create Order page in the Order module.
-
-Consider an administrator who has configured the following additional fields:
-
-| Field Name | Display Type | Mandatory |
-|---|---|---|
-| Contract Number | Input | Yes |
-| Contract Type | Dropdown | Yes |
-| Contract Date | Date | No |
-| Internal Remarks | Textarea | No |
-
-When a user opens the Create Order page, the following process takes place:
-
-1. **Schema is provided:** The parent component supplies the configured Order schema to `dynamicFieldsComponent.vue`.
-2. **Form data is provided:** The parent component supplies the corresponding order data through `dataPayload`.
-3. **Section is selected:** The component uses `schemaFilter` to identify the section whose fields need to be displayed.
-4. **Fields are examined:** The component iterates through the configured fields in that section.
-5. **Visibility is checked:** The component checks the field's visibility properties.
-6. **Input type is identified:** The component reads `displayType` to determine which UI component should be displayed.
-7. **Fields are generated:** The corresponding input components are displayed in the Create Order form.
-8. **User enters information:** The user enters values or selects options in the generated fields.
-9. **Form data is updated:** The component updates the corresponding values and emits the `updated-payload` event to the parent component.
-
-**Expected result:**
-
-The Create Order page displays the configured Contract Number, Contract Type, Contract Date, and Internal Remarks fields in the appropriate section and layout.
-
-The fields are generated using the schema and reusable dynamic component rather than requiring separate manually written form elements for each configured field.
-
-#### I. Benefits of Dynamic Field Rendering
-
-Dynamic field rendering provides the following benefits:
-
-- **Reusability:** The same dynamic component can be used across different supported application modules.
-- **Flexibility:** Different modules can display different fields based on their respective configurations.
-- **Reduced Manual Coding:** Developers do not need to create a separate template element for every configured additional field.
-- **Configuration-Based Display:** Field visibility and input types are determined using the configured schema properties.
-- **Consistent Behaviour:** Supported field types can follow a common rendering and data-update approach.
-- **Simplified Maintenance:** Changes to supported field configurations can be managed through the Custom Field interface rather than individually modifying every form template.
-
-Overall, Dynamic Field Rendering connects the field configuration with the actual user interface. The schema defines which fields are available and how they should behave, while the dynamic component uses those definitions and the corresponding form data to generate the required fields.
-
-This makes the Custom Field framework reusable and allows supported application modules, such as Orders, to display configurable fields according to their business requirements.
-
-
-## 2.7 Communication Between Dynamic Field Component and Parent Component
-
-The Custom Field framework uses communication between two Vue components to display fields and manage the data entered by users.
-
-In the Order module:
-
-- **Parent Component:** `order-overview-v2.vue`
-- **Child Component:** `dynamicFieldsComponent.vue`
-
-The parent component manages the overall Order form, while the child component is responsible for displaying the configured fields and handling field-level interactions.
-
-Both components communicate using **Props** and **Events**.
-
-### 2.7.1 Parent-to-Child Communication (Props)
-
-Props are used to pass information from a parent component to a child component.
-
-The parent component passes the field configuration and current form data to `dynamicFieldsComponent.vue`.
-
-The following properties are passed:
-
-| Property | Purpose |
-|---|---|
-| `schemaPayload` | Contains the field definitions and configurations, such as field name, field type, mandatory status, and visibility settings. |
-| `dataPayload` | Contains the current form data, including the values entered by the user. |
-| `schemaFilter` | Identifies the section whose configured fields need to be displayed. |
-| `viewMode` | Specifies the form mode, such as Create and Edit view. |
-| `layout` | Determines how the fields are arranged, such as one-column or two-column layout. |
-| `module` | Identifies the application module using the dynamic field component. |
-
-Example:
-
-```vue
-<dynamicFieldsComponent
-  :view-mode="'createAndEditView'"
-  :schema-payload="schemaPayload"
-  :data-payload="orderData"
-  :schema-filter="section.layout.columns[0].value"
-  :layout="'2-column'"
-  :module="{ name: 'order', code: 'order' }"
-/>
-```
-
-In this example, the parent component supplies the required configuration and data. The child component uses this information to display the appropriate fields in the Order form.
-
-### 2.7.2 Child-to-Parent Communication (Events)
-
-Events are used by a child component to notify its parent component about changes or actions.
-
-For example, when a user enters or changes a field value, the child component updates the corresponding form data and emits an event named `updated-payload`.
-
-The parent component listens for this event and handles the updated data using the `handleDataUpdate()` method.
-
-Example:
-
-```vue
-<dynamicFieldsComponent
-  :schema-payload="schemaPayload"
-  :data-payload="orderData"
-  @updated-payload="handleDataUpdate"
-/>
-```
-
-In this example:
-
-- `@updated-payload` listens for the event emitted by the child component.
-- `handleDataUpdate()` is the method in the parent component that receives the updated form data.
-
-### 2.7.3 Events Emitted by the Dynamic Field Component
-
-The dynamic field component emits different events to communicate with the parent component.
-
-| Event Name | Parent Component Method | Purpose |
-|---|---|---|
-| `updated-payload` | `handleDataUpdate()` | Sends updated form data to the parent component. |
-| `has-dep-vis-rule` | `triggerVisRuleManually()` | Notifies the parent about dependent visibility rules. |
-| `additional-lookup-attribute` | `additionalLookupAttribute()` | Sends additional attributes related to lookup fields. |
-| `is-validation-error` | `validationErrorOverview()` | Notifies the parent about validation errors. |
-| `initial-data` | `intialDataForDiscard()` | Sends initial data used for discard handling. |
-| `emit-schema` | `updatedSchema()` | Sends updated field configuration to the parent component. |
-| `lookup-completed` | `lookupCompleted()` | Notifies the parent when lookup processing is completed. |
-| `custom-logic` | `customLogicFunction($event)` | Sends custom-logic information to the parent component. |
-| `remap-completed` | `validateSection()` | Notifies the parent when remapping is completed. |
-| `validate-other-section-fields` | `triggerOtherSectionsValidations()` | Requests validation of fields in other sections. |
-| `is-validation-error-form` | `updateValidationPayload(...)` | Updates the validation state for the selected section and subtab. |
-| `loader` | `handleLoader()` | Communicates the loading state to the parent component. |
-
-**Note:** Props and events have different purposes. Props pass information from the parent to the child, whereas events communicate information from the child back to the parent.
-
-### 2.7.4 Example: Updating a Field Value in the Order Form
-
-Consider a user entering a value into a field on the Create Order page.
-
-The communication process takes place as follows:
-
-1. The parent component passes the field configuration (`schemaPayload`) and form data (`orderData`) to the child component.
-2. The child component reads the configuration and displays the appropriate field.
-3. The user enters or changes a value.
-4. The child component updates the corresponding value in the form data.
-5. The child component emits the `updated-payload` event.
-6. The parent component receives the updated data through `handleDataUpdate()`.
-
-The following diagram represents the communication flow:
-
-```text
-Parent Component
-order-overview-v2.vue
-        |
-        | Passes schemaPayload and orderData
-        v
-Child Component
-dynamicFieldsComponent.vue
-        |
-        | Displays configured fields
-        v
-User enters or changes a field value
-        |
-        v
-Child component updates form data
-        |
-        | Emits updated-payload
-        v
-Parent Component
-order-overview-v2.vue
-        |
-        v
-handleDataUpdate()
-```
-
-### 2.7.5 Benefits of Parent-Child Communication
-
-Parent-child communication helps the Custom Field framework to:
-
-- **Share Field Configuration:** Pass configured field definitions and properties to the dynamic field component.
-- **Manage Form Data:** Send updated field values back to the parent component.
-- **Handle Validation:** Communicate validation errors and requests between components.
-- **Manage Field Visibility:** Notify the parent about dependent visibility rule changes.
-- **Support Lookup Fields:** Communicate lookup-related attributes and completion status.
-- **Coordinate Form Operations:** Handle schema updates, loading status, remapping, and discard-related information.
-
-Overall, parent-child communication connects the dynamic field component with the Order module. It allows the child component to handle field-level operations while the parent component manages the overall form and its data.
-```
-
-
-## 2.8 Field Validation and Visibility Rules
-
-Field validation and visibility rules are important features of the Custom Field framework.
-
-They control two things:
-
-- **Field Validation:** Determines whether the information entered by the user satisfies the configured field requirements.
-- **Field Visibility:** Determines whether a field should be displayed based on its visibility configuration and conditions.
-
-These configurations help ensure that users enter the required information and see the relevant fields while creating or editing records.
-
-### 2.8.1 Field Validation
-
-Field validation is the process of checking whether the value entered by a user satisfies the configured conditions.
-
-For example, consider a Contract Number field configured as mandatory.
-
-When a user creates an order:
-
-- If the user enters a contract number, the field has a value to validate.
-- If the user leaves the field empty, the mandatory-field validation can identify the missing value.
-
-The Custom Field configuration includes properties such as `required` to identify mandatory fields.
-
-| Property | Purpose |
-|---|---|
-| `required` | Determines whether the field must contain a value. |
-| Field Validation | Allows validation conditions to be configured for a field. |
-| Validation Message | Defines the message displayed when a validation condition is not satisfied. |
-
-### 2.8.2 Field Validation Rules
-
-The Field Validation tab is available when configuring an individual field.
-
-It allows authorized users to configure validation conditions and corresponding validation messages.
-
-For example:
-
-| Configuration | Example |
-|---|---|
-| Field Name | Customer Type |
-| Input Type | Radio |
-| Condition | Is empty |
-| Validation Message | A message indicating that the field must be completed. |
-
-When the configured validation condition is satisfied, the application can identify the field as having a validation issue.
-
-Validation messages can be configured for supported languages, such as English and French.
-
-### 2.8.3 Validation in the Order Form
-
-The `dynamicFieldsComponent.vue` component handles field-level validation and communicates validation information to its parent component.
-
-The parent component, `order-overview-v2.vue`, manages the overall Order form and receives validation-related events.
-
-The application uses validation-related properties and events, including:
-
-| Property or Event | Purpose |
-|---|---|
-| `validateAllFields` | Indicates whether validation should be triggered for all fields. |
-| `tabValidationPayload` | Contains validation information associated with form sections or tabs. |
-| `is-validation-error` | Notifies the parent component about validation errors. |
-| `is-validation-error-form` | Communicates updates to the validation state for a selected section or subtab. |
-| `validate-other-section-fields` | Requests validation of fields in other sections. |
-
-This allows validation information from individual fields and sections to be communicated to the parent component.
-
-### 2.8.4 Field Visibility Rules
-
-Field visibility rules determine whether a configured field should be displayed in the form.
-
-The Visibility Rule tab is available when editing an individual field.
-
-Authorized users can configure conditions that control when a field should appear.
-
-For example:
-
-- A field can be configured to appear only when a particular condition is satisfied.
-- A field can be configured with an action such as **Show field**.
-- Multiple conditions can be configured where supported.
-
-The visibility configuration helps display relevant fields based on the information selected or entered by the user.
-
-### 2.8.5 Visibility in Dynamic Field Rendering
-
-The `dynamicFieldsComponent.vue` component checks the field's visibility properties before rendering it.
-
-The application uses conditions such as:
+The dynamic field component checks the visibility properties using the following condition:
 
 ```javascript
 field.show && field?.others?.isVisible
 ```
 
-Explanation:
+This condition checks whether:
 
-- `field.show` checks whether the field is enabled for display.
-- `field.others.isVisible` checks the field's visibility state.
-- Both conditions must be satisfied for the field to pass this visibility check.
+- `field.show` is true.
+- `field.others.isVisible` is true.
 
-The component also checks the field's `displayType` to determine which input component should be displayed.
+When both conditions are satisfied, the field is eligible for rendering.
 
-### 2.8.6 Dependent Visibility Rules
+The component also supports dependent visibility rules. When a field change affects another field's visibility, the component can communicate this through the `has-dep-vis-rule` event and the parent's `update-vis-rule` callback.
 
-Dependent visibility allows the visibility of one field to be related to another field or configured condition.
+### 4.5.6 Difference between validation and visibility
 
-For example, an Order form may contain a field whose display depends on a previously selected option.
+| Property | Field validation | Field visibility |
+| -------- | ---------------- | ---------------- |
+| Purpose | Checks whether the entered value meets configured conditions. | Controls whether the field is displayed. |
+| Main concern | User input. | Field display. |
+| Configuration | Field Validation tab. | Visibility Rule tab. |
+| Example | A mandatory Contract Number must contain a value. | Delivery Instructions are displayed only when delivery is required. |
+| Effect | Can prevent form submission when validation fails. | Controls whether a field is displayed. |
 
-When the relevant field value changes, the application can trigger the visibility-rule processing to determine whether the dependent field should be displayed.
+Validation and visibility are separate concepts. A field can be visible but optional, visible and mandatory, or hidden based on its configured conditions.
 
-The dynamic field component communicates dependent visibility information to the parent component through the following event:
+## 4.6 Custom logic and data mapping
 
-| Event | Parent Method | Purpose |
-|---|---|---|
-| `has-dep-vis-rule` | `triggerVisRuleManually()` | Notifies the parent component about dependent visibility rules. |
+The Fields module supports additional logic to control field behaviour and process field-related information.
 
-This communication helps the parent and child components coordinate visibility-related updates.
+This logic helps the application handle requirements that cannot be managed through basic field configuration alone.
 
-### 2.8.7 Importance of Validation and Visibility Rules
+### 4.6.1 Field-level custom logic
 
-Field validation and visibility rules provide the following benefits:
+Field-level custom logic is associated with an individual field.
 
-- Help ensure that mandatory information is entered.
-- Allow field-specific validation conditions to be configured.
-- Provide validation messages when configured conditions are not satisfied.
-- Control which fields are displayed in the form.
-- Support conditional field visibility.
-- Help maintain relevant and consistent information in the Order form.
+It allows users to configure additional behaviour based on field values, conditions, and other available configuration properties.
 
+Examples include:
 
-## 2.9 Custom Logic and Data Mapping
+- Showing or hiding a field based on another field's value.
+- Applying conditions to a field.
+- Handling specific field-related behaviour.
+- Controlling field values based on configured logic.
 
-### 2.9.1 Overview of Custom Logic
+For example, a field may be displayed only when the selected Customer Type is Business.
 
-Custom Logic provides a configuration area for defining additional data-handling logic for fields and sections.
+The application evaluates the configured conditions and determines whether the corresponding field should be displayed.
 
-In the Custom Field module, the Custom Logic tab is available in two places:
+### 4.6.2 Section-level and schema-level logic
 
-- **Field-Level Custom Logic:** Available when editing an individual field.
-- **Section-Level Custom Logic:** Available when editing a section.
+Additional logic can also be associated with a section or the overall schema configuration.
 
-These configurations allow additional logic to be associated with the selected field or section.
+This allows the application to execute logic related to multiple fields or specific module operations.
 
-### 2.9.2 Field-Level Custom Logic
+Examples include:
 
-When a user opens an individual field for editing, the configuration drawer provides the following tabs:
+- Managing relationships between fields.
+- Controlling section-specific behaviour.
+- Executing configured logic during component initialization.
+- Applying status transition conditions.
+- Handling modal lifecycle events and button actions.
 
-1. Configuration
-2. Visibility Rule
-3. Field Validation
-4. Custom Logic
+The framework uses the `executeJSLogic()` method to execute configured JavaScript logic.
 
-The Custom Logic tab includes a data mapping configuration.
+### 4.6.3 Custom logic execution
 
-For example, the Customer Type field in the Order module has a Custom Logic configuration with the data mapping option enabled.
+The parent component provides the `executeJSLogic(payload)` method to execute the configured JavaScript logic.
 
-### 2.9.3 Understanding Data Mapping
-
-Data mapping refers to associating or transforming values between the field configuration and the form's data structure.
-
-In the Order module's dynamic field implementation, two important data objects are:
-
-| Property | Description |
-|---|---|
-| `dataChunk` | Represents the data associated with the currently selected section. |
-| `dataPayload` | Represents the complete form data passed to the dynamic field component. |
-
-The dynamic field component uses `dataChunk` to access and update values belonging to the selected section.
-
-### 2.9.4 Customer Type – Data Mapping Example
-
-The Custom Logic configuration for the Customer Type field contains the following visible script:
+A simplified representation of its implementation is:
 
 ```javascript
-this.dataChunk.customerType =
-    this.dataChunk.customerType.value ||
-    this.dataChunk.customerType;
+async executeJSLogic(payload) {
+    const body = payload.trim();
 
-this.dataPayload.generalInfo["id"] =
+    const asyncFunction = new Function(
+        "DMNAxiosInstance",
+        "MLTAxiosInstance",
+        "UPCAxiosInstance",
+        `"use strict"; return (async function() {
+            ${body}
+        }).call(this);`
+    ).bind(this);
+
+    await asyncFunction(
+        DMNAxiosInstance,
+        MLTAxiosInstance,
+        UPCAxiosInstance
+    );
+}
 ```
 
-**Explanation:**
+The method executes the configured script within the parent component's context and provides the required Axios instances.
 
-- `this.dataChunk.customerType` accesses the Customer Type value in the current section.
-- `.value` accesses the `value` property when the field value is stored as an object.
-- The `||` operator provides an alternative when the `.value` property is not available or is falsy.
-- `this.dataPayload.generalInfo` accesses the General Info section in the complete form data.
-- `["id"]` refers to the `id` property within that section.
+It is used for configured operations such as:
 
-**Note:** The available source shows only part of this script. The remaining assignment is incomplete, so its final mapping destination and behavior cannot be confirmed from the visible code.
+- Modal lifecycle events.
+- Primary and secondary modal button logic.
+- Schema-level status transition rules.
+- On-load creation logic.
 
-### 2.9.5 Section-Level Custom Logic
+Custom scripts must be treated as executable application logic and should be configured and reviewed carefully.
 
-When editing a section, the Edit Section drawer provides two tabs:
+### 4.6.4 Data mapping
 
-- **Configuration:** Used to configure the section layout and related display settings.
-- **Custom Logic:** Provides an area for section-specific custom logic.
+Data mapping is the process of connecting the configured field information with the data structure used by the application.
 
-The section configuration and field configuration serve different purposes. Field-level logic is associated with an individual field, whereas section-level logic is associated with the selected section.
+The schema describes the field configuration, while the data payload contains the corresponding values.
 
-The exact execution behavior of section-level custom logic depends on the configured script.
+The framework uses the configured `fieldName` to access the associated field value.
 
-### 2.9.6 Communication of Custom Logic with the Parent Component
+For example:
 
-The dynamic field component also communicates custom logic information to its parent component.
+**Schema payload**
 
-The source identifies the following event:
+```javascript
+{
+    fieldName: "Contract Number",
+    displayType: "input",
+    required: true
+}
+```
 
-| Child Event | Parent Method | Purpose |
-|---|---|---|
-| `custom-logic` | `customLogicFunction($event)` | Passes custom logic information from the dynamic field component to the parent component. |
+**Data payload**
 
-This allows the parent component, `order-overview-v2.vue`, to receive the custom logic event emitted by `dynamicFieldsComponent.vue`.
+```javascript
+{
+    "Contract Number": "CNT-1001"
+}
+```
 
-### 2.9.7 Importance of Custom Logic and Data Mapping
+The schema identifies the field and its configuration. The data payload contains the corresponding value.
 
-Custom Logic and Data Mapping are useful for:
+The dynamic field component uses this relationship to display and update the field information.
 
-- Handling additional field-specific data requirements.
-- Associating field values with the appropriate form data structure.
-- Supporting additional data transformations where configured.
-- Supporting section-specific data-handling requirements.
-- Communicating custom logic information between child and parent components.
+### 4.6.5 Updating field values
 
+When a user enters or changes a value, the dynamic field component processes the input and updates the corresponding data.
+
+A simplified representation is:
+
+```javascript
+updateFieldValue(field, value) {
+    this.dataChunk[field.fieldName] = value;
+}
+```
+
+The actual framework contains additional processing methods for different field types.
+
+Examples include:
+
+| Method | Purpose |
+| ------ | ------- |
+| `updateFieldValue()` | Updates standard field values. |
+| `changeValueForObject()` | Handles object-based field values. |
+| `changeValueForStatus()` | Handles status field changes. |
+| `receivedAddressData()` | Processes address information. |
+| `handleLookupSelectedValue()` | Processes lookup selections. |
+
+After updating a value, the component can trigger dependent visibility and other configured rules through `hasRuleTrigger()`.
+
+### 4.6.6 Data preparation and initialization
+
+Before displaying the fields, the application prepares the schema and corresponding field values.
+
+The parent component retrieves the schema and initializes the data required by the dynamic field component.
+
+For a new record, the application creates an initial data structure based on the configured field types.
+
+For an existing record, it prepares the previously saved data.
+
+The framework uses different default values depending on the field type.
+
+| Field type | Initial value |
+| ---------- | ------------- |
+| Multiselect, tags, collection, cards | `[]` |
+| Checkbox, switch, single checkbox | `false` |
+| Lookup, user, date, number, currency | `` |
+| Address and postal address | Address object or `` |
+| Reference-array sections | `[]` |
+| Text, textarea, password, email, status | `''` |
+
+The exact initialization depends on the field configuration and the module's existing data structure.
+
+### 4.6.7 Picklist and reference data preparation
+
+Some fields use predefined reference data instead of maintaining their options directly inside the schema.
+
+For example, a dropdown or status field may contain an `optionRef` property that identifies the reference data to be retrieved.
+
+The framework uses the global helper `getReferenceData()` to retrieve the corresponding options.
+
+The reference key follows the convention:
+
+```javascript
+CFD_<optionRef>
+```
+
+For example:
+
+```javascript
+const raw = await this.getReferenceData(
+    `CFD_${field.optionRef}`
+);
+```
+
+The retrieved reference data is processed and assigned to the field's `options` property before rendering.
+
+The `capitalizeAndSort()` helper is also used during field processing to normalize option information.
+
+This preparation ensures that option-based controls have the required data when they are displayed.
+
+### 4.6.8 Important methods and properties
+
+| Method or property | Purpose |
+| ------------------ | ------- |
+| `processData()` | Initiates field data processing. |
+| `processFields()` | Processes field configurations for the selected section. |
+| `getReferenceData()` | Retrieves configured reference data. |
+| `capitalizeAndSort()` | Normalizes and sorts field options. |
+| `executeJSLogic()` | Executes configured JavaScript logic. |
+| `updateFieldValue()` | Handles standard field value updates. |
+| `changeValueForObject()` | Handles object-based field updates. |
+| `changeValueForStatus()` | Handles status field updates. |
+| `receivedAddressData()` | Processes address field information. |
+| `handleLookupSelectedValue()` | Processes lookup selections. |
+| `schemaPayload` | Contains the field configuration. |
+| `dataPayload` | Contains the record data. |
+| `dataChunk` | Holds the field data used by the dynamic component. |
+| `schemaFilter` | Identifies the section to be processed. |
+| `leftLists` / `rightLists` | Maintain field configurations for the section's rendering columns. |
+| `field.show` | Represents an internal field display condition. |
+| `field.others.isVisible` | Contains the configured visibility property. |
+
+These methods and properties work together to retrieve, prepare, display, and update field information within the Fields module framework.
+
+## 4.7 Supporting components and framework helpers
+
+The Fields module framework uses additional components and global helper methods to manage navigation, field configuration, specialized input controls, and form-related operations.
+
+These supporting components work together with `dynamicFieldsComponent.vue` and the parent module component to provide the required functionality.
+
+### 4.7.1 dynamicFieldDefinition.vue
+
+The `dynamicFieldDefinition.vue` component manages the field configuration interface in the Settings area.
+
+It allows users to create and manage the structure of the module by configuring segments, tabs, sections, and fields.
+
+The component maintains the field configuration and provides the interface for adding or modifying field properties.
+
+Important internal properties include:
+
+| Property | Purpose |
+| -------- | ------- |
+| `leftLists` | Maintains field configurations assigned to the left column. |
+| `rightLists` | Maintains field configurations assigned to the right column. |
+| `currentAddPanelFor` | Identifies the section currently being configured. |
+| `fieldData` | Contains the field information being added or edited. |
+| `editFieldMode` | Identifies whether an existing field is being edited. |
+
+The component also handles duplicate field-name validation to prevent duplicate field names within the same section.
+
+### 4.7.2 leftpannelComponent.vue
+
+The `leftpannelComponent.vue` component manages the navigation structure of the module.
+
+It displays the configured segments, tabs, and sections and allows users to switch between the available sections.
+
+The parent component receives the selected section through the `value-name` event and updates the active section accordingly.
+
+### 4.7.3 discardComponent.vue
+
+The `discardComponent.vue` component handles unsaved changes when users attempt to leave or close a form.
+
+It provides options to stay on the current form or discard the changes.
+
+The parent component manages the dirty-check process by comparing the initial and updated data.
+
+The global `customDiff()` helper is used to identify changes between the two data structures.
+
+### 4.7.4 lookupComponent.vue
+
+The `lookupComponent.vue` component provides lookup functionality for fields configured with the lookup display type.
+
+It retrieves matching records using the configured API details and displays the available selections.
+
+Its configuration can contain:
+
+- API URL and request method.
+- Target module.
+- Search attributes.
+- Minimum search characters.
+- Maximum results.
+- Single or multiple selection settings.
+- Display and metadata properties.
+
+The selected lookup information is communicated back to `dynamicFieldsComponent.vue` through component events.
+
+### 4.7.5 addressComponent.vue
+
+The address component is used to manage address-related fields such as site address, address, and postal address.
+
+It is imported from:
+
+```javascript
+@/components/CM/autocompleteComponent.vue
+```
+
+It supports address autocomplete and processes address information based on the configured address properties.
+
+The component receives the existing address value and field configuration through props.
+
+It communicates address changes and related information through events such as:
+
+- `address-data`
+- `geopoint`
+- `focus-out`
+- `mount-emit`
+
+The framework initializes address fields with the required address object structure or `null` to maintain compatibility with the address component.
+
+### 4.7.6 Global mixin and plugin helpers
+
+The Fields module framework uses global helper methods registered through `customPlugin.js` and `custom_logic.js`.
+
+These methods provide reusable functionality across the framework components.
+
+| Method | Purpose |
+| ------ | ------- |
+| `matchFromStatic()` | Retrieves static or language-specific labels. |
+| `structuredCloneCustomPlugin()` | Creates a deep clone of objects. |
+| `customDiff()` | Identifies differences between two data structures. |
+| `formatText()` | Formats text and status-related strings. |
+| `getReferenceData()` | Retrieves configured reference data. |
+| `capitalizeAndSort()` | Processes and sorts field options. |
+| `dataVisibilityPermission()` | Evaluates data visibility permissions. |
+| `tableItemDVRuleCustomPlugin()` | Resolves data visibility access rules. |
+| `getAccessQuery()` | Prepares access-related query information. |
+| `validatePayload()` | Processes and normalizes data before submission. |
+| `captalizeCustomerTypeCustomPlugin()` | Normalizes customer type casing. |
+| `deCapitalizeCustomerTypeCustomPlugin()` | Converts customer type casing for the required data structure. |
+
+These helpers reduce repeated implementations and provide common functionality across the Fields module framework.
